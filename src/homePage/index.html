@@ -9,7 +9,7 @@
     <script src="script.js" type="module" defer></script>
   </head>
   <body>
-    <nav class="nonAdmin">
+    <nav>
       <ul>
         <li>
           <a>Registraction Form</a>
@@ -22,51 +22,45 @@
         </li>
       </ul>
     </nav>
-
-    <section id="siteInfo">
-      <section class="nonAdmin">
+    <section id="siteInfo" class="nonAdmin">
+      <section>
         <div id="weatherDiv">
           <h1 id="weatherHeader">Wausau Weather</h1>
           <p id="weatherPara">blah blah blah blah blah blah blah</p>
         </div>
       </section>
 
-      <section id="animalSection">
-        <div class="animalCard">
-          <img src="../../documents/catPlaceholder.jpg" />
-          <p>Name: Tony</p>
-          <p>Species: Cat</p>
-          <p>Health Status: Healthy</p>
-        </div>
-        <div class="animalCard">
-          <img src="../../documents/catPlaceholder.jpg" />
-          <p>Name: Tony</p>
-          <p>Species: Cat</p>
-          <p>Health Status: Healthy</p>
-        </div>
-        <div class="animalCard">
-          <img src="../../documents/catPlaceholder.jpg" />
-          <p>Name: Tony</p>
-          <p>Species: Cat</p>
-          <p>Health Status: Healthy</p>
-        </div>
-        <div class="animalCard">
-          <img src="../../documents/catPlaceholder.jpg" />
-          <p>Name: Tony</p>
-          <p>Species: Cat</p>
-          <p>Health Status: Healthy</p>
-        </div>
-        <div class="animalCard">
-          <img src="../../documents/catPlaceholder.jpg" />
-          <p>Name: Tony</p>
-          <p>Species: Cat</p>
-          <p>Health Status: Healthy</p>
-        </div>
-        <button>Add an Animal?</button>
-      </section>
+      <section id="animalSection" class="hidden"></section>
 
       <section id="addAnimalSection">
-        <h1>Something</h1>
+        <section class="addAnimalSection">
+          <div class="addAnimalInputSection">
+            <label id="addAnimalLabel">Add an animal</label>
+          </div>
+          <div class="addAnimalInputSection">
+            <p>ID:</p>
+            <input type="number" id="idInput" min="1" />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Species:</p>
+            <input type="text" id="speciesInput" />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Name:</p>
+            <input type="text" id="nameInput" />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Open Status: (Checked means yes)</p>
+            <input type="checkbox" id="openStatusInput" checked />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Health Status</p>
+            <input type="text" id="healthStatusInput" />
+          </div>
+          <div class="addAnimalInputSection">
+            <button id="addAnimalButton">Add Animal</button>
+          </div>
+        </section>
       </section>
     </section>
 

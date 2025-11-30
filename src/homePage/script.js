@@ -1,5 +1,6 @@
 import { getWausauWeather } from '../exports/openWeatherAPI.js';
 import { Animal } from '../exports/animalClass.js';
+import { getImagefromAPI } from '../exports/getImageFromAPI.js';
 
 console.log('Admin functionality is now in the footer!');
 
@@ -38,6 +39,42 @@ document.getElementById('adminFunctionButton').addEventListener('click', () => {
   }
 });
 
+const populateAnimalSection = async () => {
+  try {
+    const animalSection = document.getElementById('animalSection');
+
+    for (let i = 0; i < zoo.animalsList.length; i++) {
+      const imageDisplay = await getImagefromAPI(zoo.animalsList[i].species);
+      let [div, idpara, namepara, speciespara, healthpara, img] = [
+        document.createElement('div'),
+        document.createElement('p'),
+        document.createElement('p'),
+        document.createElement('p'),
+        document.createElement('p'),
+        document.createElement('img'),
+      ];
+
+      try {
+        img.src = imageDisplay.photos[1].src.medium;
+      } catch (e) {
+        console.log(e.message);
+        img.src = '../../documents/catPlaceholder.jpg';
+      }
+
+      idpara.textContent = `ID: ${zoo.animalsList[i].id}`;
+      namepara.textContent = `Name: ${zoo.animalsList[i].name}`;
+      speciespara.textContent = `Species: ${zoo.animalsList[i].species}`;
+      healthpara.textContent = `Health Status: ${zoo.animalsList[i].getHealthStatus}`;
+
+      div.className = 'animalCard';
+      div.append(img, idpara, namepara, speciespara, healthpara);
+      animalSection.append(div);
+    }
+  } catch (e) {
+    console.error(e.message);
+  }
+};
+
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     // Weather Section.
@@ -64,6 +101,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     let animal1 = new Animal(1, 'Tyson', 'Elephant');
     let animal2 = new Animal(2, 'Fury', 'Tiger');
     let animal3 = new Animal(3, 'Tai', 'Panda');
+    zoo.addAnimal(animal1);
+    zoo.addAnimal(animal2);
+    zoo.addAnimal(animal3);
+    populateAnimalSection();
   } catch (e) {
     console.error(e.message);
   }

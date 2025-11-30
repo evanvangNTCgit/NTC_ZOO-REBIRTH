@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: sans-serif;
 }
 
 body {
@@ -14,6 +15,10 @@ body {
 
 button {
   padding: 2px;
+}
+
+button:hover {
+  cursor: pointer;
 }
 
 nav > ul {
@@ -43,11 +48,13 @@ section {
 }
 
 footer {
-  display: flex;
-  background-color: #226ce0;
+  /* position: fixed; */
+  left: 0;
   bottom: 0;
-  padding: 5px;
   width: 100%;
+  background-color: #226ce0;
+  padding: 5px;
+  text-align: center;
 }
 
 footer > button {
@@ -70,14 +77,17 @@ footer > button {
 
 #addAnimalSection {
   display: flex;
+  justify-content: center;
   margin-top: 10px;
   background-color: rgba(254, 215, 102, 0.5);
   justify-items: center;
 }
 
 .animalCard {
+  display: block;
   background-color: #226ce0;
   padding: 5px;
+  margin-bottom: 10px;
 }
 
 .animalCard > img {
@@ -87,4 +97,8 @@ footer > button {
 
 .animalCard > p {
   color: white;
+}
+
+.addAnimalInputSection{
+    margin: 10px;
 }
