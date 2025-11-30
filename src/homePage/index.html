@@ -30,7 +30,7 @@
         </div>
       </section>
 
-      <section id="animalSection" class="hidden"></section>
+      <section id="animalSection"></section>
 
       <section id="addAnimalSection">
         <section class="addAnimalSection">
@@ -39,24 +39,38 @@
           </div>
           <div class="addAnimalInputSection">
             <p>ID:</p>
-            <input type="number" id="idInput" min="1" />
-          </div>
-          <div class="addAnimalInputSection">
-            <p>Species:</p>
-            <input type="text" id="speciesInput" />
+            <input
+              type="number"
+              id="idInput"
+              min="1"
+              class="addAnimalInputField"
+            />
           </div>
           <div class="addAnimalInputSection">
             <p>Name:</p>
-            <input type="text" id="nameInput" />
+            <input type="text" id="nameInput" class="addAnimalInputField" />
           </div>
           <div class="addAnimalInputSection">
+            <p>Species:</p>
+            <input type="text" id="speciesInput" class="addAnimalInputField" />
+          </div>
+          <!-- <div class="addAnimalInputSection">
             <p>Open Status: (Checked means yes)</p>
-            <input type="checkbox" id="openStatusInput" checked />
-          </div>
-          <div class="addAnimalInputSection">
+            <input
+              type="checkbox"
+              id="openStatusInput"
+              class="addAnimalInputField"
+              checked
+            />
+          </div> -->
+          <!-- <div class="addAnimalInputSection">
             <p>Health Status</p>
-            <input type="text" id="healthStatusInput" />
-          </div>
+            <input
+              type="text"
+              id="healthStatusInput"
+              class="addAnimalInputField"
+            />
+          </div> -->
           <div class="addAnimalInputSection">
             <button id="addAnimalButton">Add Animal</button>
           </div>

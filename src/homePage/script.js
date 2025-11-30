@@ -1,6 +1,11 @@
 import { getWausauWeather } from '../exports/openWeatherAPI.js';
 import { Animal } from '../exports/animalClass.js';
 import { getImagefromAPI } from '../exports/getImageFromAPI.js';
+import { validateID } from '../exports/validateAnimalID.js';
+import { validateName } from '../exports/validateName.js';
+import { validateSpecies } from '../exports/validateSpecies.js';
+import { properString } from '../exports/properString.js';
+import { stringSanitize } from '../exports/sanitize.js';
 
 console.log('Admin functionality is now in the footer!');
 
@@ -66,7 +71,7 @@ const populateAnimalSection = async () => {
       speciespara.textContent = `Species: ${zoo.animalsList[i].species}`;
       healthpara.textContent = `Health Status: ${zoo.animalsList[i].getHealthStatus}`;
 
-      div.className = 'animalCard';
+      div.classList.add('animalCard');
       div.append(img, idpara, namepara, speciespara, healthpara);
       animalSection.append(div);
     }
@@ -74,6 +79,43 @@ const populateAnimalSection = async () => {
     console.error(e.message);
   }
 };
+
+const redrawAnimalSection = () => {
+    try {
+    const animalsToRemove = document.getElementsByClassName('animalCard');
+    console.table(animalsToRemove);
+
+    // for(let i = 0; i < animalsToRemove.length; i++){
+    //     animalsToRemove[i].remove();
+    // }
+    while(animalsToRemove.length > 0) {
+        animalsToRemove[0].remove();
+    }
+
+    populateAnimalSection();
+}
+catch (e) {
+    console.error(e.message);
+}
+}
+
+document.getElementById('addAnimalButton').addEventListener('click', () => {
+    // Validating user inputted ID:
+    if(!validateID(document.getElementById('idInput').value, zoo.animalsList)){
+        return;
+    }
+
+    let newAniID = document.getElementById('idInput').value;
+    let newAniSpc = properString(stringSanitize(document.getElementById('speciesInput').value));
+    let newAniName = properString(stringSanitize(document.getElementById('nameInput').value));
+    // let newAniH_St = properString(stringSanitize(document.getElementById('healthStatusInput').value));
+
+    let newAnimal = new Animal(Number(newAniID), newAniName, newAniSpc);
+
+    zoo.addAnimal(newAnimal);
+
+    redrawAnimalSection();
+});
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {

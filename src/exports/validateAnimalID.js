@@ -3,6 +3,7 @@ export const validateID = function (input, animalList) {
   try {
     let validInput = true;
 
+    input = Number(input)
     // Go through each animal and see if the ID is already taken.
     // If it is set the validInput to false, otherwise its not taken... return true.
     animalList.forEach((a) => {
