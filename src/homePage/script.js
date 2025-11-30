@@ -6,6 +6,9 @@ import { validateName } from '../exports/validateName.js';
 import { validateSpecies } from '../exports/validateSpecies.js';
 import { properString } from '../exports/properString.js';
 import { stringSanitize } from '../exports/sanitize.js';
+import { generateCSRFToken } from '../exports/generateCSRFToken.js';
+import { setCooldown, checkCooldown } from '../exports/API_Cooldown.js';
+import { services } from '../exports/servicesEnumerations.js';
 
 console.log('Admin functionality is now in the footer!');
 

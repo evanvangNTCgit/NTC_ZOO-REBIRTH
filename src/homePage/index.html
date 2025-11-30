@@ -22,7 +22,7 @@
         </li>
       </ul>
     </nav>
-    <section id="siteInfo" class="nonAdmin">
+    <section id="siteInfo" class="nonAdmin hidden">
       <section>
         <div id="weatherDiv">
           <h1 id="weatherHeader">Wausau Weather</h1>
@@ -78,10 +78,22 @@
       </section>
     </section>
 
+    <!-- Admin Dashboard Section -->
+     <section id="adminSection">
+        <h1>Zoo Open Status</h1>
+        <p>The zoo is currently open</p>
+
+        <h1>Zoo Guest Count</h1>
+        <p>The zoo currently has X people</p>
+
+        <h1>List Of Animal In Zoo</h1>
+        <p> blah blah blah blah</p>
+     </section>
     <footer>
+        <button id="adminLogIn" style="float: right;">Admin Login</button>
       <button id="adminFunctionButton">Admin Functionality</button>
       <button id="admitGuestButton">Admit Guest</button>
-      <button id="toggleZooStatus">Close Zoo</button>
+      <button id="toggleZooStatus" style="margin-right: 0px;">Close Zoo</button>
     </footer>
   </body>
 </html>
