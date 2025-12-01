@@ -197,3 +197,26 @@ footer > button {
 #submit-button:hover {
   cursor: pointer;
 }
+
+/* Location Area */
+.locationMap {
+  height: 500px;
+  width: 500px;
+}
+
+.locationDiv {
+  background-color: cadetblue;
+  width: fit-content;
+  padding: 10px;
+}
+
+.locationSection {
+  padding: 25px;
+  justify-self: center;
+}
+
+#clientLocation {
+  background-color: red;
+  padding: 10px;
+  margin-bottom: 50px;
+}
