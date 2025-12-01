@@ -1,8 +1,4 @@
-// TODO
-// USE THE GEOLOCATER API FOR LOCATIONS.
-
 const path = require('path');
-const { createReadStream } = require('fs');
 const express = require('express');
 const app = express();
 const PORT = 3000;
