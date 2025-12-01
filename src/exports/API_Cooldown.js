@@ -16,7 +16,7 @@ export const setCooldown = (service) => {
  * Grabs the service current cooldown on session storage
  * And checks to see if it has been 10 minutes.
  * @param {Service to check cooldown on} service 
- * @returns 
+ * @returns boolean of if it has been 10 minutes since last service call.
  */
 export const checkCooldown = (service) => {
   try {
