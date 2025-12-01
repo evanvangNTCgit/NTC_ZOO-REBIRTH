@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "start": "npm nodemon zooServer/server.js",
-    "test": "echo \"Dummy test passed\""
-  },
+"scripts": {
+  "start": "node zooServer/server.js",
+  "dev": "nodemon zooServer/server.js",
+  "test": "echo \"Dummy test passed\""
+}
+,
   "keywords": [],
   "author": "",
   "license": "ISC",
