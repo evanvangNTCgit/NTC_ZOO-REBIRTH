@@ -42,6 +42,14 @@ const zoo = {
       body: JSON.stringify({ zooOperation: 'admitted a new visitor' }),
     });
   },
+  getAnimalHealthStatusCurrently: () => {
+    let returnText = '';
+    zoo.animalsList.forEach((a) => {
+      returnText += `Health Status for ${a.name} the ${a.species}: ${a.getHealthStatus}|| `;
+    });
+
+    return returnText;
+  },
 };
 
 const populateAnimalSection = async () => {
@@ -288,16 +296,18 @@ document.getElementById('liveGuestCount').addEventListener('click', () => {
 });
 
 // Sprint C2: NTC Zoo Part 2 a route for live animal health tracking
-document.getElementById('liveHealthTracking').addEventListener('click', () => {
-  // Posting the current animals list of the zoo.
-  fetch('/liveAnimalHealthTracking', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(zoo.animalsList)
-  });
+document
+  .getElementById('currentHealthTracking')
+  .addEventListener('click', () => {
+    // Posting the current animals list of the zoo.
+    fetch('/currentAnimalHealthTracking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: zoo.getAnimalHealthStatusCurrently(),
+    });
 
-  window.location.href = '/liveAnimalHealthTracking';
-});
+    window.location.href = '/currentAnimalHealthTracking';
+  });
 
 document.getElementById('toggleZooStatus').addEventListener('click', () => {
   zoo.toggleZooStatus();
@@ -474,6 +484,14 @@ const updateHealthAnimalStatus = function () {
       const newHealthStatus = prompt(
         `What is ${animal.name} new health status?`
       );
+      fetch('/animalHealthStatusUpdate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          zooOperation: `animal health status was changed for ID: ${animal.id} ${animal.name} From ${animal.getHealthStatus} to ${newHealthStatus}`,
+        }),
+      });
+
       animal.setHealthstatus = newHealthStatus;
 
       exit = true;
