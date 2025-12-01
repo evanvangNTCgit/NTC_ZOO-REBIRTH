@@ -89,12 +89,18 @@ const userFormHandling = function () {
     printOutUserForm: function () {
       console.table(userForm);
     },
+
+    submitForm: function () {
+      const form = document.getElementById('membershipForm');
+      form.submit();
+    },
   };
 };
 let userSubmission = userFormHandling();
 
 document.getElementById('submit-button').addEventListener('click', (e) => {
   try {
+    e.preventDefault();
     // Grabbing all the inputs from the HTML.
     const fnameInput = document.getElementById('fname').value;
     const emailInput = document.getElementById('email').value;
@@ -115,7 +121,7 @@ document.getElementById('submit-button').addEventListener('click', (e) => {
 
     userSubmission.printOutUserForm();
 
-    e.preventDefault();
+    userSubmission.submitForm();
   } catch (e) {
     console.log(`Error in submitting registration form \n ${e.message}`);
   }
