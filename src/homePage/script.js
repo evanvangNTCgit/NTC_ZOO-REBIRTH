@@ -42,8 +42,9 @@ const populateAnimalSection = async () => {
 
     for (let i = 0; i < zoo.animalsList.length; i++) {
       const imageDisplay = await getImagefromAPI(zoo.animalsList[i].species);
-      let [div, idpara, namepara, speciespara, healthpara, img] = [
+      let [div, idpara, namepara, speciespara, healthpara, openPara, img] = [
         document.createElement('div'),
+        document.createElement('p'),
         document.createElement('p'),
         document.createElement('p'),
         document.createElement('p'),
@@ -52,7 +53,7 @@ const populateAnimalSection = async () => {
       ];
 
       try {
-        img.src = imageDisplay.photos[1].src.medium;
+        img.src = imageDisplay.photos[1].src.tiny;
       } catch (e) {
         console.log(e.message);
         img.src = '../../documents/catPlaceholder.jpg';
@@ -62,10 +63,11 @@ const populateAnimalSection = async () => {
       namepara.textContent = `Name: ${zoo.animalsList[i].name}`;
       speciespara.textContent = `Species: ${zoo.animalsList[i].species}`;
       healthpara.textContent = `Health Status: ${zoo.animalsList[i].getHealthStatus}`;
+      openPara.textContent = `Open Status: ${zoo.animalsList[i].getOpenStatus}`;
 
       div.classList.add('animalCard');
       div.id = `${zoo.animalsList[i].id}_${zoo.animalsList[i].name}`;
-      div.append(img, idpara, namepara, speciespara, healthpara);
+      div.append(img, idpara, namepara, speciespara, healthpara, openPara);
       animalSection.append(div);
     }
   } catch (e) {
@@ -76,11 +78,7 @@ const populateAnimalSection = async () => {
 const redrawAnimalSection = () => {
   try {
     const animalsToRemove = document.getElementsByClassName('animalCard');
-    console.table(animalsToRemove);
 
-    // for(let i = 0; i < animalsToRemove.length; i++){
-    //     animalsToRemove[i].remove();
-    // }
     while (animalsToRemove.length > 0) {
       animalsToRemove[0].remove();
     }
@@ -92,24 +90,44 @@ const redrawAnimalSection = () => {
 };
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
-  // Validating user inputted ID:
-  if (!validateID(document.getElementById('idInput').value, zoo.animalsList)) {
-    return;
+  try {
+    // Validating user inputted ID:
+    if (
+      !validateID(document.getElementById('idInput').value, zoo.animalsList)
+    ) {
+      return;
+    }
+
+    let newAniID = document.getElementById('idInput').value;
+    let newAniSpc = properString(
+      stringSanitize(document.getElementById('speciesInput').value)
+    );
+    let newAniName = properString(
+      stringSanitize(document.getElementById('nameInput').value)
+    );
+    // let newAniH_St = properString(stringSanitize(document.getElementById('healthStatusInput').value));
+
+    let newAnimal = new Animal(Number(newAniID), newAniName, newAniSpc);
+
+    // getting the open status checkbox value;
+    // If its checked they are open if not checked, then not open.
+    const openStatusInput = document.getElementById('openStatusInput');
+    openStatusInput.checked
+      ? (newAnimal.setOpenStatus = true)
+      : (newAnimal.setOpenStatus = false);
+
+    // Lastly grabbing the animal Health Status.
+    let healthStatusInput = document.getElementById('healthStatusInput').value;
+    healthStatusInput = stringSanitize(healthStatusInput);
+    healthStatusInput = properString(String(healthStatusInput));
+    // And setting it.
+    newAnimal.setHealthstatus = healthStatusInput;
+
+    zoo.addAnimal(newAnimal);
+    redrawAnimalSection();
+  } catch (e) {
+    console.log(`Error occured trying to add an animal ${e.message}`);
   }
-
-  let newAniID = document.getElementById('idInput').value;
-  let newAniSpc = properString(
-    stringSanitize(document.getElementById('speciesInput').value)
-  );
-  let newAniName = properString(
-    stringSanitize(document.getElementById('nameInput').value)
-  );
-  // let newAniH_St = properString(stringSanitize(document.getElementById('healthStatusInput').value));
-
-  let newAnimal = new Animal(Number(newAniID), newAniName, newAniSpc);
-
-  zoo.addAnimal(newAnimal);
-  redrawAnimalSection();
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -213,37 +231,32 @@ const filloutAdminInformaiton = () => {
   adminZooList.innerText = animalListForAdmin();
 };
 document.getElementById('adminFunctionButton').addEventListener('click', () => {
-  // If they are not an admin do not let them see the dash board.
-  if (
-    !sessionStorage.getItem(sessionStorageItems.clientAccessability) ===
-    userRoles.admin
-  ) {
+  // Prevent non-admins from accessing
+  const userRole = sessionStorage.getItem(
+    sessionStorageItems.clientAccessability
+  );
+  if (userRole !== userRoles.admin) {
     return;
   }
 
-  let dashBoardOpen;
   const adminSection = document.getElementById('adminSection');
-  const nonAdmin = document.getElementsByClassName('nonAdmin');;
-  if (adminSection.classList.contains('hidden')) {
-    dashBoardOpen = false;
-  } else {
-    dashBoardOpen = true;
-  }
+  const nonAdmin = document.getElementsByClassName('nonAdmin');
+  const dashBoardOpen = !adminSection.classList.contains('hidden');
 
   if (dashBoardOpen) {
+    // Closing dashboard
     adminSection.classList.add('hidden');
-    dashBoardOpen = false;
 
-    for(let i = 0; i < nonAdmin.length; i++){
-        nonAdmin[i].classList.remove('hidden');
+    for (let i = 0; i < nonAdmin.length; i++) {
+      nonAdmin[i].classList.remove('hidden');
     }
   } else {
+    // Opening dashboard
     adminSection.classList.remove('hidden');
     filloutAdminInformaiton();
-    dashBoardOpen = true;
 
-        for(let i = 0; i < nonAdmin.length; i++){
-        nonAdmin[i].classList.add('hidden');
+    for (let i = 0; i < nonAdmin.length; i++) {
+      nonAdmin[i].classList.add('hidden');
     }
   }
 });
@@ -274,7 +287,7 @@ adminIDInput.addEventListener('input', () => {
     let currentToken = sessionStorage.getItem(services.authenticationToken);
 
     let adminTag = 'A123';
-    let restOfToken = currentToken.substring(3);
+    let restOfToken = currentToken.substring(4);
 
     sessionStorage.setItem(
       sessionStorageItems.clientAccessability,
@@ -290,8 +303,44 @@ adminIDInput.addEventListener('input', () => {
   }
 });
 
-
-// TODO
 /**
- * Need to filter animals by open status
+ * Finds the animal in the zoo of a particular ID.
+ * @param {Id of animal to find} id 
+ * @returns The animal if an ID matches or false if no animal matches ID provided in parameter
  */
+const findAnimalById = function (id) {
+  const list = zoo.animalsList;
+
+  for (let i = 0; i < list.length; i++) {
+    if (Number(list[i].id) === Number(id)) {
+      return list[i];
+    }
+  }
+
+  return false;
+};
+
+/**
+ * The following buttons are for filtering the animals by open status.
+ * We have two open statuses open and closed
+ * Along with an option to see all animals regardless of open status.
+ *
+ * For all functions we will grab all DOMS with class animalCard (since it is only for the animal cards)
+ * Then see their ID and check if that animal is open or not.
+ */
+
+// animal div ID ex: 23_Evan
+const openAnimals = function () {
+  // This should all be divs with IDs.
+  const animalCards = document.querySelectorAll('.animalCard');
+
+  animalCards.forEach((a) => {
+    console.log(a.id);
+  });
+};
+
+
+setTimeout(() => {
+  console.log('event fired');
+  console.log(openAnimals());
+}, 5000);

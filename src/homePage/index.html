@@ -8,7 +8,7 @@
     <title>Evan's Zoo</title>
     <script src="script.js" type="module" defer></script>
   </head>
-  <body>
+  <body id="indexBody">
     <nav>
       <ul>
         <li>
@@ -28,6 +28,12 @@
           <h1 id="weatherHeader">Wausau Weather</h1>
           <p id="weatherPara">blah blah blah blah blah blah blah</p>
         </div>
+      </section>
+
+      <section id="animalOpenFilterSection">
+        <button>Open Animals</button>
+        <button>Closed Animals</button>
+        <button>All Animals</button>
       </section>
 
       <section id="animalSection"></section>
@@ -54,7 +60,7 @@
             <p>Species:</p>
             <input type="text" id="speciesInput" class="addAnimalInputField" />
           </div>
-          <!-- <div class="addAnimalInputSection">
+          <div class="addAnimalInputSection">
             <p>Open Status: (Checked means yes)</p>
             <input
               type="checkbox"
@@ -62,15 +68,15 @@
               class="addAnimalInputField"
               checked
             />
-          </div> -->
-          <!-- <div class="addAnimalInputSection">
+          </div>
+          <div class="addAnimalInputSection">
             <p>Health Status</p>
             <input
               type="text"
               id="healthStatusInput"
               class="addAnimalInputField"
             />
-          </div> -->
+          </div>
           <div class="addAnimalInputSection">
             <button id="addAnimalButton">Add Animal</button>
           </div>
