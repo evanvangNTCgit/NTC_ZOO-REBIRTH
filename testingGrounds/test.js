@@ -31,6 +31,7 @@ var bankAccount = function(initialBalance){
 var marceloAccount = bankAccount(100);
 var evanAccount = bankAccount(1000);
 evanAccount.deposit(10);
+evanAccount.withdraw(10);
 
 marceloAccount.deposit(10) // 110
 marceloAccount.withdraw(80) // true
