@@ -135,39 +135,39 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Weather Section.
     // TODO
     // Uncomment this when ready to turn in..
-    // const isItWindy = (windMPH) => {
-    //   return windMPH > 10
-    //     ? 'It is quite windy outside'
-    //     : 'Not much wind as of right now.';
-    // };
-    // if (checkCooldown(services.openWeather)) {
-    //   const wausauWeather = await getWausauWeather;
-    //   setCooldown(services.openWeather);
-    //   // For the weather api lets store it in the session storage.
-    //   // So the user does not need to wait 10 minutes for some sort of weather data
-    //   sessionStorage.setItem(
-    //     'LastWeatherUpdate',
-    //     JSON.stringify(wausauWeather)
-    //   );
-    //   console.log('Weather data:', wausauWeather);
-    //   const weatherHeader = document.getElementById('weatherHeader');
-    //   weatherHeader.textContent = `${wausauWeather.name} Weather`;
-    //   const weatherPara = document.getElementById('weatherPara');
-    //   weatherPara.textContent = `Wausu is currently ${
-    //     wausauWeather.main.temp
-    //   } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
-    // } else {
-    //   const wausauWeather = JSON.parse(
-    //     sessionStorage.getItem('LastWeatherUpdate')
-    //   );
-    //   console.log('Weather data:', wausauWeather);
-    //   const weatherHeader = document.getElementById('weatherHeader');
-    //   weatherHeader.textContent = `${wausauWeather.name} Weather`;
-    //   const weatherPara = document.getElementById('weatherPara');
-    //   weatherPara.textContent = `Wausu is currently ${
-    //     wausauWeather.main.temp
-    //   } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
-    // }
+    const isItWindy = (windMPH) => {
+      return windMPH > 10
+        ? 'It is quite windy outside'
+        : 'Not much wind as of right now.';
+    };
+    if (checkCooldown(services.openWeather)) {
+      const wausauWeather = await getWausauWeather;
+      setCooldown(services.openWeather);
+      // For the weather api lets store it in the session storage.
+      // So the user does not need to wait 10 minutes for some sort of weather data
+      sessionStorage.setItem(
+        'LastWeatherUpdate',
+        JSON.stringify(wausauWeather)
+      );
+      console.log('Weather data:', wausauWeather);
+      const weatherHeader = document.getElementById('weatherHeader');
+      weatherHeader.textContent = `${wausauWeather.name} Weather`;
+      const weatherPara = document.getElementById('weatherPara');
+      weatherPara.textContent = `Wausu is currently ${
+        wausauWeather.main.temp
+      } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+    } else {
+      const wausauWeather = JSON.parse(
+        sessionStorage.getItem('LastWeatherUpdate')
+      );
+      console.log('Weather data:', wausauWeather);
+      const weatherHeader = document.getElementById('weatherHeader');
+      weatherHeader.textContent = `${wausauWeather.name} Weather`;
+      const weatherPara = document.getElementById('weatherPara');
+      weatherPara.textContent = `Wausu is currently ${
+        wausauWeather.main.temp
+      } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+    }
 
     // Population of animals section.
     console.table(sessionStorage);
@@ -175,6 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let animal1 = new Animal(1, 'Tyson', 'Elephant');
     let animal2 = new Animal(2, 'Fury', 'Tiger');
     let animal3 = new Animal(3, 'Tai', 'Panda');
+    animal3.setOpenStatus = false;
     zoo.addAnimal(animal1);
     zoo.addAnimal(animal2);
     zoo.addAnimal(animal3);
@@ -188,6 +189,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         sessionStorageItems.clientAccessability,
         userRoles.guest
       );
+      document.getElementById('adminSection').classList.add('hidden');
     }
 
     if (checkCooldown(services.authenticationToken)) {
@@ -198,9 +200,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         sessionStorageItems.clientAccessability,
         userRoles.guest
       );
+      document.getElementById('adminSection').classList.add('hidden');
     } else {
       // do nothing. They already got a token.
     }
+
+    zoo.admitVisitor();
+    zoo.admitVisitor();
   } catch (e) {
     console.error(e.message);
   }
@@ -218,7 +224,7 @@ const filloutAdminInformaiton = () => {
     adminOpenStatus.innerText = 'Zoo is closed';
   }
 
-  adminGuestCount.textCinnerTextontent = `Current Guest Count ${zoo.visitorCount}`;
+  adminGuestCount.innerText = `Current Guest Count ${zoo.visitorCount}`;
 
   const animalListForAdmin = () => {
     let text = '';
@@ -263,7 +269,7 @@ document.getElementById('adminFunctionButton').addEventListener('click', () => {
 
 document
   .getElementById('admitGuestButton')
-  .addEventListener('click', zoo.admitVisitor());
+  .addEventListener('click', zoo.admitVisitor);
 
 document.getElementById('toggleZooStatus').addEventListener('click', () => {
   zoo.toggleZooStatus();
@@ -305,7 +311,7 @@ adminIDInput.addEventListener('input', () => {
 
 /**
  * Finds the animal in the zoo of a particular ID.
- * @param {Id of animal to find} id 
+ * @param {Id of animal to find} id
  * @returns The animal if an ID matches or false if no animal matches ID provided in parameter
  */
 const findAnimalById = function (id) {
@@ -331,16 +337,123 @@ const findAnimalById = function (id) {
 
 // animal div ID ex: 23_Evan
 const openAnimals = function () {
-  // This should all be divs with IDs.
-  const animalCards = document.querySelectorAll('.animalCard');
+  try {
+    // This should all be divs with IDs.
+    const animalCards = document.querySelectorAll('.animalCard');
 
-  animalCards.forEach((a) => {
-    console.log(a.id);
-  });
+    animalCards.forEach((a) => {
+      // This is a method that can use regex to find letters and take them out with a blank string and retunr just the number (as a string thus we cast it to a number).
+      // console.log(Number(a.id.replace(/\D/g, '')));
+      const animalID = Number(a.id.replace(/\D/g, ''));
+
+      // Finding that animal and next seeing if it is open or not.
+      let animalFound = findAnimalById(animalID);
+
+      if (animalFound.getOpenStatus === 'Open') {
+        a.classList.remove('hidden');
+      } else {
+        a.classList.add('hidden');
+      }
+    });
+  } catch (e) {
+    console.log(`Error in trying to find only open animals \n ${e.message}`);
+  }
 };
 
+const closedAnimals = function () {
+  try {
+    // This should all be divs with IDs.
+    const animalCards = document.querySelectorAll('.animalCard');
 
-setTimeout(() => {
-  console.log('event fired');
-  console.log(openAnimals());
-}, 5000);
+    animalCards.forEach((a) => {
+      // This is a method that can use regex to find letters and take them out with a blank string and retunr just the number.
+      // console.log(Number(a.id.replace(/\D/g, '')));
+
+      const animalID = Number(a.id.replace(/\D/g, ''));
+
+      // Finding that animal and next seeing if it is open or not.
+      let animalFound = findAnimalById(animalID);
+
+      if (animalFound.getOpenStatus === 'Closed') {
+        a.classList.remove('hidden');
+      } else {
+        a.classList.add('hidden');
+      }
+    });
+  } catch (e) {
+    console.log(`Error in trying to find only closed animals \n ${e.message}`);
+  }
+};
+
+const allAnimals = function () {
+  try {
+    // This should all be divs with IDs.
+    const animalCards = document.querySelectorAll('.animalCard');
+
+    animalCards.forEach((a) => {
+      a.classList.remove('hidden');
+    });
+  } catch (e) {
+    console.log(`Error in trying to find all animals \n ${e.message}`);
+  }
+};
+
+/**
+ * And now I can add this functionality to the buttons.
+ */
+
+document
+  .getElementById('openAnimalsFilter')
+  .addEventListener('click', openAnimals);
+document
+  .getElementById('closedAnimalsFilter')
+  .addEventListener('click', closedAnimals);
+document
+  .getElementById('allAnimalsFilter')
+  .addEventListener('click', allAnimals);
+
+// And here is a function that will give admin an ability to update an animals health status
+const updateHealthAnimalStatus = function () {
+  // We can double check role status here
+  // Prevent non-admins from accessing
+  const userRole = sessionStorage.getItem(
+    sessionStorageItems.clientAccessability
+  );
+  if (userRole !== userRoles.admin) {
+    document.getElementById('adminSection').classList.add('hidden');
+    return;
+  }
+
+  /**
+   * So the exit is set to false
+   * Until user updates an animal or types in exit
+   * they will keep getting prompted for an animal ID.
+   */
+  let exit = false;
+  while (!exit) {
+    let animalID = prompt(
+      'What is the ID of the animal you wish to change \n type exit to exit.'
+    );
+
+    let animal = findAnimalById(Number(animalID));
+    if (animalID === 'exit') {
+      exit = true;
+      return;
+    }
+    if (!animal) {
+      alert('Not a valid ID of an animal please try again.');
+    } else {
+      const newHealthStatus = prompt(
+        `What is ${animal.name} new health status?`
+      );
+      animal.setHealthstatus = newHealthStatus;
+
+      exit = true;
+      redrawAnimalSection();
+    }
+  }
+};
+
+document
+  .getElementById('updateAnimalHealthStatus')
+  .addEventListener('click', updateHealthAnimalStatus);

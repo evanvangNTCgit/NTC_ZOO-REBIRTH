@@ -68,9 +68,7 @@ footer > button {
   margin-right: 5px;
 }
 
-.hidden {
-  display: none;
-}
+
 
 /* Index Section */
 
@@ -133,6 +131,14 @@ footer > button {
 
 .addAnimalInputSection > input {
   padding: 10px;
+}
+
+#adminSection{
+  background-color: #fed766;
+  justify-content: center;
+  justify-self: center;
+  padding: 50px;
+  margin-top: 10px;
 }
 
 /* Registration Form */
@@ -234,4 +240,9 @@ footer > button {
   background-color: red;
   padding: 10px;
   margin-bottom: 50px;
+}
+
+/* Allows me to hide an element from user. */
+.hidden {
+  display: none;
 }
