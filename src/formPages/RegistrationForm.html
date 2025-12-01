@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="../stylesheets/homeStyles.css" />
+    <title>HTML 5 Boilerplate</title>
+    <script src="registrationForm.js" type="module" defer></script>
+  </head>
+  <body id="formPage">
+    <fieldset id="navFieldSet">
+      <nav id="navigationBar">
+        <ul>
+          <li>
+            <a href="../homePage/index.html">Home</a>
+          </li>
+        </ul>
+      </nav>
+    </fieldset>
+    <form id="membershipForm">
+      <fieldset>
+        <h1 class="registrationFormHeader">Your Information</h1>
+        <label for="fname">First Name:</label>
+        <input
+          id="fname"
+          type="text"
+          name="fname"
+          autocomplete="name"
+          placeholder="John"
+          min="2"
+          pattern="[A-Za-z]{2,15}"
+          required
+        />
+        <label for="email">Email:</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          placeholder="JohnD@gmail.com"
+          required
+        />
+      </fieldset>
+      <fieldset>
+        <div class="dropdown">
+          <label>Membership Type:</label>
+          <button class="dropbtn" id="dropbtnSelection">
+            Select Membership
+          </button>
+          <div class="dropdown-content" id="myDropdown">
+            <button value="Individual" id="individualselection">
+              Individual
+            </button>
+            <button value="Family" id="familyselection">Family</button>
+            <button value="Senior" id="seniorSelection">Senior</button>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label for="startdate">Start Date: </label>
+        <input id="startdate" type="date" name="startdate" required />
+      </fieldset>
+      <fieldset>
+        <h1 class="registrationFormHeader">Emergency Contact Information</h1>
+        <label for="emergencyfname">First Name:</label>
+        <input
+          id="emergencyfname"
+          type="text"
+          name="emergencyfname"
+          autocomplete="name"
+          placeholder="John"
+          min="2"
+          pattern="[A-Za-z]{2,15}"
+          required
+        />
+        <label for="emergencyemail">Email:</label>
+        <input
+          id="emergencyemail"
+          type="email"
+          name="emergencyemail"
+          autocomplete="email"
+          placeholder="JohnD@gmail.com"
+          required
+        />
+        <label for="emergencyphonenumber">Phone Number:</label>
+        <input
+          id="emergencyphonenumber"
+          type="tel"
+          name="emergencyphonenumber"
+          autocomplete="tel"
+          placeholder="715-123-4567"
+          required
+        />
+      </fieldset>
+      <fieldset id="submit-buttonFieldset">
+        <button type="submit" id="submit-button">Submit</button>
+      </fieldset>
+    </form>
+  </body>
+</html>

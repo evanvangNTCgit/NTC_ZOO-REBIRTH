@@ -2,8 +2,6 @@ import { getWausauWeather } from '../exports/openWeatherAPI.js';
 import { Animal } from '../exports/animalClass.js';
 import { getImagefromAPI } from '../exports/getImageFromAPI.js';
 import { validateID } from '../exports/validateAnimalID.js';
-// import { validateName } from '../exports/validateName.js';
-// import { validateSpecies } from '../exports/validateSpecies.js';
 import { properString } from '../exports/properString.js';
 import { stringSanitize } from '../exports/sanitize.js';
 import { generateCSRFToken } from '../exports/generateCSRFToken.js';

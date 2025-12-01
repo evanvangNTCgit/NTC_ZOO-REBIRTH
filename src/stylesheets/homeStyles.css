@@ -5,6 +5,11 @@
   font-family: sans-serif;
 }
 
+a{
+  text-decoration: none;
+  color: white;
+}
+
 body {
   background-color: #8b6a68;
 }
@@ -113,4 +118,40 @@ footer > button {
 
 .addAnimalInputSection > input {
   padding: 10px;
+}
+
+/* Registration Form */
+
+.dropdown-content > button {
+  margin: 15px 0px 15px 0px;
+  font-size: 20px;
+  display: inline;
+  background-color: white;
+}
+
+#membershipForm {
+  margin-top: 15px;
+  justify-self: center;
+  background-color: #226ce0;
+}
+
+#formPage > form > fieldset {
+  border-color: rgb(0, 0, 0);
+  margin-bottom: 10px;
+}
+
+#formPage > form > fieldset > input {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.registrationFormHeader {
+  color: black;
+  background-color: #FED766;
+  margin: 0px 0px 20px 0px;
+}
+
+#submit-buttonFieldset {
+  justify-content: center;
+  display: flex;
 }
