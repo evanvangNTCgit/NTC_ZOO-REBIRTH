@@ -1,3 +1,12 @@
+/**
+ * This is the animal class.
+ * It requires an ID, Name, and a Species
+ * 
+ * The maintenance, coordinates, as well as health status can be modified after instantiation of the animal.
+ * @param {identification number of the animal CANNOT BE SHARED WITH TWO OR MORE ANIMALS} id 
+ * @param {Name of the animal} name 
+ * @param {Species of the animal} species 
+ */
 export const Animal = class {
   #healthStatus;
   #openStatus;
