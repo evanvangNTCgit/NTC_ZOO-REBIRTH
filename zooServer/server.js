@@ -29,6 +29,10 @@ app.use(express.text());
 // Tracking visitors.
 let visitorCount = 0;
 let currentAdmissionProfit = 0;
+
+// When the client admits a visitor they do a post that gets handled here
+// First we increment our visitor count seen on server side.
+// Then show a potential profit we made.
 app.post('/admitVisitor', (req, res) => {
   try {
     visitorCount += 1;
@@ -49,7 +53,11 @@ app.post('/admitVisitor', (req, res) => {
 // A route for seeing live visitor count.
 app.get('/liveVisitorCount', (req, res) => {
   try {
+
+    // Shoe that someone is viewing the visitor count.
     console.log('user is viewing live visitor count');
+
+    // Show the client current visitor count.
     res.send(`Here is the visitor count ${visitorCount}`);
     // throw new Error('test');
   } catch (e) {
@@ -69,6 +77,7 @@ app.post('/currentAnimalHealthTracking', (req, res) => {
   }
 });
 
+// When the user wishes to see current animal health tracking capture their current list of zoo animals
 app.get('/currentAnimalHealthTracking', (req, res) => {
   try {
     console.log('User is viewing current animal health status');
@@ -89,6 +98,7 @@ app.get('/currentAnimalHealthTracking', (req, res) => {
 });
 
 // Here is a route for me to see on the server that someone edited an animal health status.
+// We collect the request body that contains the data of what operation was performed.
 app.post('/animalHealthStatusUpdate', (req, res) => {
     try {
         console.log(req.body);
@@ -101,31 +111,4 @@ app.post('/animalHealthStatusUpdate', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server is listening at http://localhost:${PORT}`);
-});
-
-// Testing \/\/\/\/\\/\/\/\\/\/\/\/\\/\/\/\/\/\/\/
-// GET route
-app.get('/test', (req, res) => {
-  // Log the request URL
-  console.log('Request URL:', req.url);
-
-  // Log the request method
-  console.log('Request Method:', req.method);
-
-  //   // Log the request headers
-  //   console.log('Request Headers:', req.headers);
-
-  // Sending a response
-  res.send('Hello World!');
-});
-
-// Setting up a route for monitoring animal health.
-app.get('/animalHealth', (req, res) => {
-  console.log('User is monitoring animal health');
-  res.sendFile(
-    path.join(
-      __dirname,
-      '../zooServer/AnimalHealthMonitoring/animalHealthMonitor.html'
-    )
-  );
 });
