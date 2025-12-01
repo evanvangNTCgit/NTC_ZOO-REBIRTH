@@ -116,7 +116,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     // Weather Section.
     // TODO
-    // MAKE A COOL DOWN FOR API CALLS
     // Uncomment this when ready to turn in..
     // const isItWindy = (windMPH) => {
     //   return windMPH > 10
@@ -213,9 +212,6 @@ const filloutAdminInformaiton = () => {
   };
   adminZooList.innerText = animalListForAdmin();
 };
-
-// TODO:
-// Add the admin stuff.
 document.getElementById('adminFunctionButton').addEventListener('click', () => {
   // If they are not an admin do not let them see the dash board.
   if (
@@ -293,3 +289,9 @@ adminIDInput.addEventListener('input', () => {
     window.alert('Welcome Admin!');
   }
 });
+
+
+// TODO
+/**
+ * Need to filter animals by open status
+ */

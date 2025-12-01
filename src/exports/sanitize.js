@@ -1,3 +1,9 @@
+/**
+ * Checks every character in the string to see if any 
+ * SQL injection or XSS characters/phrases are used.
+ * @param {String to sanitize} string 
+ * @returns The sanitized string
+ */
 export const stringSanitize = function (string) {
   try {
     // Check if a string is passed in...

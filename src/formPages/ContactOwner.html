@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="../stylesheets/homeStyles.css" />
+    <title>HTML 5 Boilerplate</title>
+    <script src="contact.js" type="module" defer></script>
+  </head>
+  <body>
+    <fieldset id="navFieldSet">
+      <nav id="navigationBar">
+        <ul>
+          <li>
+            <a href="../homePage/index.html">Home</a>
+          </li>
+        </ul>
+      </nav>
+    </fieldset>
+
+    <section id="contactFormSection" style="margin-top: 20px;">
+      <div class="contact-form-container">
+        <h2 id="evanH2">Contact Evan Vang</h2>
+        <form id="contactForm">
+          <div class="inputArea">
+            <label for="name">Name</label>
+            <!--Maxing out the name input-->
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Joe"
+              max="30"
+            />
+          </div>
+
+          <div class="inputArea">
+            <label for="email">Email</label>
+            <!--According to stack overflow a email cannot exceed 254 characters.-->
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Joe123@gmail.com"
+              max="254"
+            />
+          </div>
+
+          <div class="inputArea">
+            <label for="phoneNumber"> Phone Number: </label>
+            <!--According to stack overflow again at most it could be 15 characters-->
+            <input
+              type="tel"
+              id="phoneNumber"
+              name="phoneNumber"
+              placeholder="715-123-4567"
+              max="15"
+              required
+            />
+          </div>
+
+          <div class="inputArea">
+            <label for="message">Message</label>
+            <p>200 character limit</p>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Your Message"
+              rows="5"
+              maxlength="200"
+            ></textarea>
+          </div>
+          <button type="submit" id="submit-button">Submit</button>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>

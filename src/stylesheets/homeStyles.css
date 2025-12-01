@@ -5,7 +5,7 @@
   font-family: sans-serif;
 }
 
-a{
+a {
   text-decoration: none;
   color: white;
 }
@@ -74,9 +74,9 @@ footer > button {
 
 /* Index Section */
 
-#weatherDiv{
-    background-color: rgba(0, 128, 0, 0.5);
-    padding: 5px;
+#weatherDiv {
+  background-color: rgba(0, 128, 0, 0.5);
+  padding: 5px;
 }
 
 #animalSection {
@@ -112,8 +112,8 @@ footer > button {
   color: white;
 }
 
-.addAnimalInputSection{
-    margin: 10px;
+.addAnimalInputSection {
+  margin: 10px;
 }
 
 .addAnimalInputSection > input {
@@ -147,11 +147,53 @@ footer > button {
 
 .registrationFormHeader {
   color: black;
-  background-color: #FED766;
+  background-color: #fed766;
   margin: 0px 0px 20px 0px;
 }
 
 #submit-buttonFieldset {
   justify-content: center;
   display: flex;
+}
+
+/* CONTACT FORM AREA */
+#contactFormSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-form-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
+}
+
+.inputArea {
+  margin: 50px;
+  background-color: burlywood;
+  padding: 10px;
+}
+
+.inputArea > input {
+  margin: 10px;
+}
+
+.inputArea > textarea {
+  margin: 15px;
+  display: block;
+  padding: 10px;
+}
+
+#submit-button {
+  display: flex;
+  justify-self: center;
+  padding: 5px;
+}
+
+#submit-button:hover {
+  cursor: pointer;
 }
