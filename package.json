@@ -5,7 +5,6 @@
   "main": "index.js",
 "scripts": {
   "start": "node zooServer/server.js",
-  "dev": "nodemon zooServer/server.js",
   "test": "echo \"Dummy test passed\""
 }
 ,
