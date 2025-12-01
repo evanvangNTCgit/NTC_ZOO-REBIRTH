@@ -126,6 +126,33 @@ document.getElementById('submit-button').addEventListener('click', (e) => {
     console.log(`Error in submitting registration form \n ${e.message}`);
   }
 });
+const individualselectionBTN = document.getElementById('individualselection');
+const familyselectionBTN = document.getElementById('familyselection');
+const seniorSelectionBTN = document.getElementById('seniorSelection');
+
+/**
+ * This function will change the membership button selection coloring accoring to user selection.
+ * @param {Membership user wishes to register to} membership
+ */
+const handleMembershipChange = function (membership) {
+  switch (membership) {
+    case membershipValue.individual:
+      individualselectionBTN.style.backgroundColor = 'green';
+      familyselectionBTN.style.backgroundColor = 'white';
+      seniorSelectionBTN.style.backgroundColor = 'white';
+      break;
+    case membershipValue.family:
+      individualselectionBTN.style.backgroundColor = 'white';
+      familyselectionBTN.style.backgroundColor = 'green';
+      seniorSelectionBTN.style.backgroundColor = 'white';
+      break;
+    case membershipValue.senior:
+      individualselectionBTN.style.backgroundColor = 'white';
+      familyselectionBTN.style.backgroundColor = 'white';
+      seniorSelectionBTN.style.backgroundColor = 'green';
+      break;
+  }
+};
 
 // These are the membership selection buttons.
 // First I will make an enumeration of the only membership values available.
@@ -135,14 +162,20 @@ const membershipValue = {
   family: 'Family',
   senior: 'Senior',
 };
-document.getElementById('individualselection').addEventListener('click', () => {
+
+individualselectionBTN.addEventListener('click', () => {
   userSubmission.changeMembershipType(membershipValue.individual);
+  handleMembershipChange(membershipValue.individual);
 });
-document.getElementById('familyselection').addEventListener('click', () => {
+
+familyselectionBTN.addEventListener('click', () => {
   userSubmission.changeMembershipType(membershipValue.family);
+  handleMembershipChange(membershipValue.family);
 });
-document.getElementById('seniorSelection').addEventListener('click', () => {
+
+seniorSelectionBTN.addEventListener('click', () => {
   userSubmission.changeMembershipType(membershipValue.senior);
+  handleMembershipChange(membershipValue.senior);
 });
 
 document.addEventListener('DOMContentLoaded', () => {

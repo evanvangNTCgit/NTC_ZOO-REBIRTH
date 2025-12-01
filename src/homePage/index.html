@@ -18,7 +18,9 @@
           <a href="../formPages/ContactOwner.html">Contact Zoo Owner</a>
         </li>
         <li>
-          <a href="../locationInformation/locations.html">Location Information </a>
+          <a href="../locationInformation/locations.html"
+            >Location Information
+          </a>
         </li>
       </ul>
     </nav>
@@ -85,25 +87,33 @@
     </section>
 
     <!-- Admin Dashboard Section -->
-     <section id="adminSection" class="hidden">
-        <h1>Zoo Open Status</h1>
-        <p id="adminopenstatus">The zoo is currently open</p>
+    <section id="adminSection" class="hidden">
+      <h1>Zoo Open Status</h1>
+      <p id="adminopenstatus">The zoo is currently open</p>
 
-        <h1>Zoo Guest Count</h1>
-        <p id="adminguestcount">The zoo currently has X people</p>
+      <h1>Zoo Guest Count</h1>
+      <p id="adminguestcount">The zoo currently has X people</p>
+      <button id="liveGuestCount">See Live Count</button>
 
-        <h1>List Of Animal In Zoo</h1>
-        <p id="adminzoolist"> blah blah blah blah</p>
+      <h1>List Of Animal In Zoo</h1>
+      <p id="adminzoolist">blah blah blah blah</p>
 
-        <h1>Update An Animal Health Status</h1>
-        <button id="updateAnimalHealthStatus">Update</button>
-     </section>
+      <h1>Update An Animal Health Status</h1>
+      <button id="updateAnimalHealthStatus">Update</button>
+      <button id="liveHealthTracking">Live Health Tracking</button>
+    </section>
     <footer>
-        <input style="float: right; padding: 2px;" type="text" id="adminID" class="hidden" placeholder="ID"/>
-        <button id="adminLogIn" style="float: right;">Admin Login</button>
+      <input
+        style="float: right; padding: 2px"
+        type="text"
+        id="adminID"
+        class="hidden"
+        placeholder="ID"
+      />
+      <button id="adminLogIn" style="float: right">Admin Login</button>
       <button id="adminFunctionButton">Admin Functionality</button>
       <button id="admitGuestButton">Admit Guest</button>
-      <button id="toggleZooStatus" style="margin-right: 0px;">Close Zoo</button>
+      <button id="toggleZooStatus" style="margin-right: 0px">Close Zoo</button>
     </footer>
   </body>
 </html>

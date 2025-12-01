@@ -33,6 +33,14 @@ const zoo = {
   visitorCount: 0,
   admitVisitor: () => {
     zoo.visitorCount += 1;
+
+    // It automatically admits two for zoo start up.
+    // Sprint C2: NTC Zoo Tracking visitors:
+    fetch('/admitVisitor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ zooOperation: 'admitted a new visitor' }),
+    });
   },
 };
 
@@ -229,7 +237,7 @@ const filloutAdminInformaiton = () => {
   const animalListForAdmin = () => {
     let text = '';
     zoo.animalsList.forEach((a) => {
-      text += `ID: ${a.id} Name: ${a.name} Species: ${a.species}\n`;
+      text += `ID: ${a.id} || Name: ${a.name} || Species: ${a.species}\n`;
     });
 
     return text;
@@ -270,6 +278,26 @@ document.getElementById('adminFunctionButton').addEventListener('click', () => {
 document
   .getElementById('admitGuestButton')
   .addEventListener('click', zoo.admitVisitor);
+
+// Sprint C2: NTC Zoo Part 2 a route for live visitor tracking
+/**
+ * This anonymous function will route the user into the live visitor tracking area
+ */
+document.getElementById('liveGuestCount').addEventListener('click', () => {
+  window.location.href = '/liveVisitorCount';
+});
+
+// Sprint C2: NTC Zoo Part 2 a route for live animal health tracking
+document.getElementById('liveHealthTracking').addEventListener('click', () => {
+  // Posting the current animals list of the zoo.
+  fetch('/liveAnimalHealthTracking', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(zoo.animalsList)
+  });
+
+  window.location.href = '/liveAnimalHealthTracking';
+});
 
 document.getElementById('toggleZooStatus').addEventListener('click', () => {
   zoo.toggleZooStatus();
