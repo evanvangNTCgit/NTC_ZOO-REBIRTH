@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+body {
+  background-color: #8b6a68;
+}
+
+#siteInfo {
+  margin: 15px;
+}
+
+button {
+  padding: 2px;
+}
+
+button:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+nav > ul {
+  list-style: none;
+  color: white;
+  display: flex;
+}
+
+nav > ul > li {
+  margin: 10px;
+  background-color: #f24238;
+  padding: 2px;
+}
+
+nav > ul > li:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  background-color: #226ce0;
+}
+
+section {
+  padding: 5px;
+}
+
+footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #226ce0;
+  padding: 5px;
+  text-align: center;
+}
+
+footer > button {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+
+
+/* Index Section */
+
+#indexBody{
+  margin-bottom: 25px;
+}
+
+#weatherDiv {
+  background-color: rgba(0, 128, 0, 0.5);
+  padding: 5px;
+}
+
+#animalOpenFilterSection{
+  background-color: rgba(254, 215, 102, 0.5);
+  display: flex;
+  justify-content: center;
+}
+
+#animalOpenFilterSection > button {
+  margin: 0px 5px 0px 5px;
+  font-size: 20px;
+}
+
+#animalSection {
+  margin-top: 10px;
+  background-color: rgba(254, 215, 102, 0.5);
+  justify-items: center;
+  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+#addAnimalSection {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  background-color: rgba(254, 215, 102, 0.5);
+  justify-items: center;
+}
+
+.animalCard {
+  display: block;
+  background-color: #226ce0;
+  padding: 5px;
+  margin-bottom: 10px;
+}
+
+.animalCard > img {
+  width: 100px;
+  height: 100px;
+}
+
+.animalCard > p {
+  color: white;
+}
+
+.addAnimalInputSection {
+  margin: 10px;
+}
+
+.addAnimalInputSection > input {
+  padding: 10px;
+}
+
+#adminSection{
+  background-color: #fed766;
+  justify-content: center;
+  justify-self: center;
+  padding: 50px;
+  margin-top: 10px;
+}
+
+/* Registration Form */
+
+.dropdown-content > button {
+  margin: 15px 0px 15px 0px;
+  font-size: 20px;
+  display: inline;
+  background-color: white;
+}
+
+#membershipForm {
+  margin-top: 15px;
+  justify-self: center;
+  background-color: #226ce0;
+}
+
+#formPage > form > fieldset {
+  border-color: rgb(0, 0, 0);
+  margin-bottom: 10px;
+}
+
+#formPage > form > fieldset > input {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.registrationFormHeader {
+  color: black;
+  background-color: #fed766;
+  margin: 0px 0px 20px 0px;
+}
+
+#submit-buttonFieldset {
+  justify-content: center;
+  display: flex;
+}
+
+/* CONTACT FORM AREA */
+#contactFormSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-form-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
+}
+
+.inputArea {
+  margin: 50px;
+  background-color: burlywood;
+  padding: 10px;
+}
+
+.inputArea > input {
+  margin: 10px;
+}
+
+.inputArea > textarea {
+  margin: 15px;
+  display: block;
+  padding: 10px;
+}
+
+#submit-button {
+  display: flex;
+  justify-self: center;
+  padding: 5px;
+}
+
+#submit-button:hover {
+  cursor: pointer;
+}
+
+/* Location Area */
+.locationMap {
+  height: 500px;
+  width: 500px;
+}
+
+.locationDiv {
+  background-color: cadetblue;
+  width: fit-content;
+  padding: 10px;
+}
+
+.locationSection {
+  padding: 25px;
+  justify-self: center;
+}
+
+#clientLocation {
+  background-color: red;
+  padding: 10px;
+  margin-bottom: 50px;
+}
+
+/* Allows me to hide an element from user. */
+.hidden {
+  display: none;
+}

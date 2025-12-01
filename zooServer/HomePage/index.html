@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="../stylesheets/homeStyles.css" />
+    <title>Evan's Zoo</title>
+    <script src="script.js" type="module" defer></script>
+  </head>
+  <body id="indexBody">
+    <nav>
+      <ul>
+        <li>
+          <a href="../formPages/RegistrationForm.html">Registration Form</a>
+        </li>
+        <li>
+          <a href="../formPages/ContactOwner.html">Contact Zoo Owner</a>
+        </li>
+        <li>
+          <a href="../locationInformation/locations.html">Location Information </a>
+        </li>
+      </ul>
+    </nav>
+    <section id="siteInfo" class="nonAdmin">
+      <section>
+        <div id="weatherDiv">
+          <h1 id="weatherHeader">Wausau Weather</h1>
+          <p id="weatherPara">blah blah blah blah blah blah blah</p>
+        </div>
+      </section>
+
+      <section id="animalOpenFilterSection">
+        <button id="openAnimalsFilter">Open Animals</button>
+        <button id="closedAnimalsFilter">Closed Animals</button>
+        <button id="allAnimalsFilter">All Animals</button>
+      </section>
+
+      <section id="animalSection"></section>
+
+      <section id="addAnimalSection">
+        <section class="addAnimalSection">
+          <div class="addAnimalInputSection">
+            <label id="addAnimalLabel">Add an animal</label>
+          </div>
+          <div class="addAnimalInputSection">
+            <p>ID:</p>
+            <input
+              type="number"
+              id="idInput"
+              min="1"
+              class="addAnimalInputField"
+            />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Name:</p>
+            <input type="text" id="nameInput" class="addAnimalInputField" />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Species:</p>
+            <input type="text" id="speciesInput" class="addAnimalInputField" />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Open Status: (Checked means yes)</p>
+            <input
+              type="checkbox"
+              id="openStatusInput"
+              class="addAnimalInputField"
+              checked
+            />
+          </div>
+          <div class="addAnimalInputSection">
+            <p>Health Status</p>
+            <input
+              type="text"
+              id="healthStatusInput"
+              class="addAnimalInputField"
+            />
+          </div>
+          <div class="addAnimalInputSection">
+            <button id="addAnimalButton">Add Animal</button>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <!-- Admin Dashboard Section -->
+     <section id="adminSection" class="hidden">
+        <h1>Zoo Open Status</h1>
+        <p id="adminopenstatus">The zoo is currently open</p>
+
+        <h1>Zoo Guest Count</h1>
+        <p id="adminguestcount">The zoo currently has X people</p>
+
+        <h1>List Of Animal In Zoo</h1>
+        <p id="adminzoolist"> blah blah blah blah</p>
+
+        <h1>Update An Animal Health Status</h1>
+        <button id="updateAnimalHealthStatus">Update</button>
+     </section>
+    <footer>
+        <input style="float: right; padding: 2px;" type="text" id="adminID" class="hidden" placeholder="ID"/>
+        <button id="adminLogIn" style="float: right;">Admin Login</button>
+      <button id="adminFunctionButton">Admin Functionality</button>
+      <button id="admitGuestButton">Admit Guest</button>
+      <button id="toggleZooStatus" style="margin-right: 0px;">Close Zoo</button>
+    </footer>
+  </body>
+</html>
