@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "npx nodemon zooServer/server.js",
+    "start": "npm nodemon zooServer/server.js",
     "test": "echo \"Dummy test passed\""
   },
   "keywords": [],
