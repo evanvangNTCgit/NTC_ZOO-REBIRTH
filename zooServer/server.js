@@ -1,7 +1,16 @@
 const path = require('path');
+const rateLimit = require('express-rate-limit');
 const express = require('express');
 const app = express();
-const PORT = process.env.PORT || 3000;
+const portNumber = process.env.PORT || 3000;
+
+const limit = rateLimit({
+  windowMs: 600000, // 10 minutes in milliseconds.
+  max: 100,
+  message: 'Too many request',
+});
+
+app.use(limit);
 
 // Giving server access to static zoo files.
 app.use(express.static(path.join(__dirname, '../src')));
@@ -49,7 +58,6 @@ app.post('/admitVisitor', (req, res) => {
 // A route for seeing live visitor count.
 app.get('/liveVisitorCount', (req, res) => {
   try {
-
     // Shoe that someone is viewing the visitor count.
     console.log('user is viewing live visitor count');
 
@@ -96,15 +104,14 @@ app.get('/currentAnimalHealthTracking', (req, res) => {
 // Here is a route for me to see on the server that someone edited an animal health status.
 // We collect the request body that contains the data of what operation was performed.
 app.post('/animalHealthStatusUpdate', (req, res) => {
-    try {
-        console.log(req.body);
-    }
-    catch (e){
-        console.error(`Error in updating animal health status \n ${e.message}`);
-        res.sendStatus(500);
-    }
-})
+  try {
+    console.log(req.body);
+  } catch (e) {
+    console.error(`Error in updating animal health status \n ${e.message}`);
+    res.sendStatus(500);
+  }
+});
 
-app.listen(PORT, () => {
-  console.log(`Server is listening at http://localhost:${PORT}`);
+app.listen(portNumber, () => {
+  console.log(`Server is listening at http://localhost:${portNumber}`);
 });
