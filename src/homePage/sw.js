@@ -5,10 +5,7 @@
 
 let cacheName = 'CSv4';
 
-// TODO
-// Left off on trying to cache all the proper files.
-// I believe I just have to rename the file paths.
-// Files to cache.
+
 const cachedFiles = [
   '/',
   '/index.html',
