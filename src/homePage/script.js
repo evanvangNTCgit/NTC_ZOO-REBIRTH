@@ -11,8 +11,6 @@ import {
   userRoles,
   sessionStorageItems,
 } from '../exports/servicesEnumerations.js';
-console.log('Admin functionality is now in the footer!');
-
 // The global zoo object
 const zoo = {
   animalsList: [],
@@ -148,46 +146,63 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    // Weather Section.
-    // TODO
-    // Uncomment this when ready to turn in..
-    const isItWindy = (windMPH) => {
-      return windMPH > 10
-        ? 'It is quite windy outside'
-        : 'Not much wind as of right now.';
+    // Service Worker Registration
+    const registerServiceWorker = async () => {
+      try {
+        // Check if service workers are supported
+        if ('serviceWorker' in navigator) {
+          const registration = await navigator.serviceWorker.register('/sw.js');
+          console.log('Service Worker registered:', registration);
+        } else {
+          console.log('Service Workers are not supported in this browser.');
+        }
+      } catch (error) {
+        console.error('Service Worker registration failed:', error);
+      }
     };
-    if (checkCooldown(services.openWeather)) {
-      const wausauWeather = await getWausauWeather;
-      setCooldown(services.openWeather);
-      // For the weather api lets store it in the session storage.
-      // So the user does not need to wait 10 minutes for some sort of weather data
-      sessionStorage.setItem(
-        'LastWeatherUpdate',
-        JSON.stringify(wausauWeather)
-      );
-      console.log('Weather data:', wausauWeather);
-      const weatherHeader = document.getElementById('weatherHeader');
-      weatherHeader.textContent = `${wausauWeather.name} Weather`;
-      const weatherPara = document.getElementById('weatherPara');
-      weatherPara.textContent = `Wausu is currently ${
-        wausauWeather.main.temp
-      } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
-    } else {
-      const wausauWeather = JSON.parse(
-        sessionStorage.getItem('LastWeatherUpdate')
-      );
-      console.log('Weather data:', wausauWeather);
-      const weatherHeader = document.getElementById('weatherHeader');
-      weatherHeader.textContent = `${wausauWeather.name} Weather`;
-      const weatherPara = document.getElementById('weatherPara');
-      weatherPara.textContent = `Wausu is currently ${
-        wausauWeather.main.temp
-      } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+    if ('serviceWorker' in navigator) {
+      registerServiceWorker();
     }
 
+    // TODO
+    // const isItWindy = (windMPH) => {
+    //   return windMPH > 10
+    //     ? 'It is quite windy outside'
+    //     : 'Not much wind as of right now.';
+    // };
+    // if (checkCooldown(services.openWeather)) {
+    //   const wausauWeather = await getWausauWeather;
+    //   setCooldown(services.openWeather);
+    //   // For the weather api lets store it in the session storage.
+    //   // So the user does not need to wait 10 minutes for some sort of weather data
+    //   sessionStorage.setItem(
+    //     'LastWeatherUpdate',
+    //     JSON.stringify(wausauWeather)
+    //   );
+    //   console.log('Weather data:', wausauWeather);
+    //   const weatherHeader = document.getElementById('weatherHeader');
+    //   weatherHeader.textContent = `${wausauWeather.name} Weather`;
+    //   const weatherPara = document.getElementById('weatherPara');
+    //   weatherPara.textContent = `Wausu is currently ${
+    //     wausauWeather.main.temp
+    //   } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+    // } else {
+    //   const wausauWeather = JSON.parse(
+    //     sessionStorage.getItem('LastWeatherUpdate')
+    //   );
+    //   console.log('Weather data:', wausauWeather);
+    //   const weatherHeader = document.getElementById('weatherHeader');
+    //   weatherHeader.textContent = `${wausauWeather.name} Weather`;
+    //   const weatherPara = document.getElementById('weatherPara');
+    //   weatherPara.textContent = `Wausu is currently ${
+    //     wausauWeather.main.temp
+    //   } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+    // }
+
     // Population of animals section.
-    console.table(sessionStorage);
-    console.log('Admin ID: 1084326');
+    setTimeout(() => {
+      console.log('Admin ID: 1084326');
+    }, 2000);
     let animal1 = new Animal(1, 'Tyson', 'Elephant');
     let animal2 = new Animal(2, 'Fury', 'Tiger');
     let animal3 = new Animal(3, 'Tai', 'Panda');
@@ -220,9 +235,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
       // do nothing. They already got a token.
     }
-
-    zoo.admitVisitor();
-    zoo.admitVisitor();
   } catch (e) {
     console.error(e.message);
   }
