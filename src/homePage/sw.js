@@ -13,6 +13,7 @@ const cachedFiles = [
   '/script.js',
   '/stylesheets/homeStyles.css',
   '/locationInformation/locations.html',
+  'locationInformation/locations.js',
   '/formPages/contact.js',
   '/formPages/ContactOwner.html',
   '/formPages/RegistrationForm.html',
