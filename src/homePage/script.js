@@ -6,6 +6,7 @@ import { properString } from '../exports/properString.js';
 import { stringSanitize } from '../exports/sanitize.js';
 import { generateCSRFToken } from '../exports/generateCSRFToken.js';
 import { setCooldown, checkCooldown } from '../exports/API_Cooldown.js';
+import { notify } from './notify.js';
 import {
   services,
   userRoles,
@@ -163,6 +164,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     if ('serviceWorker' in navigator) {
       registerServiceWorker();
+    }
+
+    const askForNotification = () => {
+      try {
+        Notification.requestPermission((status) => {
+          console.log('Notification permission status:', status);
+        });
+      } catch (e) {
+        console.log('Error happened requesting for notification Permission', e);
+      }
+    };
+    // Check for notification support.
+    if ('Notification' in window) {
+      askForNotification();
+    } else {
+      console.log('Notifications are not supported by this browser.');
     }
 
     // TODO
@@ -503,6 +520,13 @@ const updateHealthAnimalStatus = function () {
       });
 
       animal.setHealthstatus = newHealthStatus;
+      const options = {
+        icon: 'icon-192x192.png',
+        data: {
+          timestamp: Date.now(),
+        },
+      };
+      notify(`Successfully Changed Health Status for ${animal.name}`, options);
 
       exit = true;
       redrawAnimalSection();
@@ -513,3 +537,10 @@ const updateHealthAnimalStatus = function () {
 document
   .getElementById('updateAnimalHealthStatus')
   .addEventListener('click', updateHealthAnimalStatus);
+
+  const test = () => {
+    notify('This worked', null);
+  }
+document
+  .getElementById('testing')
+  .addEventListener('click', test);

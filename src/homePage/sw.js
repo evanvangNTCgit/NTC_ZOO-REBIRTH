@@ -35,6 +35,7 @@ const cachedFiles = [
   '/exports/validatePhoneNum.js',
   '/exports/validateSpecies.js',
   '/documents/catPlaceholder.jpg',
+  '/notify.js',
 ];
 
 // Justice Code
