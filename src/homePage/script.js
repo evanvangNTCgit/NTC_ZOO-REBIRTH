@@ -11,6 +11,7 @@ import {
   userRoles,
   sessionStorageItems,
 } from '../exports/servicesEnumerations.js';
+
 // The global zoo object
 const zoo = {
   animalsList: [],
@@ -70,7 +71,7 @@ const populateAnimalSection = async () => {
         img.src = imageDisplay.photos[1].src.tiny;
       } catch (e) {
         console.log(e.message);
-        img.src = '../../documents/catPlaceholder.jpg';
+        img.src = '/documents/catPlaceholder.jpg';
       }
 
       idpara.textContent = `ID: ${zoo.animalsList[i].id}`;
@@ -200,9 +201,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // }
 
     // Population of animals section.
-    setTimeout(() => {
-      console.log('Admin ID: 1084326');
-    }, 2000);
     let animal1 = new Animal(1, 'Tyson', 'Elephant');
     let animal2 = new Animal(2, 'Fury', 'Tiger');
     let animal3 = new Animal(3, 'Tai', 'Panda');

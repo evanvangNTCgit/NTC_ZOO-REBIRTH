@@ -2,6 +2,11 @@ const apiKey = 'XPjnWi210180dISJ2Z6K9eH4FExGveCdv57xHMoje9DvcfddHkQKqExu';
 export const getImagefromAPI = async function(query) {
   const url = `https://api.pexels.com/v1/search?query=${query}`;
   try {
+  
+    if(!navigator.onLine){
+      throw new Error('Offline: Cannot fetch image from API');
+    }
+
     const response = await fetch(url, {
       method: 'GET',
       headers: {

@@ -4,14 +4,15 @@ const express = require('express');
 const app = express();
 const portNumber = process.env.PORT || 3000;
 
+// TODO
 // Found a way to limit client requests.
-const limit = rateLimit({
-  windowMs: 600000, // 10 minutes in milliseconds.
-  max: 500,
-  message: 'Too many request',
-});
+// const limit = rateLimit({
+//   windowMs: 600000, // 10 minutes in milliseconds.
+//   max: 500,
+//   message: 'Too many request',
+// });
 
-app.get('/src/exports/openWeatherAPI.js', limit);
+// app.get('/src/exports/openWeatherAPI.js', limit);
 
 // Giving server access to static zoo files.
 app.use(express.static(path.join(__dirname, '../src')));
