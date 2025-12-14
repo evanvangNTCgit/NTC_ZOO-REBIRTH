@@ -8,9 +8,6 @@
     "dev": "nodemon zooServer/server.js",
     "test": "echo \"Dummy test passed\""
   },
-  "engines":{
-    "node": "20.x"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
