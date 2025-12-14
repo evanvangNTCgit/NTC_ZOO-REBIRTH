@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "test": "echo \"Dummy test passed\""
+    "test": "echo \"Dummy test passed\"",
+    "postinstall": "rimraf node_modules/flatted/php"
   },
   "keywords": [],
   "author": "",
