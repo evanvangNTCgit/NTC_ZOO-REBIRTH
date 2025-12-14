@@ -15,16 +15,16 @@ const limit = rateLimit({
 app.get('/src/exports/openWeatherAPI.js', limit);
 
 // Giving server access to static zoo files.
-app.use(express.static(path.join(__dirname, '../src')));
-app.use(express.static(path.join(__dirname, '../src/exports')));
-app.use(express.static(path.join(__dirname, '../src/homePage')));
+app.use(express.static(path.join(__dirname, '/src')));
+app.use(express.static(path.join(__dirname, '/src/exports')));
+app.use(express.static(path.join(__dirname, '/src/homePage')));
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../src/homePage/index.html'));
+  res.sendFile(path.join(__dirname, '/src/homePage/index.html'));
 });
 
 app.use(
-  express.static(path.join(__dirname, '../zooServer/AnimalHealthMonitoring'))
+  express.static(path.join(__dirname, '/zooServer/AnimalHealthMonitoring'))
 );
 
 // This allows me to parse JSON

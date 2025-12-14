@@ -2,10 +2,10 @@
   "name": "ntc_zoo",
   "version": "1.0.0",
   "description": "",
-  "main": "zooServer/server.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node zooServer/server.js",
-    "dev": "nodemon zooServer/server.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
     "test": "echo \"Dummy test passed\""
   },
   "keywords": [],
