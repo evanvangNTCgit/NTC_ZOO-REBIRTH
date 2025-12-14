@@ -57,7 +57,21 @@ const populateAnimalSection = async () => {
     const animalSection = document.getElementById('animalSection');
 
     for (let i = 0; i < zoo.animalsList.length; i++) {
-      const imageDisplay = await getImagefromAPI(zoo.animalsList[i].species);
+      // const imageDisplay = await getImagefromAPI(zoo.animalsList[i].species)
+      // .catch(() => {
+      //   return '/documents/catPlaceholder.jpg';
+      // });
+      // Cant make this fetch if offline to lets try this.
+      let imageDisplay;
+      try {
+        // Attempt to get the image from the API
+        imageDisplay = await getImagefromAPI(zoo.animalsList[i].species);
+      } catch {
+        console.log(
+          `YOU ARE OFFLINE could not fetch image of animal.`
+        );
+        imageDisplay = null;
+      }
       let [div, idpara, namepara, speciespara, healthpara, openPara, img] = [
         document.createElement('div'),
         document.createElement('p'),
@@ -69,7 +83,12 @@ const populateAnimalSection = async () => {
       ];
 
       try {
+        if(imageDisplay !== null){
         img.src = imageDisplay.photos[1].src.tiny;
+        }
+        else {
+          throw new Error('User is offline send a place holder image');
+        }
       } catch (e) {
         console.log(e.message);
         img.src = '/documents/catPlaceholder.jpg';
@@ -182,39 +201,46 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.log('Notifications are not supported by this browser.');
     }
 
-
     const isItWindy = (windMPH) => {
       return windMPH > 10
         ? 'It is quite windy outside'
         : 'Not much wind as of right now.';
     };
-    if (checkCooldown(services.openWeather)) {
-      const wausauWeather = await getWausauWeather;
-      setCooldown(services.openWeather);
-      // For the weather api lets store it in the session storage.
-      // So the user does not need to wait 10 minutes for some sort of weather data
-      sessionStorage.setItem(
-        'LastWeatherUpdate',
-        JSON.stringify(wausauWeather)
-      );
-      console.log('Weather data:', wausauWeather);
+    // Cant make this fetch if offline so lets wrap it in a try catch and have it hard code to just connect to the internet.
+    try {
+      if (checkCooldown(services.openWeather)) {
+        const wausauWeather = await getWausauWeather;
+        setCooldown(services.openWeather);
+        // For the weather api lets store it in the session storage.
+        // So the user does not need to wait 10 minutes for some sort of weather data
+        sessionStorage.setItem(
+          'LastWeatherUpdate',
+          JSON.stringify(wausauWeather)
+        );
+        console.log('Weather data:', wausauWeather);
+        const weatherHeader = document.getElementById('weatherHeader');
+        weatherHeader.textContent = `${wausauWeather.name} Weather`;
+        const weatherPara = document.getElementById('weatherPara');
+        weatherPara.textContent = `Wausu is currently ${
+          wausauWeather.main.temp
+        } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+      } else {
+        const wausauWeather = JSON.parse(
+          sessionStorage.getItem('LastWeatherUpdate')
+        );
+        console.log('Weather data:', wausauWeather);
+        const weatherHeader = document.getElementById('weatherHeader');
+        weatherHeader.textContent = `${wausauWeather.name} Weather`;
+        const weatherPara = document.getElementById('weatherPara');
+        weatherPara.textContent = `Wausu is currently ${
+          wausauWeather.main.temp
+        } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+      }
+    } catch {
       const weatherHeader = document.getElementById('weatherHeader');
-      weatherHeader.textContent = `${wausauWeather.name} Weather`;
       const weatherPara = document.getElementById('weatherPara');
-      weatherPara.textContent = `Wausu is currently ${
-        wausauWeather.main.temp
-      } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
-    } else {
-      const wausauWeather = JSON.parse(
-        sessionStorage.getItem('LastWeatherUpdate')
-      );
-      console.log('Weather data:', wausauWeather);
-      const weatherHeader = document.getElementById('weatherHeader');
-      weatherHeader.textContent = `${wausauWeather.name} Weather`;
-      const weatherPara = document.getElementById('weatherPara');
-      weatherPara.textContent = `Wausu is currently ${
-        wausauWeather.main.temp
-      } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+      weatherHeader.textContent = `You are currently offline`;
+      weatherPara.textContent = `Please connect to an internet source for a better experience`;
     }
 
     // Population of animals section.
@@ -538,9 +564,7 @@ document
   .getElementById('updateAnimalHealthStatus')
   .addEventListener('click', updateHealthAnimalStatus);
 
-  const test = () => {
-    notify('This worked', null);
-  }
-document
-  .getElementById('testing')
-  .addEventListener('click', test);
+const test = () => {
+  notify('This worked', null);
+};
+document.getElementById('testing').addEventListener('click', test);
