@@ -18,7 +18,7 @@ import { validateAnimalInput } from './animalInputValidation.js';
  * @param {*} zoo to add the animal to.
  * @param {*} animal being added to the zoos list.
  */
-const addAnimalToZoo = async (zoo, animal) => {
+export const addAnimalToZoo = async (zoo, animal) => {
     try{
         zoo.addAnimal(animal);
 

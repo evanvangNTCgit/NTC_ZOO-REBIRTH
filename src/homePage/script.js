@@ -14,6 +14,8 @@ import {
 } from '../exports/servicesEnumerations.js';
 import { validateAnimalInput } from './animalInputValidation.js';
 import * as zooCrud from './zooCrudFuncs.js';
+import { CheckAndAskNotification } from '../exports/notificationcheck.js'
+import { CheckAndRegisterServiceWorker } from '../exports/registerServiceWorker.js';
 
 // The global zoo object
 const zoo = {
@@ -139,8 +141,7 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
       animalHealthStatus,
       zoo
     );
-
-    zoo.addAnimal(newAnimal);
+    zooCrud.addAnimalToZoo(zoo, newAnimal);
     redrawAnimalSection();
   } catch (e) {
     console.log(`Error occured trying to add an animal ${e.message}`);
@@ -149,40 +150,10 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    // Service Worker Registration
-    const registerServiceWorker = async () => {
-      try {
-        // Check if service workers are supported
-        if ('serviceWorker' in navigator) {
-          const registration = await navigator.serviceWorker.register('/sw.js');
-          console.log('Service Worker registered:', registration);
-        } else {
-          console.log('Service Workers are not supported in this browser.');
-        }
-      } catch (error) {
-        console.error('Service Worker registration failed:', error);
-      }
-    };
-    if ('serviceWorker' in navigator) {
-      registerServiceWorker();
-    }
 
-    const askForNotification = () => {
-      try {
-        Notification.requestPermission((status) => {
-          console.log('Notification permission status:', status);
-        });
-      } catch (e) {
-        console.log('Error happened requesting for notification Permission', e);
-      }
-    };
-    // Check for notification support.
-    if ('Notification' in window) {
-      askForNotification();
-    } else {
-      console.log('Notifications are not supported by this browser.');
-    }
-
+    CheckAndAskNotification();
+    CheckAndAskNotification();
+    
     const isItWindy = (windMPH) => {
       return windMPH > 10
         ? 'It is quite windy outside'
