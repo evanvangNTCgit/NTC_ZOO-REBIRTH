@@ -12,6 +12,8 @@ import {
   userRoles,
   sessionStorageItems,
 } from '../exports/servicesEnumerations.js';
+import { validateAnimalInput } from './animalInputValidation.js';
+import * as zooCrud from './zooCrudFuncs.js';
 
 // The global zoo object
 const zoo = {
@@ -35,7 +37,6 @@ const zoo = {
     zoo.visitorCount += 1;
 
     // It automatically admits two for zoo start up.
-    // Sprint C2: NTC Zoo Tracking visitors:
     fetch('/admitVisitor', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -57,10 +58,6 @@ const populateAnimalSection = async () => {
     const animalSection = document.getElementById('animalSection');
 
     for (let i = 0; i < zoo.animalsList.length; i++) {
-      // const imageDisplay = await getImagefromAPI(zoo.animalsList[i].species)
-      // .catch(() => {
-      //   return '/documents/catPlaceholder.jpg';
-      // });
       // Cant make this fetch if offline to lets try this.
       let imageDisplay;
       try {
@@ -83,8 +80,8 @@ const populateAnimalSection = async () => {
       ];
 
       try {
-        if(imageDisplay !== null){
-        img.src = imageDisplay.photos[1].src.tiny;
+        if (imageDisplay !== null) {
+          img.src = imageDisplay.photos[1].src.tiny;
         }
         else {
           throw new Error('User is offline send a place holder image');
@@ -126,37 +123,22 @@ const redrawAnimalSection = () => {
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
   try {
-    // Validating user inputted ID:
-    if (
-      !validateID(document.getElementById('idInput').value, zoo.animalsList)
-    ) {
-      return;
-    }
+    // Getting new animal data.
+    let animalId = document.getElementById('idInput').value;
+    let animalName = document.getElementById('nameInput').value;
+    let animalSpecies = document.getElementById('speciesInput').value;
+    let animalOpenStatus = document.getElementById('openStatusInput').checked;
+    let animalHealthStatus = document.getElementById('healthStatusInput').value;
 
-    let newAniID = document.getElementById('idInput').value;
-    let newAniSpc = properString(
-      stringSanitize(document.getElementById('speciesInput').value)
+    // Now validation.
+    let newAnimal = validateAnimalInput(
+      animalId,
+      animalName,
+      animalSpecies,
+      animalOpenStatus,
+      animalHealthStatus,
+      zoo
     );
-    let newAniName = properString(
-      stringSanitize(document.getElementById('nameInput').value)
-    );
-    // let newAniH_St = properString(stringSanitize(document.getElementById('healthStatusInput').value));
-
-    let newAnimal = new Animal(Number(newAniID), newAniName, newAniSpc);
-
-    // getting the open status checkbox value;
-    // If its checked they are open if not checked, then not open.
-    const openStatusInput = document.getElementById('openStatusInput');
-    openStatusInput.checked
-      ? (newAnimal.setOpenStatus = true)
-      : (newAnimal.setOpenStatus = false);
-
-    // Lastly grabbing the animal Health Status.
-    let healthStatusInput = document.getElementById('healthStatusInput').value;
-    healthStatusInput = stringSanitize(healthStatusInput);
-    healthStatusInput = properString(String(healthStatusInput));
-    // And setting it.
-    newAnimal.setHealthstatus = healthStatusInput;
 
     zoo.addAnimal(newAnimal);
     redrawAnimalSection();
@@ -221,9 +203,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const weatherHeader = document.getElementById('weatherHeader');
         weatherHeader.textContent = `${wausauWeather.name} Weather`;
         const weatherPara = document.getElementById('weatherPara');
-        weatherPara.textContent = `Wausu is currently ${
-          wausauWeather.main.temp
-        } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+        weatherPara.textContent = `Wausu is currently ${wausauWeather.main.temp
+          } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
       } else {
         const wausauWeather = JSON.parse(
           sessionStorage.getItem('LastWeatherUpdate')
@@ -232,9 +213,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const weatherHeader = document.getElementById('weatherHeader');
         weatherHeader.textContent = `${wausauWeather.name} Weather`;
         const weatherPara = document.getElementById('weatherPara');
-        weatherPara.textContent = `Wausu is currently ${
-          wausauWeather.main.temp
-        } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+        weatherPara.textContent = `Wausu is currently ${wausauWeather.main.temp
+          } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
       }
     } catch {
       const weatherHeader = document.getElementById('weatherHeader');
