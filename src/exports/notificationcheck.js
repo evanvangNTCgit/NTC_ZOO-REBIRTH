@@ -8,6 +8,9 @@ const askForNotification = () => {
     }
 };
 
+/**
+ * Checks to see if browser supports notifications and asks user for notification permission.
+ */
 export const CheckAndAskNotification = async () => {
     // Check for notification support.
     if ('Notification' in window) {

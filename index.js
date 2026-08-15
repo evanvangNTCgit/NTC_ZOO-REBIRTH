@@ -8,7 +8,7 @@ const portNumber = process.env.PORT || 3000;
 // Found a way to limit client requests.
 const limit = rateLimit({
   windowMs: 600000, // 10 minutes in milliseconds.
-  max: 500,
+  max: 1,
   message: 'Too many request',
 });
 

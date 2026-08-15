@@ -12,6 +12,10 @@ const registerServiceWorker = async () => {
         console.error('Service Worker registration failed:', error);
     }
 };
+
+/**
+ * Checks to see if browser supports service worker and registers one.
+ */
 export const CheckAndRegisterServiceWorker = async () => {
     try {
     if ('serviceWorker' in navigator) {
