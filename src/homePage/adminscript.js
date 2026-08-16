@@ -78,15 +78,10 @@ document
   .getElementById('admitGuestButton')
   .addEventListener('click', zoo.admitVisitor);
 
-// Sprint C2: NTC Zoo Part 2 a route for live visitor tracking
-/**
- * This anonymous function will route the user into the live visitor tracking area
- */
 document.getElementById('liveGuestCount').addEventListener('click', () => {
   window.location.href = '/liveVisitorCount';
 });
 
-// Sprint C2: NTC Zoo Part 2 a route for live animal health tracking
 document
   .getElementById('currentHealthTracking')
   .addEventListener('click', () => {

@@ -11,6 +11,7 @@ const cachedFiles = [
   '/index.html',
   '/manifest.json',
   '/script.js',
+  '/adminscript.js',
   '/stylesheets/homeStyles.css',
   '/locationInformation/locations.html',
   'locationInformation/locations.js',
@@ -32,6 +33,8 @@ const cachedFiles = [
   '/exports/validateName.js',
   '/exports/validatePhoneNum.js',
   '/exports/validateSpecies.js',
+  '/exports/API_Exports/OpenWeatherAPI.js',
+  '/exports/zooState.js',
   '/documents/catPlaceholder.jpg',
   '/notify.js',
 ];
