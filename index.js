@@ -1,9 +1,10 @@
+require('dotenv').config();
 const path = require('path');
 const rateLimit = require('express-rate-limit');
 const express = require('express');
 const app = express();
 const portNumber = process.env.PORT || 3000;
-
+// console.log(`API key: ${process.env.PexelImageAPI}`);
 // TODO
 // Found a way to limit client requests.
 const limit = rateLimit({
@@ -13,13 +14,13 @@ const limit = rateLimit({
 });
 
 const imageLimit = rateLimit({
-  windowMs: 600000, // 10 minutes in milliseconds.
-  max: 1,
+  windowMs: 60000, // 1 minute in milliseconds.
+  max: 10,
   message: 'Too many request',
 });
 
 app.get('/src/exports/openWeatherAPI.js', limit);
-app.get('/src/exports/getImageFromAPI.js', imageLimit);
+app.get('/api/image', imageLimit);
 
 // Giving server access to static zoo files.
 app.use(express.static(path.join(__dirname, '/src')));
@@ -33,6 +34,42 @@ app.get('/', (req, res) => {
 app.use(
   express.static(path.join(__dirname, '/zooServer/AnimalHealthMonitoring'))
 );
+
+// A route for fetching image from pexels API:
+app.get('/api/image', imageLimit, async (req, res) => {
+  const { query } = req.query; // Get the query of the image desired.
+
+  // If no query return a 400 not found.
+  if (!query) {
+    return res.status(400);
+  }
+
+  try {
+    const pexelsApiKey = process.env.PexelImageAPI;
+    const imageUrl = `https://api.pexels.com/v1/search?query=${query}`;
+
+    const response = await fetch(imageUrl, {
+      method: 'GET',
+      headers: {
+        Authorization: pexelsApiKey,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (data) {
+      console.log("Returned an image.");
+      res.json(data);
+    }
+
+  } catch (e) {
+    console.error('Failed to fetch a Pexels API image', e);
+    res.send(500).json({ error: 'Failed to fetch Pexels Image.' });
+  }
+});
 
 // This allows me to parse JSON
 app.use(express.json());
