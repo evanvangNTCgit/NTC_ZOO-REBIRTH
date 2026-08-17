@@ -18,10 +18,6 @@ const imageLimit = rateLimit({
   max: 10,
   message: 'Too many request',
 });
-
-app.get('/src/exports/openWeatherAPI.js', limit);
-app.get('/api/image', imageLimit);
-
 // Giving server access to static zoo files.
 app.use(express.static(path.join(__dirname, '/src')));
 app.use(express.static(path.join(__dirname, '/src/exports')));
@@ -68,6 +64,35 @@ app.get('/api/image', imageLimit, async (req, res) => {
   } catch (e) {
     console.error('Failed to fetch a Pexels API image', e);
     res.send(500).json({ error: 'Failed to fetch Pexels Image.' });
+  }
+});
+
+app.get('/api/weather', limit, async (req, res) => {
+  const OpenWeatherAPI_Key = process.env.OpenWeatherAPI;
+  const APIUrl = `https://api.openweathermap.org/data/2.5/weather?lat=44.9591&lon=-89.6301&appid=${OpenWeatherAPI_Key}&units=imperial`;
+
+  try {
+    const response = await fetch(APIUrl);
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      console.error(`OpenWeatherAPI Error: ${response.status} ${response.statusText}`);
+      return res.status(response.status).json({
+        error: 'External API error',
+        status: response.status
+      });
+    }
+
+    const data = await response.json();
+    console.log("Returned Weather information");
+
+    // Send the successful data
+    res.json(data);
+
+  } catch (error) {
+    // Catch network errors (DNS failure, timeout, etc.)
+    console.error('Network error fetching weather:', error.message);
+    res.status(503).json({ error: 'Unable to connect to weather service' });
   }
 });
 

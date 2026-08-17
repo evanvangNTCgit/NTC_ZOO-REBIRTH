@@ -8,9 +8,16 @@ const isItWindy = (windMPH) => {
 };
 
 export const CheckCooldownAndShowLatestWeather = async () => {
-    // Cant make this fetch if offline so lets wrap it in a try catch and have it hard code to just connect to the internet.
+    if (!navigator.onLine) {
+        console.warn(`Failed a weather catch ${e}`);
+        const weatherHeader = document.getElementById('weatherHeader');
+        const weatherPara = document.getElementById('weatherPara');
+        weatherHeader.textContent = `You are currently offline`;
+        weatherPara.textContent = `Please connect to an internet source for a better experience`;
+        return;
+    }
     try {
-        const wausauWeather = await getWausauWeather;
+        const wausauWeather = await getWausauWeather();
         // For the weather api lets store it in the session storage.
         // So the user does not need to wait 10 minutes for some sort of weather data
         sessionStorage.setItem(
@@ -23,20 +30,27 @@ export const CheckCooldownAndShowLatestWeather = async () => {
         const weatherPara = document.getElementById('weatherPara');
         weatherPara.textContent =
             `Wausu is currently ${wausauWeather.main.temp} Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
-        // const wausauWeather = JSON.parse(
-        //     sessionStorage.getItem('LastWeatherUpdate')
-        // );
-        // console.log('Weather data:', wausauWeather);
-        // const weatherHeader = document.getElementById('weatherHeader');
-        // weatherHeader.textContent = `${wausauWeather.name} Weather`;
-        // const weatherPara = document.getElementById('weatherPara');
-        // weatherPara.textContent = `Wausu is currently ${wausauWeather.main.temp
-        //     } Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
     } catch (e) {
-        console.warn(`Failed a weather catch ${e}`);
-        const weatherHeader = document.getElementById('weatherHeader');
-        const weatherPara = document.getElementById('weatherPara');
-        weatherHeader.textContent = `You are currently offline`;
-        weatherPara.textContent = `Please connect to an internet source for a better experience`;
+        console.warn(`Failed to fetch fresh weather: ${e.message}`);
+
+        // Do we have a fallback in session storage?
+        const cachedData = sessionStorage.getItem('LastWeatherUpdate');
+
+        if (cachedData) {
+            console.log('API limit reached. Using cached weather data.');
+            const wausauWeather = JSON.parse(cachedData);
+            const weatherHeader = document.getElementById('weatherHeader');
+            weatherHeader.textContent = `${wausauWeather.name} Weather`;
+            const weatherPara = document.getElementById('weatherPara');
+            weatherPara.textContent =
+                `Wausu is currently ${wausauWeather.main.temp} Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+        } else {
+            // No cache available
+            console.warn('No cached data found. Showing default offline message.');
+            const weatherHeader = document.getElementById('weatherHeader');
+            const weatherPara = document.getElementById('weatherPara');
+            weatherHeader.textContent = `Weather Unavailable`;
+            weatherPara.textContent = `Could not load current weather or cached data.`;
+        }
     }
 }
