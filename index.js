@@ -7,15 +7,16 @@ const portNumber = process.env.PORT || 3000;
 // console.log(`API key: ${process.env.PexelImageAPI}`);
 // TODO
 // Found a way to limit client requests.
-const limit = rateLimit({
-  windowMs: 600000, // 10 minutes in milliseconds.
+const weatherLimit = rateLimit({
+  windowMs: 60000, // 1 minutes in milliseconds.
   max: 1,
   message: 'Too many request',
 });
 
+// For free tier Pexels limits it to 100 a minute.
 const imageLimit = rateLimit({
   windowMs: 60000, // 1 minute in milliseconds.
-  max: 10,
+  max: 50,
   message: 'Too many request',
 });
 // Giving server access to static zoo files.
@@ -67,7 +68,7 @@ app.get('/api/image', imageLimit, async (req, res) => {
   }
 });
 
-app.get('/api/weather', limit, async (req, res) => {
+app.get('/api/weather', weatherLimit, async (req, res) => {
   const OpenWeatherAPI_Key = process.env.OpenWeatherAPI;
   const APIUrl = `https://api.openweathermap.org/data/2.5/weather?lat=44.9591&lon=-89.6301&appid=${OpenWeatherAPI_Key}&units=imperial`;
 
