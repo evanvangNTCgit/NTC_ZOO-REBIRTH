@@ -1,4 +1,4 @@
-import { getWausauWeather } from '../exports/openWeatherAPI.js';
+import { getWausauWeather } from '../exports/openWeatherAPI-Fetch.js';
 import { Animal } from '../exports/animalClass.js';
 import { getImagefromAPI } from '../exports/API_Exports/getImageFromAPI.js';
 import { validateID } from '../exports/validateAnimalID.js';

@@ -1,5 +1,5 @@
 // This should be limited in index.js using express-rate-limit.
-import { getWausauWeather } from '../openWeatherAPI.js';
+import { getWausauWeather } from '../openWeatherAPI-Fetch.js';
 
 const isItWindy = (windMPH) => {
     return windMPH > 10
