@@ -223,6 +223,23 @@ const allAnimals = function () {
 };
 
 /**
+ * Redraws all of the animal cards on the home page.
+ */
+const redrawAnimalSection = () => {
+  try {
+    const animalsToRemove = document.getElementsByClassName('animalCard');
+
+    while (animalsToRemove.length > 0) {
+      animalsToRemove[0].remove();
+    }
+
+    populateAnimalSection();
+  } catch (e) {
+    console.error(e.message);
+  }
+};
+
+/**
  * And now I can add this functionality to the buttons.
  */
 
@@ -258,35 +275,19 @@ const updateHealthAnimalStatus = function () {
     let animalID = prompt(
       'What is the ID of the animal you wish to change \n type exit to exit.'
     );
-
-    let animal = findAnimalById(Number(animalID));
     if (animalID === 'exit') {
       exit = true;
       return;
     }
+
+    let animal = findAnimalById(Number(animalID));
     if (!animal) {
       alert('Not a valid ID of an animal please try again.');
     } else {
       const newHealthStatus = prompt(
         `What is ${animal.name} new health status?`
       );
-      fetch('/animalHealthStatusUpdate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          zooOperation: `animal health status was changed for ID: ${animal.id} ${animal.name} From ${animal.getHealthStatus} to ${newHealthStatus}`,
-        }),
-      });
-
-      animal.setHealthstatus = newHealthStatus;
-      const options = {
-        icon: 'icon-192x192.png',
-        data: {
-          timestamp: Date.now(),
-        },
-      };
-      notify(`Successfully Changed Health Status for ${animal.name}`, options);
-
+      zooCrud.updateAnAnimalInTheZoo(zoo, animal);
       exit = true;
       redrawAnimalSection();
     }

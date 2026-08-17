@@ -12,6 +12,7 @@ const cachedFiles = [
   '/manifest.json',
   '/script.js',
   '/adminscript.js',
+  '/zooCrudFuncs.js',
   '/stylesheets/homeStyles.css',
   '/locationInformation/locations.html',
   'locationInformation/locations.js',
@@ -43,14 +44,14 @@ const cachedFiles = [
 // Lets me see the individual files that failed to cache.
 // Function to cache files one by one and log results.
 const cacheFilesIndividually = async (cache, files) => {
-    for (const file of files) {
-        try {
-            await cache.add(file);
-            console.log(`Cached successfully: ${file}`);
-        } catch (error) {
-            console.error(`Failed to cache: ${file}`, error);
-        }
+  for (const file of files) {
+    try {
+      await cache.add(file);
+      console.log(`Cached successfully: ${file}`);
+    } catch (error) {
+      console.error(`Failed to cache: ${file}`, error);
     }
+  }
 };
 
 // Install service worker and cahe files.
@@ -105,8 +106,8 @@ self.addEventListener('fetch', (event) => {
       // Return for if we have the file/request cached other wise try to go through the network.
       return response || fetch(event.request)
     })
-    .catch((err) => {
-      console.log('A fetch has failed', err);
-    })
+      .catch((err) => {
+        console.log('A fetch has failed', err);
+      })
   );
 });

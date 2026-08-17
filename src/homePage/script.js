@@ -73,6 +73,11 @@ const populateAnimalSection = async () => {
   }
 };
 
+  /**
+   * So the exit is set to false
+   * Until user updates an animal or types in exit
+   * they will keep getting prompted for an animal ID.
+   */
 const redrawAnimalSection = () => {
   try {
     const animalsToRemove = document.getElementsByClassName('animalCard');

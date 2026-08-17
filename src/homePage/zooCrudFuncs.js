@@ -19,11 +19,35 @@ import { validateAnimalInput } from './animalInputValidation.js';
  * @param {*} animal being added to the zoos list.
  */
 export const addAnimalToZoo = async (zoo, animal) => {
-    try{
+    try {
         zoo.addAnimal(animal);
 
         console.log(`Successfully added an animal ${animal.name}`)
-    } catch (e){
+    } catch (e) {
         console.error(`Failed to add animal ${e}`)
+    }
+}
+
+export const updateAnAnimalInTheZoo = async (animal) => {
+    try {
+        fetch('/animalHealthStatusUpdate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                zooOperation: `animal health status was changed for ID: ${animal.id} ${animal.name} From ${animal.getHealthStatus} to ${newHealthStatus}`,
+            }),
+        });
+
+        animal.setHealthstatus = newHealthStatus;
+        const options = {
+            icon: 'icon-192x192.png',
+            data: {
+                timestamp: Date.now(),
+            },
+        };
+        notify(`Successfully Changed Health Status for ${animal.name}`, options);
+    }
+    catch (e) {
+
     }
 }
