@@ -132,30 +132,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     zoo.addAnimal(animal2);
     zoo.addAnimal(animal3);
     populateAnimalSection();
-
-    // If they dont have a token give them one.
-    if (!sessionStorage.getItem(sessionStorageItems.clientAccessability)) {
-      setCooldown(services.authenticationToken);
-      sessionStorage.setItem(services.authenticationToken, generateCSRFToken());
-      sessionStorage.setItem(
-        sessionStorageItems.clientAccessability,
-        userRoles.guest
-      );
-      document.getElementById('adminSection').classList.add('hidden');
-    }
-
-    if (checkCooldown(services.authenticationToken)) {
-      // Giving user a current authentication token.
-      setCooldown(services.authenticationToken);
-      sessionStorage.setItem(services.authenticationToken, generateCSRFToken());
-      sessionStorage.setItem(
-        sessionStorageItems.clientAccessability,
-        userRoles.guest
-      );
-      document.getElementById('adminSection').classList.add('hidden');
-    } else {
-      // do nothing. They already got a token.
-    }
   } catch (e) {
     console.error(e.message);
   }

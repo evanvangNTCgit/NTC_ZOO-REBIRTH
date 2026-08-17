@@ -36,6 +36,7 @@ const cachedFiles = [
   '/exports/validateSpecies.js',
   '/exports/API_Exports/OpenWeatherAPI.js',
   '/exports/zooState.js',
+  '/exports/csrfTokenHandling.js',
   '/documents/catPlaceholder.jpg',
   '/notify.js',
 ];
