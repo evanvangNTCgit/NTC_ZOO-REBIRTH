@@ -20,6 +20,7 @@ export const getImagefromAPI = async function(query) {
 
     const data = await response.json();
     if (data){
+      console.log("Returned an image.");
         return data;
     }
   } catch (error) {

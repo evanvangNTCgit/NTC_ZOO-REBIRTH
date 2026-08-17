@@ -1,6 +1,6 @@
 import { getWausauWeather } from '../exports/openWeatherAPI.js';
 import { Animal } from '../exports/animalClass.js';
-import { getImagefromAPI } from '../exports/getImageFromAPI.js';
+import { getImagefromAPI } from '../exports/API_Exports/getImageFromAPI.js';
 import { validateID } from '../exports/validateAnimalID.js';
 import { properString } from '../exports/properString.js';
 import { stringSanitize } from '../exports/sanitize.js';
@@ -24,7 +24,6 @@ const populateAnimalSection = async () => {
     const animalSection = document.getElementById('animalSection');
 
     for (let i = 0; i < zoo.animalsList.length; i++) {
-      // Cant make this fetch if offline to lets try this.
       let imageDisplay;
       try {
         // Attempt to get the image from the API
@@ -45,12 +44,14 @@ const populateAnimalSection = async () => {
         document.createElement('img'),
       ];
 
+      // Try to set the image to whatever comes back form the Pexels API fetch
+      // If nothing returned an API limit occured or user is offline, use a placeholder cat image.
       try {
         if (imageDisplay !== null) {
           img.src = imageDisplay.photos[1].src.tiny;
         }
         else {
-          throw new Error('User is offline send a place holder image');
+          throw new Error('User is offline or hit API limit sending a placeholder image...');
         }
       } catch (e) {
         console.log(e.message);

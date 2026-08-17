@@ -12,7 +12,14 @@ const limit = rateLimit({
   message: 'Too many request',
 });
 
+const imageLimit = rateLimit({
+  windowMs: 600000, // 10 minutes in milliseconds.
+  max: 1,
+  message: 'Too many request',
+});
+
 app.get('/src/exports/openWeatherAPI.js', limit);
+app.get('/src/exports/getImageFromAPI.js', imageLimit);
 
 // Giving server access to static zoo files.
 app.use(express.static(path.join(__dirname, '/src')));
