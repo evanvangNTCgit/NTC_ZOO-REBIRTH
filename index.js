@@ -1,4 +1,7 @@
 require('dotenv').config();
+
+// For writing to json file.
+const fs = require('fs');
 const path = require('path');
 const rateLimit = require('express-rate-limit');
 const express = require('express');
@@ -183,6 +186,31 @@ app.post('/animalHealthStatusUpdate', (req, res) => {
     res.sendStatus(500);
   }
 });
+
+app.get('/animals', (req, res) => {
+  console.log('User is getting animal list.');
+
+  const filePath = path.join(__dirname, 'animals.json');
+
+});
+
+app.post('/animals', (req, res) => {
+  const filePath = path.join(__dirname, 'animals.json');
+  const data = JSON.parse(req.body);
+
+  try {
+    const stringified = JSON.stringify(data, null, 4);
+
+    fs.writeFileSync(filePath, stringified, 'utf8');
+
+    console.log('successfull post');
+
+    res.send(200);
+  } catch (err) {
+    console.error(`Error writing to file: ${err}`);
+  }
+});
+
 
 app.listen(portNumber, () => {
   console.log(`Server is listening at http://localhost:${portNumber}`);

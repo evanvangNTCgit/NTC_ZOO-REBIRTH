@@ -9,7 +9,6 @@ const isItWindy = (windMPH) => {
 
 export const CheckCooldownAndShowLatestWeather = async () => {
     if (!navigator.onLine) {
-        console.warn(`Failed a weather catch ${e}`);
         const weatherHeader = document.getElementById('weatherHeader');
         const weatherPara = document.getElementById('weatherPara');
         weatherHeader.textContent = `You are currently offline`;

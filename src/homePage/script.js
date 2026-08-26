@@ -6,6 +6,7 @@ import { CheckAndAskNotification } from '../exports/notificationcheck.js'
 import { CheckAndRegisterServiceWorker } from '../exports/registerServiceWorker.js';
 import { CheckCooldownAndShowLatestWeather } from '../exports/API_Exports/OpenWeatherAPI.js';
 import { zoo } from '../exports/zooState.js';
+import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 
 // Web Components
 import { AnimalCarousel } from '../components/AnimalCarousel/AnimalCarousel.js';
@@ -66,11 +67,11 @@ const populateAnimalSection = async () => {
   }
 };
 
-  /**
-   * So the exit is set to false
-   * Until user updates an animal or types in exit
-   * they will keep getting prompted for an animal ID.
-   */
+/**
+ * So the exit is set to false
+ * Until user updates an animal or types in exit
+ * they will keep getting prompted for an animal ID.
+ */
 const redrawAnimalSection = () => {
   try {
     const animalsToRemove = document.getElementsByClassName('animalCard');
@@ -125,6 +126,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     zoo.addAnimal(animal2);
     zoo.addAnimal(animal3);
     populateAnimalSection();
+
+    await postAnimalData(zoo.animalsList);
   } catch (e) {
     console.error(e.message);
   }

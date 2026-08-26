@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "name": "Tyson",
+        "species": "Elephant"
+    },
+    {
+        "id": 2,
+        "name": "Fury",
+        "species": "Tiger"
+    },
+    {
+        "id": 3,
+        "name": "Tai",
+        "species": "Panda"
+    }
+]
