@@ -2,16 +2,34 @@
     {
         "id": 1,
         "name": "Tyson",
-        "species": "Elephant"
+        "species": "Elephant",
+        "healthStatus": "Healthy",
+        "openStatus": "Open",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
     },
     {
         "id": 2,
         "name": "Fury",
-        "species": "Tiger"
+        "species": "Tiger",
+        "healthStatus": "Healthy",
+        "openStatus": "Open",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
     },
     {
         "id": 3,
         "name": "Tai",
-        "species": "Panda"
+        "species": "Panda",
+        "healthStatus": "Healthy",
+        "openStatus": "Closed",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
     }
 ]

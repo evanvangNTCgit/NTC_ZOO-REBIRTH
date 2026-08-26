@@ -10,6 +10,7 @@ export const postAnimalData = async (animalData) => {
         });
 
         if(reponse.ok){
+            console.log('Animal data posted');
             return;
         }
     }

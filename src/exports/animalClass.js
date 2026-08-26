@@ -85,4 +85,19 @@ export const Animal = class {
   set setHealthstatus(value) {
     this.#healthStatus = value;
   }
+
+  // https://stackoverflow.com/questions/69848044/private-fields-in-javascript-dont-show-up-in-json-stringify
+  toJSON = () => {
+    return {
+      id: this.id,
+      name: this.name,
+      species: this.species,
+      healthStatus: this.#healthStatus,
+      openStatus: this.#openStatus,
+      latCoord: this.#latCoord,
+      lonCoord: this.#lonCoord,
+      feedingSchedule: this.#feedingSchedule,
+      maintenanceRecord: this.#maintenanceRecord
+    }
+  }
 };
