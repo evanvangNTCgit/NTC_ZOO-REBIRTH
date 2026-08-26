@@ -6,6 +6,7 @@ import { CheckAndAskNotification } from '../exports/notificationcheck.js'
 import { CheckAndRegisterServiceWorker } from '../exports/registerServiceWorker.js';
 import { CheckCooldownAndShowLatestWeather } from '../exports/API_Exports/OpenWeatherAPI.js';
 import { zoo } from '../exports/zooState.js';
+import { getAnimalData } from '../exports/API_Exports/getAnimalData.js';
 import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 
 // Web Components
@@ -105,6 +106,7 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
       zoo
     );
     zooCrud.addAnimalToZoo(zoo, newAnimal);
+    postAnimalData(zoo.animalsList);
     redrawAnimalSection();
   } catch (e) {
     console.log(`Error occured trying to add an animal ${e.message}`);
@@ -117,17 +119,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     CheckAndRegisterServiceWorker();
     CheckCooldownAndShowLatestWeather();
 
-    // Population of animals section.
-    let animal1 = new Animal(1, 'Tyson', 'Elephant');
-    let animal2 = new Animal(2, 'Fury', 'Tiger');
-    let animal3 = new Animal(3, 'Tai', 'Panda');
-    animal3.setOpenStatus = false;
-    zoo.addAnimal(animal1);
-    zoo.addAnimal(animal2);
-    zoo.addAnimal(animal3);
+    const animalFetch = await getAnimalData();
+    // If the fetch returns an array and the array is a list of animals...
+    zoo.animalsList = animalFetch;
     populateAnimalSection();
 
-    await postAnimalData(zoo.animalsList);
+    // Population of animals section.
+    // let animal1 = new Animal(1, 'Tyson', 'Elephant');
+    // let animal2 = new Animal(2, 'Fury', 'Tiger');
+    // let animal3 = new Animal(3, 'Tai', 'Panda');
+    // animal3.setOpenStatus = false;
+    // zoo.addAnimal(animal1);
+    // zoo.addAnimal(animal2);
+    // zoo.addAnimal(animal3);
   } catch (e) {
     console.error(e.message);
   }

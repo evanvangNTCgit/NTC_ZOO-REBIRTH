@@ -187,13 +187,28 @@ app.post('/animalHealthStatusUpdate', (req, res) => {
   }
 });
 
+/**
+ * Reads the animal.JSON file
+ * And sends it back to the client.
+ */
 app.get('/animals', (req, res) => {
-  console.log('User is getting animal list.');
+  try {
+    console.log('User is getting animal list.');
 
-  const filePath = path.join(__dirname, 'animals.json');
+    const filePath = path.join(__dirname, 'animals.json');
 
+    const rawData = fs.readFileSync(filePath, 'utf8');
+
+    res.send((rawData));
+  }
+  catch (err) {
+    console.error(`Failed to send animal JSON data ${err}`);
+  }
 });
 
+/**
+ * Posts the new/updated animal data to the animals.json file.
+ */
 app.post('/animals', (req, res) => {
   const filePath = path.join(__dirname, 'animals.json');
   const data = JSON.parse(req.body);
