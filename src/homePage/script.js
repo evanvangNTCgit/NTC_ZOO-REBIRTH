@@ -122,16 +122,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const animalFetch = await getAnimalData();
     // If the fetch returns an array and the array is a list of animals...
     zoo.animalsList = animalFetch;
-    populateAnimalSection();
 
-    // Population of animals section.
-    // let animal1 = new Animal(1, 'Tyson', 'Elephant');
-    // let animal2 = new Animal(2, 'Fury', 'Tiger');
-    // let animal3 = new Animal(3, 'Tai', 'Panda');
-    // animal3.setOpenStatus = false;
-    // zoo.addAnimal(animal1);
-    // zoo.addAnimal(animal2);
-    // zoo.addAnimal(animal3);
+    populateAnimalSection();
   } catch (e) {
     console.error(e.message);
   }
