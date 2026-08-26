@@ -1,23 +1,15 @@
-import { getWausauWeather } from '../exports/openWeatherAPI-Fetch.js';
 import { Animal } from '../exports/animalClass.js';
 import { getImagefromAPI } from '../exports/API_Exports/getImageFromAPI.js';
-import { validateID } from '../exports/validateAnimalID.js';
-import { properString } from '../exports/properString.js';
-import { stringSanitize } from '../exports/sanitize.js';
-import { generateCSRFToken } from '../exports/generateCSRFToken.js';
-import { setCooldown, checkCooldown } from '../exports/API_Cooldown.js';
-import { notify } from './notify.js';
-import {
-  services,
-  userRoles,
-  sessionStorageItems,
-} from '../exports/servicesEnumerations.js';
 import { validateAnimalInput } from './animalInputValidation.js';
 import * as zooCrud from './zooCrudFuncs.js';
 import { CheckAndAskNotification } from '../exports/notificationcheck.js'
 import { CheckAndRegisterServiceWorker } from '../exports/registerServiceWorker.js';
 import { CheckCooldownAndShowLatestWeather } from '../exports/API_Exports/OpenWeatherAPI.js';
 import { zoo } from '../exports/zooState.js';
+
+// Web Components
+import { AnimalCarousel } from '../components/AnimalCarousel/AnimalCarousel.js';
+customElements.define("animal-carousel", AnimalCarousel);
 
 const populateAnimalSection = async () => {
   try {

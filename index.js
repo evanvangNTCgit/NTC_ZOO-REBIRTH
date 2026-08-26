@@ -141,9 +141,9 @@ app.get('/liveVisitorCount', (req, res) => {
   }
 });
 
-let animalHealthStatusesText = '';
 app.post('/currentAnimalHealthTracking', (req, res) => {
   try {
+    let animalHealthStatusesText = '';
     console.log('user is viewing animal live health tracking');
     console.log(req.body);
     animalHealthStatusesText = req.body;
