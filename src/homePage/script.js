@@ -20,50 +20,6 @@ const populateAnimalSection = async () => {
     const animalSection = document.getElementById('animalSection');
 
     for (let i = 0; i < zoo.animalsList.length; i++) {
-      // let imageDisplay;
-      // try {
-      //   // Attempt to get the image from the API
-      //   imageDisplay = await getImagefromAPI(zoo.animalsList[i].species);
-      // } catch {
-      //   console.log(
-      //     `YOU ARE OFFLINE could not fetch image of animal.`
-      //   );
-      //   imageDisplay = null;
-      // }
-      // let [div, idpara, namepara, speciespara, healthpara, openPara, img] = [
-      //   document.createElement('div'),
-      //   document.createElement('p'),
-      //   document.createElement('p'),
-      //   document.createElement('p'),
-      //   document.createElement('p'),
-      //   document.createElement('p'),
-      //   document.createElement('img'),
-      // ];
-
-      // // Try to set the image to whatever comes back form the Pexels API fetch
-      // // If nothing returned an API limit occured or user is offline, use a placeholder cat image.
-      // try {
-      //   if (imageDisplay !== null) {
-      //     img.src = imageDisplay.photos[1].src.tiny;
-      //   }
-      //   else {
-      //     throw new Error('User is offline or hit API limit sending a placeholder image...');
-      //   }
-      // } catch (e) {
-      //   console.log(e.message);
-      //   img.src = '/documents/catPlaceholder.jpg';
-      // }
-
-      // idpara.textContent = `ID: ${zoo.animalsList[i].id}`;
-      // namepara.textContent = `Name: ${zoo.animalsList[i].name}`;
-      // speciespara.textContent = `Species: ${zoo.animalsList[i].species}`;
-      // healthpara.textContent = `Health Status: ${zoo.animalsList[i].getHealthStatus}`;
-      // openPara.textContent = `Open Status: ${zoo.animalsList[i].getOpenStatus}`;
-
-      // div.classList.add('animalCard');
-      // div.id = `${zoo.animalsList[i].id}_${zoo.animalsList[i].name}`;
-      // div.append(img, idpara, namepara, speciespara, healthpara, openPara);
-      // animalSection.append(div);
       const AnimalCard = document.createElement('animal-card');
       AnimalCard.AssignAnimal = zoo.animalsList[i];
       animalSection.append(AnimalCard);
