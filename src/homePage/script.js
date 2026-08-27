@@ -8,6 +8,7 @@ import { CheckCooldownAndShowLatestWeather } from '../exports/API_Exports/OpenWe
 import { zoo } from '../exports/zooState.js';
 import { getAnimalData } from '../exports/API_Exports/getAnimalData.js';
 import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
+import { vangText } from '../components/testComponents/vangComponent.js';
 
 // Web Components
 import { AnimalCard } from '../components/AnimalCarousel/AnimalCard.js';
@@ -53,6 +54,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const animalWrapper = document.getElementById('animalWrapper');
     animalWrapper.append(animalList);
+
+    // const vangTextBox = vangText("Test");
+    // animalWrapper.append(vangTextBox);
 
     const animalFetch = await getAnimalData();
     // If the fetch returns an array and the array is a list of animals...
