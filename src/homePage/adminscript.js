@@ -287,11 +287,6 @@ document
   .getElementById('updateAnimalHealthStatus')
   .addEventListener('click', updateHealthAnimalStatus);
 
-const test = () => {
-  notify('This worked', null);
-};
-document.getElementById('testing').addEventListener('click', test);
-
 const populateAnimalSection = async () => {
   try {
     const animalSection = document.getElementById('animalSection');

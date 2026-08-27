@@ -53,3 +53,35 @@ export const CheckCooldownAndShowLatestWeather = async () => {
         }
     }
 }
+
+/**
+ * Uses the openWeatherAPI to get information on the weather in Wausau.
+ * @returns A string describing wausau weather.
+ */
+export const ReceiveWausauWeatherText = async () => {
+    try {
+        const wausauWeather = await getWausauWeather();
+        // For the weather api lets store it in the session storage.
+        // So the user does not need to wait 10 minutes for some sort of weather data
+        sessionStorage.setItem(
+            'LastWeatherUpdate',
+            JSON.stringify(wausauWeather)
+        );
+        return `Wausu is currently ${wausauWeather.main.temp} Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+    } catch (e) {
+        console.warn(`Failed to fetch fresh weather: ${e.message}`);
+
+        // Do we have a fallback in session storage?
+        const cachedData = sessionStorage.getItem('LastWeatherUpdate');
+
+        if (cachedData) {
+            console.log('API limit reached. Using cached weather data.');
+            const wausauWeather = JSON.parse(cachedData);
+            return `Wausu is currently ${wausauWeather.main.temp} Degrees Farenheit, ${isItWindy(wausauWeather.wind.speed)}`;
+        } else {
+            // No cache available
+            console.warn('No cached data found. Showing default offline message.');
+            return `Could not load current weather or cached data.`;
+        }
+    }
+}

@@ -14,6 +14,8 @@ import { AnimalCarousel } from '../components/AnimalCarousel/AnimalCarousel.js';
 customElements.define("animal-carousel", AnimalCarousel);
 import { AnimalCard } from '../components/AnimalCarousel/AnimalCard.js';
 customElements.define("animal-card", AnimalCard);
+import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
+customElements.define("weather-component", WeatherComponent);
 
 const populateAnimalSection = async () => {
   try {
@@ -122,7 +124,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     CheckAndAskNotification();
     CheckAndRegisterServiceWorker();
-    CheckCooldownAndShowLatestWeather();
+    // CheckCooldownAndShowLatestWeather();
 
     const animalFetch = await getAnimalData();
     // If the fetch returns an array and the array is a list of animals...
