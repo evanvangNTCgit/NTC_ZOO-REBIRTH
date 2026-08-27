@@ -42,5 +42,27 @@
         "lonCoord": -89.6464006,
         "feedingSchedule": "No schedule provided please contact Evan Vang",
         "maintenanceRecord": []
+    },
+    {
+        "id": "23",
+        "name": "Lebron",
+        "species": "Goat",
+        "healthStatus": "Strong",
+        "openStatus": "Open",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
+    },
+    {
+        "id": "21",
+        "name": "Evan",
+        "species": "Chimpanzee",
+        "healthStatus": "Smart",
+        "openStatus": "Open",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
     }
 ]

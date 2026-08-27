@@ -31,7 +31,7 @@ export class AnimalCard extends HTMLElement {
     async render() {
         const animal = this.animalAssigned;
 
-        let imageUrl = "/src/documents/catPlaceholder.jpg";
+        let imageUrl = "/documents/catPlaceholder.jpg";
 
         try {
             const data = await getImagefromAPI(animal.species);
@@ -48,7 +48,7 @@ export class AnimalCard extends HTMLElement {
                 <img 
                     src="${imageUrl}" 
                     alt="${animal.name}"
-                    onerror="this.onerror=null; this.src='/src/documents/catPlaceholder.jpg';"
+                    onerror="this.onerror=null; this.src='/documents/catPlaceholder.jpg';"
                 />
 
                 <p>ID: ${animal.id}</p>

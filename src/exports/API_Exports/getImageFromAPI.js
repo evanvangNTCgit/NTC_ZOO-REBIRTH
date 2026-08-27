@@ -1,3 +1,5 @@
+const placeholderImage = '/documents/catPlaceholder.jpg';
+
 export const getImagefromAPI = async function (query) {
   const url = `/api/image?query=${encodeURIComponent(query)}`;
   try {
@@ -9,9 +11,9 @@ export const getImagefromAPI = async function (query) {
     const response = await fetch(url);
 
     // Max limit reached by either the one set by me or Pexels...
-    if(response.status == 429){
+    if (response.status == 429) {
       console.warn('Image API limit reached, using placeholder images...');
-      throw new Error('Image limit error');
+      return { photos: [{}, { src: { tiny: placeholderImage } }] };
     }
 
     if (!response.ok) {
@@ -24,5 +26,6 @@ export const getImagefromAPI = async function (query) {
     return data; // Returns Pexels JSON
   } catch (error) {
     console.error('Failed to fetch image:', error);
+    return { photos: [{}, { src: { tiny: placeholderImage } }] };
   }
 };

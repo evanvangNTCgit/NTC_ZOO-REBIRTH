@@ -14,39 +14,8 @@ import { AnimalCard } from '../components/AnimalCarousel/AnimalCard.js';
 customElements.define("animal-card", AnimalCard);
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
 customElements.define("weather-component", WeatherComponent);
-
-const populateAnimalSection = async () => {
-  try {
-    const animalSection = document.getElementById('animalSection');
-
-    for (let i = 0; i < zoo.animalsList.length; i++) {
-      const AnimalCard = document.createElement('animal-card');
-      AnimalCard.AssignAnimal = zoo.animalsList[i];
-      animalSection.append(AnimalCard);
-    }
-  } catch (e) {
-    console.error(e.message);
-  }
-};
-
-/**
- * So the exit is set to false
- * Until user updates an animal or types in exit
- * they will keep getting prompted for an animal ID.
- */
-const redrawAnimalSection = () => {
-  try {
-    const animalsToRemove = document.getElementsByClassName('animalCard');
-
-    while (animalsToRemove.length > 0) {
-      animalsToRemove[0].remove();
-    }
-
-    populateAnimalSection();
-  } catch (e) {
-    console.error(e.message);
-  }
-};
+import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
+customElements.define("animal-list", AnimalList);
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
   try {
@@ -68,7 +37,6 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
     );
     zooCrud.addAnimalToZoo(zoo, newAnimal);
     postAnimalData(zoo.animalsList);
-    redrawAnimalSection();
   } catch (e) {
     console.log(`Error occured trying to add an animal ${e.message}`);
   }
@@ -80,11 +48,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     CheckAndRegisterServiceWorker();
     // CheckCooldownAndShowLatestWeather();
 
+    const animalList = document.createElement('animal-list');
+    zoo.addObserver(animalList);
+
+    const animalWrapper = document.getElementById('animalWrapper');
+    animalWrapper.append(animalList);
+
     const animalFetch = await getAnimalData();
     // If the fetch returns an array and the array is a list of animals...
-    zoo.animalsList = animalFetch;
+    zoo.setAnimals(animalFetch);
 
-    populateAnimalSection();
+    // populateAnimalSection();
   } catch (e) {
     console.error(e.message);
   }

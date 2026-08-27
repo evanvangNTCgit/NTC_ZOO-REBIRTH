@@ -49,6 +49,11 @@ export const zoo = {
         this.notifyObservers();
     },
 
+    setAnimals(animals){
+        this.animalsList = animals;
+        this.notifyObservers();
+    },
+
     toggleZooStatus() {
         this.openStatus = !this.openStatus;
     },
