@@ -8,12 +8,12 @@ let cacheName = 'CSv4';
 
 const cachedFiles = [
   '/',
+  '/stylesheets/homeStyles.css',
   '/index.html',
   '/manifest.json',
   '/script.js',
   '/adminscript.js',
   '/zooCrudFuncs.js',
-  '/stylesheets/homeStyles.css',
   '/locationInformation/locations.html',
   'locationInformation/locations.js',
   '/formPages/contact.js',
@@ -72,7 +72,7 @@ self.addEventListener('install', (event) => {
       .then(() => {
         // Now force the service worker to activate.
         console.log('All files should be cached service worker installed');
-        self.skipWaiting();
+        // self.skipWaiting();
       })
       .catch((err) => {
         console.log('Cache Failed:', err);

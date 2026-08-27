@@ -17,11 +17,10 @@ import { getImagefromAPI } from "../../exports/API_Exports/getImageFromAPI.js";
  * <p>Open Status: Open</p>
  * </div>
  */
-
+// https://www.youtube.com/watch?v=ggtL1rxpx8c&list=PLVvjrrRCBy2KKdOG3FxrXuhR8j2iUsuM7
 export class AnimalCard extends HTMLElement {
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' });
     }
 
     set AssignAnimal(value) {
@@ -32,9 +31,9 @@ export class AnimalCard extends HTMLElement {
     async render() {
         // let imageDisplay = await getImagefromAPI(this.animalAssigned.species);
         getImagefromAPI(this.animalAssigned.species).then((data) => {
-            this.shadowRoot.innerHTML = `
+            this.innerHTML = `
         <div class="animalCard" id="${this.animalAssigned.id}_${this.animalAssigned.name}">
-        <img src="${data.photos[1].src.tiny}"/>
+        <img src="${data.photos[1].src.tiny}" onerror="this.onerror=null; this.src='/src/documents/catPlaceholder.jpg';"/>
         <p>ID: ${this.animalAssigned.id}</p>
         <p>Name: ${this.animalAssigned.name}</p>
         <p>Species: ${this.animalAssigned.species}</p>
