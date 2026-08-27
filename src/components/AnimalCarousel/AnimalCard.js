@@ -29,18 +29,34 @@ export class AnimalCard extends HTMLElement {
     }
 
     async render() {
-        // let imageDisplay = await getImagefromAPI(this.animalAssigned.species);
-        getImagefromAPI(this.animalAssigned.species).then((data) => {
-            this.innerHTML = `
-        <div class="animalCard" id="${this.animalAssigned.id}_${this.animalAssigned.name}">
-        <img src="${data.photos[1].src.tiny}" onerror="this.onerror=null; this.src='/src/documents/catPlaceholder.jpg';"/>
-        <p>ID: ${this.animalAssigned.id}</p>
-        <p>Name: ${this.animalAssigned.name}</p>
-        <p>Species: ${this.animalAssigned.species}</p>
-        <p>Health Status: ${this.animalAssigned.getHealthStatus}</p>
-        <p>Open Status: ${this.animalAssigned.getOpenStatus}</p>
-        </div>
+        const animal = this.animalAssigned;
+
+        let imageUrl = "/src/documents/catPlaceholder.jpg";
+
+        try {
+            const data = await getImagefromAPI(animal.species);
+
+            if (data?.photos?.[1]?.src?.tiny) {
+                imageUrl = data.photos[1].src.tiny;
+            }
+        } catch (error) {
+            console.error("Failed to get animal image:", error);
+        }
+
+        this.innerHTML = `
+            <div class="animalCard" id="${animal.id}_${animal.name}">
+                <img 
+                    src="${imageUrl}" 
+                    alt="${animal.name}"
+                    onerror="this.onerror=null; this.src='/src/documents/catPlaceholder.jpg';"
+                />
+
+                <p>ID: ${animal.id}</p>
+                <p>Name: ${animal.name}</p>
+                <p>Species: ${animal.species}</p>
+                <p>Health Status: ${animal.getHealthStatus}</p>
+                <p>Open Status: ${animal.getOpenStatus}</p>
+            </div>
         `;
-        })
     }
 }
