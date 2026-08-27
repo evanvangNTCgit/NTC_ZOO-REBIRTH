@@ -20,6 +20,8 @@ const cachedFiles = [
   '/formPages/ContactOwner.html',
   '/formPages/RegistrationForm.html',
   '/formPages/registrationForm.js',
+  '/components/Weather/WeatherComponent.js',
+  '/components/AnimalCarousel/AnimalCard.js',
   '/exports/animalClass.js',
   '/exports/API_Cooldown.js',
   '/exports/generateCSRFToken.js',

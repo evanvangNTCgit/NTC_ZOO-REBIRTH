@@ -10,8 +10,6 @@ import { getAnimalData } from '../exports/API_Exports/getAnimalData.js';
 import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 
 // Web Components
-import { AnimalCarousel } from '../components/AnimalCarousel/AnimalCarousel.js';
-customElements.define("animal-carousel", AnimalCarousel);
 import { AnimalCard } from '../components/AnimalCarousel/AnimalCard.js';
 customElements.define("animal-card", AnimalCard);
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
