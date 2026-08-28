@@ -1,19 +1,16 @@
-import { Animal } from '../exports/animalClass.js';
-import { getImagefromAPI } from '../exports/API_Exports/getImageFromAPI.js';
 import { validateAnimalInput } from './animalInputValidation.js';
 import * as zooCrud from './zooCrudFuncs.js';
 import { CheckAndAskNotification } from '../exports/notificationcheck.js'
 import { CheckAndRegisterServiceWorker } from '../exports/registerServiceWorker.js';
-import { CheckCooldownAndShowLatestWeather } from '../exports/API_Exports/OpenWeatherAPI.js';
 import { zoo } from '../exports/zooState.js';
-import { getAnimalData } from '../exports/API_Exports/getAnimalData.js';
 import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
-import { vangText } from '../components/testComponents/vangComponent.js';
 
 // Web Components
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
 import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
 customElements.define("weather-component", WeatherComponent);
+
+let TheZoo;
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
   try {
@@ -33,7 +30,7 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
       animalHealthStatus,
       zoo
     );
-    zooCrud.addAnimalToZoo(zoo, newAnimal);
+    zooCrud.addAnimalToZoo(zoo.getZoo(), newAnimal);
     postAnimalData(zoo.animalsList);
   } catch (e) {
     console.log(`Error occured trying to add an animal ${e.message}`);
@@ -42,15 +39,18 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    CheckAndAskNotification();
-    CheckAndRegisterServiceWorker();
-    const animalFetch = await getAnimalData();
-    // If the fetch returns an array and the array is a list of animals...
-    zoo.setAnimals(animalFetch);
+    TheZoo = await zoo.getZoo();
 
-    const animalWrapper = document.getElementById('animalWrapper');
-    const animalList = await AnimalList(zoo.animalsList);
-    animalWrapper.append(animalList);
+    zoo.getZoo().then((zoo) => {
+      TheZoo = zoo;
+    }).then(async () => {
+      CheckAndAskNotification();
+      CheckAndRegisterServiceWorker();
+      const animalWrapper = document.getElementById('animalWrapper');
+      const zooAnimals = TheZoo.animalsList;
+      const animalList = await AnimalList(zooAnimals);
+      animalWrapper.append(animalList);
+    })
   } catch (e) {
     console.error(e.message);
   }
