@@ -9,6 +9,8 @@ import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
 import { AnimalSectionUpdateService } from '../services/animalSectionUpdateService.js';
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
+import { testComponentVang } from '../components/testComponents/vangComponent.js';
+customElements.define('test-vang', testComponentVang);
 
 let TheZoo;
 let zooSectionUpdate;
