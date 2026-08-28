@@ -8,7 +8,9 @@ import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 // Web Components
 import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
 import { AnimalSectionUpdateService } from '../services/animalSectionUpdateService.js';
+
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
+customElements.define('weather-component', WeatherComponent);
 import { testComponentVang } from '../components/testComponents/vangComponent.js';
 customElements.define('test-vang', testComponentVang);
 
@@ -58,8 +60,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     console.error(e.message);
   }
-
-  const weatherWrapper = document.getElementById('weatherWrapper');
-  const weatherComponent = await WeatherComponent();
-  weatherWrapper.appendChild(weatherComponent)
 });
