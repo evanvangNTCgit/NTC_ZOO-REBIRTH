@@ -6,10 +6,9 @@ import { zoo } from '../exports/zooState.js';
 import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 
 // Web Components
-import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
 import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
 import { AnimalSectionUpdateService } from '../services/animalSectionUpdateService.js';
-customElements.define("weather-component", WeatherComponent);
+import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
 
 let TheZoo;
 let zooSectionUpdate;
@@ -57,4 +56,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     console.error(e.message);
   }
+
+  const weatherWrapper = document.getElementById('weatherWrapper');
+  const weatherComponent = await WeatherComponent();
+  weatherWrapper.appendChild(weatherComponent)
 });
