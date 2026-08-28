@@ -11,12 +11,9 @@ import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 import { vangText } from '../components/testComponents/vangComponent.js';
 
 // Web Components
-import { AnimalCard } from '../components/AnimalCarousel/AnimalCard.js';
-customElements.define("animal-card", AnimalCard);
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
-customElements.define("weather-component", WeatherComponent);
 import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
-customElements.define("animal-list", AnimalList);
+customElements.define("weather-component", WeatherComponent);
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
   try {
@@ -47,22 +44,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     CheckAndAskNotification();
     CheckAndRegisterServiceWorker();
-    // CheckCooldownAndShowLatestWeather();
-
-    const animalList = document.createElement('animal-list');
-    zoo.addObserver(animalList);
-
-    const animalWrapper = document.getElementById('animalWrapper');
-    animalWrapper.append(animalList);
-
-    // const vangTextBox = vangText("Test");
-    // animalWrapper.append(vangTextBox);
-
     const animalFetch = await getAnimalData();
     // If the fetch returns an array and the array is a list of animals...
     zoo.setAnimals(animalFetch);
 
-    // populateAnimalSection();
+    const animalWrapper = document.getElementById('animalWrapper');
+    const animalList = await AnimalList(zoo.animalsList);
+    animalWrapper.append(animalList);
   } catch (e) {
     console.error(e.message);
   }
