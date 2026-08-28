@@ -41,6 +41,7 @@ const cachedFiles = [
   '/exports/API_Exports/getAnimalData.js',
   '/exports/zooState.js',
   '/exports/csrfTokenHandling.js',
+  '/services/animalSectionUpdateService.js',
   '/documents/catPlaceholder.jpg',
   '/notify.js',
 ];

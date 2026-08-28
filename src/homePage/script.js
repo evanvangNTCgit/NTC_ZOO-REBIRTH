@@ -8,9 +8,11 @@ import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 // Web Components
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
 import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
+import { AnimalSectionUpdateService } from '../services/animalSectionUpdateService.js';
 customElements.define("weather-component", WeatherComponent);
 
 let TheZoo;
+let zooSectionUpdate;
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
   try {
@@ -28,10 +30,10 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
       animalSpecies,
       animalOpenStatus,
       animalHealthStatus,
-      zoo
+      TheZoo
     );
-    zooCrud.addAnimalToZoo(zoo.getZoo(), newAnimal);
-    postAnimalData(zoo.animalsList);
+    zooCrud.addAnimalToZoo(TheZoo, newAnimal);
+    postAnimalData(TheZoo.animalsList);
   } catch (e) {
     console.log(`Error occured trying to add an animal ${e.message}`);
   }
@@ -47,9 +49,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       CheckAndAskNotification();
       CheckAndRegisterServiceWorker();
       const animalWrapper = document.getElementById('animalWrapper');
-      const zooAnimals = TheZoo.animalsList;
-      const animalList = await AnimalList(zooAnimals);
+      const animalList = await AnimalList(TheZoo.animalsList);
       animalWrapper.append(animalList);
+
+      zooSectionUpdate = new AnimalSectionUpdateService(TheZoo, animalWrapper);
     })
   } catch (e) {
     console.error(e.message);

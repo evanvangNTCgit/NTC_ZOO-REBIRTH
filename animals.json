@@ -33,21 +33,10 @@
         "maintenanceRecord": []
     },
     {
-        "id": "67",
-        "name": "Jane",
-        "species": "Giraffe",
-        "healthStatus": "Very healthy",
-        "openStatus": "Open",
-        "latCoord": 44.986367,
-        "lonCoord": -89.6464006,
-        "feedingSchedule": "No schedule provided please contact Evan Vang",
-        "maintenanceRecord": []
-    },
-    {
         "id": "23",
         "name": "Lebron",
         "species": "Goat",
-        "healthStatus": "Strong",
+        "healthStatus": "Strong and tall",
         "openStatus": "Open",
         "latCoord": 44.986367,
         "lonCoord": -89.6464006,
@@ -56,9 +45,31 @@
     },
     {
         "id": "21",
-        "name": "Evan",
-        "species": "Chimpanzee",
-        "healthStatus": "Smart",
+        "name": "Jane",
+        "species": "Giraffe",
+        "healthStatus": "Tall and beautiful.",
+        "openStatus": "Open",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
+    },
+    {
+        "id": "55",
+        "name": "Ethan",
+        "species": "Gorrilla",
+        "healthStatus": "Strong",
+        "openStatus": "Open",
+        "latCoord": 44.986367,
+        "lonCoord": -89.6464006,
+        "feedingSchedule": "No schedule provided please contact Evan Vang",
+        "maintenanceRecord": []
+    },
+    {
+        "id": "56",
+        "name": "Nathan",
+        "species": "Cat",
+        "healthStatus": "Small and loud.",
         "openStatus": "Open",
         "latCoord": 44.986367,
         "lonCoord": -89.6464006,

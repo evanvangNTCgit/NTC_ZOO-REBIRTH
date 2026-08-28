@@ -39,7 +39,7 @@ export const AnimalList = async (animalList) => {
  * Function to make the animal card to go into the animal list.
  * @param {*} animal to make the card for.
  */
-const makeAnAnimalCard = async (animal) => {
+export const makeAnAnimalCard = async (animal) => {
     if (animal instanceof Animal) {
         try {
             const cardDiv = document.createElement('div');
