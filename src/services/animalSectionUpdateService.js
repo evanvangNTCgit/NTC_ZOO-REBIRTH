@@ -25,9 +25,6 @@ export const AnimalSectionUpdateService = class {
     };
 
     async update(animalList) {
-
-        debugger;
-
         // Grab all of the cards.
         const animalCardsToRemove = document.querySelectorAll('.animalCard')
         animalCardsToRemove.forEach((card) => {
