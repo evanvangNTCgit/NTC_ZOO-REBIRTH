@@ -37,6 +37,7 @@ export const zoo = class {
         } else {
             const animalFetch = await getAnimalData();
             this.#instance = new zoo(animalFetch);
+            return this.#instance;
         }
     }
 

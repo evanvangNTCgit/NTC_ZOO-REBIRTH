@@ -6,14 +6,14 @@ import { zoo } from '../exports/zooState.js';
 import { postAnimalData } from '../exports/API_Exports/postAnimalData.js';
 
 // Web Components
-import { AnimalList } from '../components/AnimalCarousel/AnimalList.js';
 import { AnimalSectionUpdateService } from '../services/animalSectionUpdateService.js';
 
 import { WeatherComponent } from '../components/Weather/WeatherComponent.js';
 customElements.define('weather-component', WeatherComponent);
 import { testComponentVang } from '../components/testComponents/vangComponent.js';
 customElements.define('test-vang', testComponentVang);
-
+import { AnimalListComponent } from '../components/AnimalCarousel/AnimalList.js';
+customElements.define('animal-list', AnimalListComponent);
 let TheZoo;
 let zooSectionUpdate;
 
@@ -51,11 +51,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }).then(async () => {
       CheckAndAskNotification();
       CheckAndRegisterServiceWorker();
-      const animalWrapper = document.getElementById('animalWrapper');
-      const animalList = await AnimalList(TheZoo.animalsList);
-      animalWrapper.append(animalList);
+      // const animalWrapper = document.getElementById('animalWrapper');
+      // const animalList = await AnimalList(TheZoo.animalsList);
+      // animalWrapper.append(animalList);
 
-      zooSectionUpdate = new AnimalSectionUpdateService(TheZoo, animalWrapper);
+      // zooSectionUpdate = new AnimalSectionUpdateService(TheZoo, animalWrapper);
     })
   } catch (e) {
     console.error(e.message);

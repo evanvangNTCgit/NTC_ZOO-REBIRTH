@@ -19,6 +19,7 @@
 
 import { Animal } from "../../exports/animalClass.js";
 import { getImagefromAPI } from "../../exports/API_Exports/getImageFromAPI.js";
+import { zoo } from "../../exports/zooState.js";
 
 /**
  * A component that displays the list of animals.
@@ -33,6 +34,60 @@ export const AnimalList = async (animalList) => {
     }
 
     return animalSection;
+}
+
+export const AnimalListComponent = class extends HTMLElement {
+    #zoo;
+
+    constructor() {
+        super();
+        this.Render();
+    }
+
+    async Render() {
+        try {
+            this.#zoo = await zoo.getZoo();
+
+            debugger;
+            // Lets have this component be subscribed to the Zoo.
+            this.#zoo.addObserver(this);
+
+            const animalSection = document.createElement('section');
+            animalSection.id = 'animalSection';
+            const animalList = this.#zoo.animalsList;
+            for (let i = 0; i < animalList.length; i++) {
+                const animalCard = await makeAnAnimalCard(animalList[i]);
+                animalSection.append(animalCard);
+            }
+
+            const styling = document.createElement('style');
+            styling.textContent = `
+            #animalSection {
+  margin-top: 10px;
+  background-color: rgba(254, 215, 102, 0.5);
+  justify-items: center;
+  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+}
+            `;
+
+            const shadowRoot = this.attachShadow({ mode: 'open' });
+            shadowRoot.append(animalSection);
+            shadowRoot.append(styling);
+        }
+        catch (err) {
+            console.error('Failed to render Animal List Component: ', err);
+        }
+    }
+
+    async update() {
+        const shadowRoot = this.attachShadow({ mode: 'open' });
+        while (shadowRoot.hasChildNodes) {
+            shadowRoot.removeChild();
+        }
+        await this.Render();
+    }
 }
 
 /**
@@ -66,14 +121,33 @@ export const makeAnAnimalCard = async (animal) => {
             healthpara.textContent = `Health Status: ${animal.getHealthStatus}`;
             openpara.textContent = `Open Status: ${animal.getOpenStatus}`;
 
+            const styling = document.createElement('style');
+            styling.textContent = `
+            .animalCard {
+  display: block;
+  background-color: #226ce0;
+  padding: 5px;
+  margin-bottom: 10px;
+}
+
+.animalCard > img {
+  width: 100px;
+  height: 100px;
+}
+
+.animalCard > p {
+  color: white;
+}
+            `
+
             cardDiv.append(animalImage);
             cardDiv.append(idpara);
             cardDiv.append(namepara);
             cardDiv.append(speciespara);
             cardDiv.append(healthpara);
             cardDiv.append(openpara);
+            cardDiv.append(styling);
             cardDiv.classList.add('animalCard'); // For proper styles.
-
             return cardDiv;
         } catch (err) {
             console.error(err);
