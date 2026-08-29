@@ -15,7 +15,6 @@ customElements.define('test-vang', testComponentVang);
 import { AnimalListComponent } from '../components/AnimalCarousel/AnimalList.js';
 customElements.define('animal-list', AnimalListComponent);
 let TheZoo;
-let zooSectionUpdate;
 
 document.getElementById('addAnimalButton').addEventListener('click', () => {
   try {
@@ -43,21 +42,8 @@ document.getElementById('addAnimalButton').addEventListener('click', () => {
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
-  try {
     TheZoo = await zoo.getZoo();
 
-    zoo.getZoo().then((zoo) => {
-      TheZoo = zoo;
-    }).then(async () => {
-      CheckAndAskNotification();
-      CheckAndRegisterServiceWorker();
-      // const animalWrapper = document.getElementById('animalWrapper');
-      // const animalList = await AnimalList(TheZoo.animalsList);
-      // animalWrapper.append(animalList);
-
-      // zooSectionUpdate = new AnimalSectionUpdateService(TheZoo, animalWrapper);
-    })
-  } catch (e) {
-    console.error(e.message);
-  }
+    CheckAndAskNotification();
+    CheckAndRegisterServiceWorker();
 });

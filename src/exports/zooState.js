@@ -8,7 +8,7 @@ export const zoo = class {
     constructor(zooAnimals) {
         // If zoo instance already made...
         if (zoo.#instance) {
-            return this.#instance;
+            return zoo.#instance;
         }
 
         // If it is an array of animals...

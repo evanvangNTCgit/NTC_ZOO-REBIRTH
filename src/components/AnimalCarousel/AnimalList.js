@@ -47,8 +47,6 @@ export const AnimalListComponent = class extends HTMLElement {
     async Render() {
         try {
             this.#zoo = await zoo.getZoo();
-
-            debugger;
             // Lets have this component be subscribed to the Zoo.
             this.#zoo.addObserver(this);
 
@@ -127,6 +125,7 @@ export const makeAnAnimalCard = async (animal) => {
   display: block;
   background-color: #226ce0;
   padding: 5px;
+  margin: 5px;
   margin-bottom: 10px;
 }
 
