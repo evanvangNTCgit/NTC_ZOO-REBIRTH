@@ -18,6 +18,11 @@ app.set("views", path.join(__dirname, "views"));
 // Setting a local site variable to use within different sites.
 app.locals.siteName = "Vang NTC Zoo";
 
+// Setting up services;
+const AnimalService = require('./services/animalService');
+
+const _animalService = new AnimalService('Evan');
+
 // console.log(`API key: ${process.env.PexelImageAPI}`);
 // TODO
 // Found a way to limit client requests.
@@ -236,7 +241,9 @@ app.locals.siteName = "Vang NTC Zoo";
 //   }
 // });
 
-app.use("/", routes());
+app.use("/", routes({
+  _animalService
+}));
 
 app.use((req, res, next) => {
   return next(createError(404, "Filenot FOund"));
