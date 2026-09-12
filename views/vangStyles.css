@@ -18,12 +18,31 @@
     width: 100vw; */
 }
 
+#membershipButtonDropdown{
+  width: 300px;
+  font-size: 20px;
+}
+
 h2 {
   justify-self: center;
 }
 
 .vangForm {
   margin: 25px;
+}
+
+#emergencyregistrationSection{
+  background-color: salmon;
+  padding: 2px;
+}
+
+#submit-button{
+  margin: 10px;
+}
+
+form {
+  justify-self: center;
+  width: 70vw;
 }
 
 /*

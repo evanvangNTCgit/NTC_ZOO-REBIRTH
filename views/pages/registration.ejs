@@ -1,0 +1,118 @@
+<h2>Register to the Vang zoo!</h2>
+<form
+  class="vangForm"
+  id="registrationForm"
+  method="POST"
+  action="/registration"
+>
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" name="name" />
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input
+      type="email"
+      class="form-control"
+      name="email"
+      aria-describedby="emailHelp"
+    />
+    <div id="emailHelp" class="form-text">
+      We'll never share your email with anyone else.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Membership Option: </label>
+    <div class="btn-group">
+      <button
+        type="button"
+        class="btn btn-danger dropdown-toggle"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        id="membershipButtonDropdown"
+      >
+        Membership Option
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item vangDropdownItem">Individual</a></li>
+        <li><a class="dropdown-item vangDropdownItem">Family</a></li>
+        <li><a class="dropdown-item vangDropdownItem">Senior</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Where membership gets stored in. Gets updates in script tag. -->
+  <input id="hiddenMembershipInput" name="membershipType" type="hidden" />
+
+  <div class="mb-3">
+    <label for="startdate" class="form-label">Start Date</label>
+    <input id="dateInput" type="date" class="form-control" name="startdate" />
+  </div>
+
+  <!-- Emergency Info -->
+  <div class="mb-3">
+    <label for="emergencyname" class="form-label">Emergency Name</label>
+    <input type="text" class="form-control" name="emergencyname" />
+  </div>
+
+  <section id="emergencyregistrationSection">
+    <h2>Emergency Contact Information</h2>
+    <div class="mb-3">
+      <label for="emergencyname" class="form-label">Emergency Name</label>
+      <input type="text" class="form-control" name="emergencyname" />
+    </div>
+    <div class="mb-3">
+      <label for="emergencyemail" class="form-label">Email address</label>
+      <input
+        type="email"
+        class="form-control"
+        name="emergencyemail"
+        aria-describedby="emailHelp"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="emergencyphone" class="form-label"
+        >Emergency Phone Number</label
+      >
+      <input
+        type="tel"
+        class="form-control"
+        name="emergencyphone"
+        aria-describedby="emailHelp"
+      />
+    </div>
+  </section>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<script>
+  // Script for the dropdown buttons to work.
+  const dropdownItems = document.querySelectorAll(".vangDropdownItem");
+  const membershipButton = document.getElementById("membershipButtonDropdown");
+  const membershipInput = document.getElementById("hiddenMembershipInput");
+  dropdownItems.forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      const selectedMember = btn.textContent.trim();
+      membershipButton.textContent = selectedMember;
+
+      membershipInput.value = selectedMember;
+    });
+  });
+
+  // For setting date input minimum to todays date...
+  const dateInput = document.getElementById("dateInput");
+  if (dateInput) {
+    const today = new Date();
+    // Build from local parts so no UTC shift
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+  } else {
+    console.warn("Could not find date input.");
+  }
+</script>
