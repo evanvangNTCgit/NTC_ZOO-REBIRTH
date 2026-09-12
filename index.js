@@ -8,7 +8,8 @@ const express = require("express");
 const app = express();
 const portNumber = process.env.PORT || 3000;
 const createError = require("http-errors");
-const bodyParser = require('body-parser');
+const bodyParser = require("body-parser");
+const cookieSession = require("cookie-session");
 
 // The routes for this backend.
 const routes = require("./routes/server");
@@ -21,13 +22,21 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "/views")));
 
+// For application to use cookies:
+app.use(
+  cookieSession({
+    name: "session",
+    keys: ["Ghdur687399s7w", "hhjjdf89s866799"],
+  }),
+);
+
 // Setting a local site variable to use within different sites.
 app.locals.siteName = "Vang NTC Zoo";
 
 // Setting up services;
-const AnimalService = require('./services/animalService');
+const AnimalService = require("./services/animalService");
 
-const _animalService = new AnimalService('Evan');
+const _animalService = new AnimalService("Evan");
 
 // console.log(`API key: ${process.env.PexelImageAPI}`);
 // TODO
@@ -247,9 +256,12 @@ const _animalService = new AnimalService('Evan');
 //   }
 // });
 
-app.use("/", routes({
-  _animalService
-}));
+app.use(
+  "/",
+  routes({
+    _animalService,
+  }),
+);
 
 app.use((req, res, next) => {
   return next(createError(404, "File not found"));
