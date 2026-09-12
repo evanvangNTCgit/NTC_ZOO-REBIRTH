@@ -1,8 +1,8 @@
+const Anim = require("./animalClass");
+
 /**
  * A service class that can work as a way to access animal data from MongoDB.
  */
-const Anim = require("./animalClass");
-
 class AnimalService {
   constructor(string) {
     // Just as a test so far.
@@ -11,15 +11,15 @@ class AnimalService {
 
   async getAnimals() {
     return [
-      new Anim(1, "Evan", "Tiger"),
-      new Anim(1, "Elija", "Giraffe"),
-      new Anim(1, "Natalia", "Panther"),
-      new Anim(1, "Natalia", "Panther"),
-      new Anim(1, "Natalia", "Panther"),
-      new Anim(1, "Natalia", "Panther"),
-      new Anim(1, "Natalia", "Panther"),
-      new Anim(1, "Natalia", "Panther"),
-      new Anim(1, "Natalia", "Panther"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
+      new Anim("Evan", "Tiger", "Healthy"),
     ];
   }
 }

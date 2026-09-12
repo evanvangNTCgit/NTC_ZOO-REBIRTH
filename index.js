@@ -14,7 +14,7 @@ const routes = require("./routes/server");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
-app.use(express.static(path.join(__dirname, "/views")))
+app.use(express.static(path.join(__dirname, "/views")));
 
 // Setting a local site variable to use within different sites.
 app.locals.siteName = "Vang NTC Zoo";
