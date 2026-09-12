@@ -1,0 +1,36 @@
+<h2>Contact Evan Vang</h2>
+<form class="vangForm" method="POST" action="/contact">
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" name="name" />
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input
+      type="email"
+      class="form-control"
+      name="email"
+      aria-describedby="emailHelp"
+    />
+    <div id="emailHelp" class="form-text">
+      We'll never share your phone number with anyone else.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="phone" class="form-label">Phone Number</label>
+    <input
+      type="tel"
+      class="form-control"
+      name="phone"
+      aria-describedby="emailHelp"
+    />
+    <div id="emailHelp" class="form-text">
+      We'll never share your email with anyone else.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="message" class="form-label">Message</label>
+    <input type="text" class="form-control" name="message" />
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>

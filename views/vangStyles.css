@@ -6,16 +6,24 @@
   margin: 25px;
 }
 
-.nav-link{
-    border: 1px;
-    border-style: solid;
-    margin: 0px 10px;
+.nav-link {
+  border: 1px;
+  border-style: solid;
+  margin: 0px 10px;
 }
 
 #vangNav {
-    position: fixed;
+  /* position: fixed;
     z-index: 1;
-    width: 100vw;
+    width: 100vw; */
+}
+
+h2 {
+  justify-self: center;
+}
+
+.vangForm {
+  margin: 25px;
 }
 
 /*

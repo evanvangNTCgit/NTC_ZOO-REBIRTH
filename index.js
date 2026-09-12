@@ -8,9 +8,14 @@ const express = require("express");
 const app = express();
 const portNumber = process.env.PORT || 3000;
 const createError = require("http-errors");
+const bodyParser = require('body-parser');
 
 // The routes for this backend.
 const routes = require("./routes/server");
+
+// For parsing HTML Form Posts...
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -247,7 +252,7 @@ app.use("/", routes({
 }));
 
 app.use((req, res, next) => {
-  return next(createError(404, "Filenot FOund"));
+  return next(createError(404, "File not found"));
 });
 
 app.use((err, req, res, next) => {

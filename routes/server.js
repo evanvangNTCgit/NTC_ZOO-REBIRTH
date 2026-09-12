@@ -1,7 +1,8 @@
 const express = require("express");
 
 // Adding in additional routes for user to navigate to.
-const animalRoute = require('./animals')
+const animalRoute = require("./animals");
+const contactRoute = require("./contact");
 
 const router = express.Router();
 
@@ -17,9 +18,10 @@ module.exports = (params) => {
     }
   });
 
-  // here are where the additional routes can be added onto. For following Open/Closed principle. 
+  // here are where the additional routes can be added onto. For following Open/Closed principle.
   // As well as passing the parameters these routes may need like a fetch service.
-  router.use('/animals', animalRoute(params));
+  router.use("/animals", animalRoute(params));
+  router.use("/contact", contactRoute(params));
 
   return router;
 };
