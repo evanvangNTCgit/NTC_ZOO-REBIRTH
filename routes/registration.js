@@ -14,16 +14,17 @@ module.exports = (params) => {
     }
   });
 
-//   router.post("/", async (req, res, next) => {
-//     try {
-//       const { name, email, message, phone } = req.body;
-//       console.log(name, email, phone, message);
+  router.post("/", async (req, res, next) => {
+    try {
+      const { name, email, membershipType, startdate } = req.body;
+      const { emergencyname, emergencyemail, emergencyphone } = req.body;
 
-//       return res.redirect("/contact");
-//     } catch (err) {
-//       return next(err);
-//     }
-//   });
+      console.log(name, email, membershipType, startdate, emergencyname, emergencyemail, emergencyphone);
+      return res.redirect("/registration");
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   return router;
 };
