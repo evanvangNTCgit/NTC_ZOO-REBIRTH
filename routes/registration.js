@@ -6,14 +6,49 @@ const router = express.Router();
 // Mainly when they post a registration form.
 const { check, validationResult } = require("express-validator");
 
+const validations = [
+  check("name")
+    .trim()
+    .isLength({ min: 2 })
+    .escape()
+    .withMessage("A name is required. At least 2 characters"),
+  check("email")
+    .trim()
+    .isEmail()
+    .normalizeEmail()
+    .withMessage("A valid email address is required"),
+  check("membershipType")
+    .trim()
+    .isLength({ min: 1 })
+    .withMessage("Please select a membership option"),
+  check("startdate")
+    .trim()
+    .notEmpty()
+    .withMessage("A start date is required"),
+  check("emergencyname")
+    .trim()
+    .isLength({ min: 2 })
+    .escape()
+    .withMessage("An emergency contact name is required"),
+  check("emergencyemail")
+    .trim()
+    .isEmail()
+    .normalizeEmail()
+    .withMessage("A valid emergency contact email is required"),
+  check("emergencyphone")
+    .trim()
+    .isMobilePhone()
+    .withMessage("A valid emergency contact phone number is required"),
+];
+
 module.exports = (params) => {
   router.get("/", async (req, res, next) => {
     try {
       // If there are any errors return that otherwise false...
-      const errors = req.session.contact ? req.session.contact.errors : false;
+      const errors = req.session.registration ? req.session.registration.errors : false;
 
       // If there are any success message return that otherwise false...
-      const message = req.session.contact ? req.session.contact.message : false;
+      const message = req.session.registration ? req.session.registration.message : false;
 
       req.session.registration = {};
       return res.render("layout/index", {
@@ -27,8 +62,19 @@ module.exports = (params) => {
     }
   });
 
-  router.post("/", async (req, res, next) => {
+  router.post("/", validations, async (req, res, next) => {
     try {
+      req.session.registration = {};
+
+      const errors = validationResult(req);
+
+      if (!errors.isEmpty()) {
+        req.session.registration = {
+          errors: errors.array(),
+        };
+        return res.redirect("/registration");
+      }
+
       const { name, email, membershipType, startdate } = req.body;
       const { emergencyname, emergencyemail, emergencyphone } = req.body;
 
@@ -41,6 +87,13 @@ module.exports = (params) => {
         emergencyemail,
         emergencyphone,
       );
+
+      req.session.registration = {
+        message: "Received Registration Form!",
+      };
+
+      console.log("Successful Registration post at", Date.now());
+
       return res.redirect("/registration");
     } catch (err) {
       return next(err);

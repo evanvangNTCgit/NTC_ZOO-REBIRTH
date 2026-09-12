@@ -1,4 +1,21 @@
 <h2>Register to the Vang zoo!</h2>
+
+<div class="feedback-status">
+  <% if(locals.errors) {%>
+  <div class="alert alert-danger">
+    <ul>
+      <% errors.forEach(function (error) {%>
+      <li><%= error.msg %></li>
+      <%})%>
+    </ul>
+  </div>
+  <%} else if(locals.message) {%>
+  <div class="alert alert-success">
+    <%= message %>
+  </div>
+  <%}%>
+</div>
+
 <form
   class="vangForm"
   id="registrationForm"
