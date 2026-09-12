@@ -48,6 +48,10 @@ form {
   padding: 5px;
 }
 
+#allLocationsSection {
+  justify-items: center;
+}
+
 /*
 Average Width of phone screen.
 */

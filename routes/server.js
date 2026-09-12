@@ -4,6 +4,7 @@ const express = require("express");
 const animalRoute = require("./animals");
 const contactRoute = require("./contact");
 const registrationRoute = require("./registration");
+const locationRoute = require("./location");
 
 const router = express.Router();
 
@@ -24,6 +25,7 @@ module.exports = (params) => {
   router.use("/animals", animalRoute(params));
   router.use("/contact", contactRoute(params));
   router.use("/registration", registrationRoute(params));
+  router.use("/location", locationRoute(params));
 
   return router;
 };
