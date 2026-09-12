@@ -14,6 +14,12 @@ class AnimalService {
       new Anim(1, "Evan", "Tiger"),
       new Anim(1, "Elija", "Giraffe"),
       new Anim(1, "Natalia", "Panther"),
+      new Anim(1, "Natalia", "Panther"),
+      new Anim(1, "Natalia", "Panther"),
+      new Anim(1, "Natalia", "Panther"),
+      new Anim(1, "Natalia", "Panther"),
+      new Anim(1, "Natalia", "Panther"),
+      new Anim(1, "Natalia", "Panther"),
     ];
   }
 }
