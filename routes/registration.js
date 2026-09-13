@@ -88,6 +88,8 @@ module.exports = (params) => {
         emergencyphone,
       );
 
+      // _registrationService.registerMember(name, email, membershipType, startdate, emergencyname, emergencyemail, emergencyphone);
+
       req.session.registration = {
         message: "Received Registration Form!",
       };

@@ -66,7 +66,8 @@ module.exports = (params) => {
         return res.redirect("/contact");
       } else {
         const { name, email, message, phone } = req.body;
-        // Make a post...
+        
+        // _contactService.addContactForm(name, email, phone, message);
 
         req.session.contact = {
           message: "Received Form!",
