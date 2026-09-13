@@ -6,6 +6,13 @@
   margin: 25px;
 }
 
+.card-img-top{
+  display: block;
+  max-height:15vh;
+  width: auto;
+  height: auto;
+}
+
 .nav-link {
   border: 1px;
   border-style: solid;
@@ -53,8 +60,10 @@ form {
 }
 
 #welcomeSection {
-  background: linear-gradient(rgba(14, 46, 35, 0.6), rgba(14, 46, 35, 0.75)),
-    url("https://mdbcdn.b-cdn.net/img/new/standard/city/041.webp") center/cover no-repeat;
+  background:
+    linear-gradient(rgba(14, 46, 35, 0.6), rgba(14, 46, 35, 0.75)),
+    url("https://mdbcdn.b-cdn.net/img/new/standard/city/041.webp") center/cover
+      no-repeat;
   position: relative;
   display: flex;
   align-items: center;
