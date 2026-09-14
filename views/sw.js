@@ -1,4 +1,4 @@
-const CACHE_NAME = "ntc-zoo-cache-v2";
+const CACHE_NAME = "ntc-zoo-cache-32";
 const APP_SHELL = [
   "/",
   "/vangStyles.css",
@@ -32,20 +32,29 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
+    fetch(event.request)
+      .then((networkResponse) => {
 
-      return fetch(event.request)
-        .then((networkResponse) => {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-          return networkResponse;
-        })
-        .catch(() => caches.match("/"));
-    }),
+        // Make sure we received a valid response.
+        if (!networkResponse || networkResponse.status !== 200) {
+          throw new Error("Network response was not valid.");
+        }
+
+        // Clone the response because one copy is returned
+        // and the other copy is saved to the cache.
+        const responseClone = networkResponse.clone();
+
+        caches.open(CACHE_NAME).then((cache) => {
+          cache.put(event.request, responseClone);
+        });
+
+        // Return the newest version from the internet.
+        return networkResponse;
+      })
+      .catch(() => {
+
+        // If the internet failed, use the cached version.
+        return caches.match(event.request);
+      })
   );
 });

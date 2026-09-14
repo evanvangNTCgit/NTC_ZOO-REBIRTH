@@ -279,8 +279,3 @@ app.use((err, req, res, next) => {
 app.listen(portNumber, () => {
   console.log(`Server is listening at http://localhost:${portNumber}`);
 });
-
-/**
- * TODO
- * Make bootstrap into the project not downloaded off internet.
- */
