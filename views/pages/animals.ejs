@@ -9,7 +9,12 @@
           <img src="/documents/safarianimals.png" class="card-img-top"
         alt="African safari silhouettes" />
     <h5 class="card-title"> <%= animal.name %> the <%= animal.species %></h5>
-    <p class="card-text">Currently: <%= animal.getOpenStatus() %></p>
+    <% if(animal.openStatus){ %>
+      <p class="card-text">Currently: Open</p>
+    <% } else { %>
+      <p class="card-text">Currently: Closed </p>
+    <% } %>
+
         <p class="card-text">Health Status: <%= animal.healthStatus %></p>
             <!-- <a href="#" class="btn btn-primary">View</a>  -->
   </div>
