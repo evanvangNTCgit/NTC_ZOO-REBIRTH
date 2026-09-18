@@ -36,7 +36,7 @@ app.locals.siteName = "Vang NTC Zoo";
 // Setting up services;
 const AnimalService = require("./services/animalService");
 
-const _animalService = new AnimalService("Evan");
+const _animalService = new AnimalService();
 
 // console.log(`API key: ${process.env.PexelImageAPI}`);
 // TODO

@@ -4,11 +4,18 @@
     <a class="btn btn-outline-primary" href="/animals">Back to animal list</a>
   </div>
 
-  <% if (notice) { %>
-    <div class="alert alert-info" role="alert">
-      <%= notice %>
-    </div>
-  <% } %>
+<div class="feedback-status">
+  <% if(locals.message) {%>
+  <div class="alert alert-success">
+    <%= message %>
+  </div>
+  <%}%>
+    <% if(locals.errors) {%>
+  <div class="alert alert-danger">
+    <%= errors %>
+  </div>
+  <%}%>
+</div>
 
   <div class="card mb-4">
     <div class="card-body">
@@ -64,7 +71,7 @@
             <td><%= animal.species %></td>
             <td>
               <form method="POST" action="/animals/admin/update" class="d-flex gap-2 align-items-center">
-                <input type="hidden" name="id" value="<%= index %>" />
+                <input type="hidden" name="id" value="<%= animal._id %>" />
                 <select name="openStatus" class="form-select form-select-sm">
                   <option value="true" <%= animal.openStatus === true ? 'selected' : '' %>>Open</option>
                   <option value="false" <%= animal.openStatus === false ? 'selected' : '' %>>Closed</option>

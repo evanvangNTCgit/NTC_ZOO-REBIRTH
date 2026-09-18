@@ -3,12 +3,10 @@ const express = require("express");
 const router = express.Router();
 
 module.exports = (params) => {
-
   const { _animalService } = params;
 
   router.get("/", async (req, res, next) => {
     try {
-
       const animalList = await _animalService.getAnimals();
 
       return res.render("layout/index", {
@@ -24,13 +22,18 @@ module.exports = (params) => {
   router.get("/admin", async (req, res, next) => {
     try {
       const animalList = await _animalService.getAnimals();
-      const notice = req.query.notice ? req.query.notice : null;
+
+      const message = req.session.animals ? req.session.animals.message : false;
+      const errors = req.session.animals ? req.session.animals.errors : false;
+
+      req.session.animals = {};
 
       return res.render("layout/index", {
         pageTitle: "Animal Admin",
         template: "animal-admin",
         animalList,
-        notice,
+        message,
+        errors,
       });
     } catch (err) {
       return next(err);
@@ -39,6 +42,8 @@ module.exports = (params) => {
 
   router.post("/admin/update", async (req, res, next) => {
     try {
+      req.session.animals = {};
+
       const { id, openStatus, healthStatus } = req.body;
       const result = await _animalService.updateAnimalStatus({
         id,
@@ -46,8 +51,17 @@ module.exports = (params) => {
         healthStatus,
       });
 
-      const notice = result?.message || "Animal status updates are not implemented yet.";
-      return res.redirect(`/animals/admin?notice=${encodeURIComponent(notice)}`);
+      if (result.success) {
+        req.session.animals = {
+          message: `Successfully updated!`,
+        };
+      } else {
+        req.session.animals = {
+          errors: `${result.message}`,
+        };
+      }
+
+      return res.redirect(`/animals/admin`);
     } catch (err) {
       return next(err);
     }
@@ -55,6 +69,8 @@ module.exports = (params) => {
 
   router.post("/admin/add", async (req, res, next) => {
     try {
+      req.session.animals = {};
+
       const { name, species, healthStatus, openStatus } = req.body;
       const result = await _animalService.addAnimal({
         name,
@@ -63,8 +79,19 @@ module.exports = (params) => {
         openStatus,
       });
 
-      const notice = result?.message || "Adding animals is not implemented yet.";
-      return res.redirect(`/animals/admin?notice=${encodeURIComponent(notice)}`);
+      if (result.success === true) {
+        req.session.animals = {
+          message: "New animal posted!",
+        };
+        console.log(`New animal posted!`);
+      } else {
+        req.session.animals = {
+          errors: `${result.message}`,
+        };
+        console.log("Failed POST to animals!");
+      }
+
+      return res.redirect(`/animals/admin`);
     } catch (err) {
       return next(err);
     }

@@ -1,4 +1,4 @@
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 
 const Anim = require("./animalClass");
 
@@ -9,7 +9,7 @@ const uri = process.env.MongoConnectionString;
  * A service class that can work as a way to access animal data from MongoDB.
  */
 class AnimalService {
-  constructor(string) {
+  constructor() {
     this.MongoClient = new MongoClient(uri);
   }
 
@@ -26,14 +26,49 @@ class AnimalService {
   }
 
   async updateAnimalStatus({ id, openStatus, healthStatus }) {
-    return {
-      success: false,
-      message:
-        "Animal status updates are not implemented yet. Database operations will be added later.",
-      id,
-      openStatus,
-      healthStatus,
-    };
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+
+      console.log(openStatus);
+
+      // const animal = await collection.findOne({
+      //   _id: new ObjectId(id),
+      // });
+
+      // if (animal === null) {
+      //   return {
+      //     success: false,
+      //     message: "Failed to find animal to update, Please refresh list.",
+      //   };
+      // }
+
+      await collection.updateOne(
+        { _id: new ObjectId(id) },
+        {
+          $set: {
+            openStatus: openStatus,
+            healthStatus: healthStatus,
+          },
+        },
+      );
+
+      return {
+        success: true,
+        message: "Successfull update!",
+        id,
+        openStatus,
+        healthStatus,
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err,
+      };
+    }
   }
 
   async addAnimal({
@@ -42,17 +77,33 @@ class AnimalService {
     healthStatus = "Healthy",
     openStatus = true,
   }) {
-    return {
-      success: false,
-      message:
-        "Adding animals is not implemented yet. Database operations will be added later.",
-      newAnimal: {
-        name,
-        species,
-        healthStatus,
-        openStatus,
-      },
-    };
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+
+      const newAnimal = new Anim(name, species, healthStatus, openStatus);
+
+      await collection.insertOne(newAnimal);
+
+      return {
+        success: true,
+        message: "Animal added successfully.",
+        newAnimal: {
+          name,
+          species,
+          healthStatus,
+          openStatus,
+        },
+      };
+    } catch (error) {
+      console.log(error);
+
+      return {
+        success: false,
+        message: error,
+      };
+    }
   }
 }
 
