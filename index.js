@@ -35,8 +35,10 @@ app.locals.siteName = "Vang NTC Zoo";
 
 // Setting up services;
 const AnimalService = require("./services/animalService");
+const RegistrationService = require('./services/registrationService');
 
 const _animalService = new AnimalService();
+const _registrationService = new RegistrationService();
 
 // console.log(`API key: ${process.env.PexelImageAPI}`);
 // TODO
@@ -260,6 +262,7 @@ app.use(
   "/",
   routes({
     _animalService,
+    _registrationService,
   }),
 );
 

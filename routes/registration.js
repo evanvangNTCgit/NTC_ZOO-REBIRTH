@@ -21,10 +21,7 @@ const validations = [
     .trim()
     .isLength({ min: 1 })
     .withMessage("Please select a membership option"),
-  check("startdate")
-    .trim()
-    .notEmpty()
-    .withMessage("A start date is required"),
+  check("startdate").trim().notEmpty().withMessage("A start date is required"),
   check("emergencyname")
     .trim()
     .isLength({ min: 2 })
@@ -42,13 +39,19 @@ const validations = [
 ];
 
 module.exports = (params) => {
+  const { _registrationService } = params;
+
   router.get("/", async (req, res, next) => {
     try {
       // If there are any errors return that otherwise false...
-      const errors = req.session.registration ? req.session.registration.errors : false;
+      const errors = req.session.registration
+        ? req.session.registration.errors
+        : false;
 
       // If there are any success message return that otherwise false...
-      const message = req.session.registration ? req.session.registration.message : false;
+      const message = req.session.registration
+        ? req.session.registration.message
+        : false;
 
       req.session.registration = {};
       return res.render("layout/index", {
@@ -78,24 +81,27 @@ module.exports = (params) => {
       const { name, email, membershipType, startdate } = req.body;
       const { emergencyname, emergencyemail, emergencyphone } = req.body;
 
-      console.log(
-        name,
-        email,
-        membershipType,
-        startdate,
-        emergencyname,
-        emergencyemail,
-        emergencyphone,
-      );
+      // const result = await _registrationService.registerMember(
+      //   name,
+      //   email,
+      //   membershipType,
+      //   startdate,
+      //   emergencyname,
+      //   emergencyemail,
+      //   emergencyphone,
+      // );
 
-      // _registrationService.registerMember(name, email, membershipType, startdate, emergencyname, emergencyemail, emergencyphone);
-
-      req.session.registration = {
-        message: "Received Registration Form!",
-      };
-
-      console.log("Successful Registration post at", Date.now());
-
+      // if (result.success) {
+      //   req.session.registration = {
+      //     message: "Successfully added member",
+      //   };
+      // } else {
+      //   console.log(result.errors);
+      //   req.session.registration = {
+      //     errors: [{ msg: `${result.message}` }],
+      //     message: false,
+      //   };
+      // }
       return res.redirect("/registration");
     } catch (err) {
       return next(err);

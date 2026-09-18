@@ -17,23 +17,12 @@ class Animal {
     this.latCoord = latCoord;
     this.lonCoord = lonCoord;
     this.maintenanceRecord = maintenanceRecord;
-
-    // this.#healthStatus = 'Healthy';
-    // this.#openStatus = 'Open';
-    // this.#latCoord = 44.986367; //NTC Coordinates
-    // this.#lonCoord = -89.6464006;
-    // this.#feedingSchedule = 'No schedule provided please contact Evan Vang';
-    // this.#maintenanceRecord = new Array(0);
   };
 
   getOpenStatus() {
     if (this.openStatus === true) {
       return "Open";
     } else return "Closed";
-  };
-
-  addMaintenanceRecord(data) {
-    this.maintenanceRecord.push(data);
   };
 }
 
