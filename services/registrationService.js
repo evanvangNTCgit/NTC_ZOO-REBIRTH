@@ -13,11 +13,10 @@ class RegistrationService {
     name,
     email,
     membershipType,
-    userphoneNumber,
-    startDate,
-    emergencyFirstName,
-    emergencyEmail,
-    emergencyPhoneNumber,
+    startdate,
+    emergencyname,
+    emergencyemail,
+    emergencyphone,
   }) {
     try {
       await this.MongoClient.connect();
@@ -28,12 +27,13 @@ class RegistrationService {
         name,
         email,
         membershipType,
-        userphoneNumber,
-        startDate,
-        emergencyFirstName,
-        emergencyEmail,
-        emergencyPhoneNumber,
+        startdate,
+        emergencyname,
+        emergencyemail,
+        emergencyphone,
       );
+
+      console.table(newMember);
 
       await collection.insertOne(newMember);
 

@@ -78,30 +78,37 @@ module.exports = (params) => {
         return res.redirect("/registration");
       }
 
-      const { name, email, membershipType, startdate } = req.body;
-      const { emergencyname, emergencyemail, emergencyphone } = req.body;
+      const {
+        name,
+        email,
+        membershipType,
+        startdate,
+        emergencyname,
+        emergencyemail,
+        emergencyphone,
+      } = req.body;
 
-      // const result = await _registrationService.registerMember(
-      //   name,
-      //   email,
-      //   membershipType,
-      //   startdate,
-      //   emergencyname,
-      //   emergencyemail,
-      //   emergencyphone,
-      // );
+      const result = await _registrationService.registerMember({
+        name,
+        email,
+        membershipType,
+        startdate,
+        emergencyname,
+        emergencyemail,
+        emergencyphone,
+      });
 
-      // if (result.success) {
-      //   req.session.registration = {
-      //     message: "Successfully added member",
-      //   };
-      // } else {
-      //   console.log(result.errors);
-      //   req.session.registration = {
-      //     errors: [{ msg: `${result.message}` }],
-      //     message: false,
-      //   };
-      // }
+      if (result.success) {
+        req.session.registration = {
+          message: "Successfully added member",
+        };
+      } else {
+        console.log(result.errors);
+        req.session.registration = {
+          errors: [{ msg: `${result.message}` }],
+          message: false,
+        };
+      }
       return res.redirect("/registration");
     } catch (err) {
       return next(err);

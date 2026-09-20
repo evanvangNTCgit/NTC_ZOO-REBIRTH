@@ -4,7 +4,6 @@ class Member {
         name,
         email,
         membershipType,
-        userphoneNumber,
         startDate,
         emergencyFirstName,
         emergencyEmail,
@@ -14,7 +13,6 @@ class Member {
         this.name = name;
         this.email = email;
         this.membershipType = membershipType;
-        this.userphoneNumber = userphoneNumber;
         this.startDate = startDate;
         this.emergencyFirstName = emergencyFirstName;
         this.emergencyEmail = emergencyEmail;
