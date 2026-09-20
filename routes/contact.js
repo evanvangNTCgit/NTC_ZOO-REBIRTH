@@ -30,6 +30,8 @@ const validations = [
 ];
 
 module.exports = (params) => {
+  const { _contactService } = params;
+
   router.get("/", async (req, res, next) => {
     try {
       // If there are any errors return that otherwise false...
@@ -66,8 +68,8 @@ module.exports = (params) => {
         return res.redirect("/contact");
       } else {
         const { name, email, message, phone } = req.body;
-        
-        // _contactService.addContactForm(name, email, phone, message);
+
+        _contactService.sendContactForm({ name, email, phone, message });
 
         req.session.contact = {
           message: "Received Form!",

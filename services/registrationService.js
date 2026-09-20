@@ -33,8 +33,6 @@ class RegistrationService {
         emergencyphone,
       );
 
-      console.table(newMember);
-
       await collection.insertOne(newMember);
 
       return {
