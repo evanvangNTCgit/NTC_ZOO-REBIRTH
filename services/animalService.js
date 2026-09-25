@@ -14,119 +14,117 @@ class AnimalService {
   }
 
   async getAnimals() {
-    // return this.animals;
+    await this.MongoClient.connect();
+    const db = this.MongoClient.db("my-zoo");
+    const collection = db.collection("animals");
+    const cursor = collection.find({});
+    const results = await cursor.toArray();
 
-    // await this.MongoClient.connect();
-    // const db = this.MongoClient.db("my-zoo");
-    // const collection = db.collection("animals");
-    // const cursor = collection.find({});
-    // const results = await cursor.toArray();
-
-    const results = [
-      {
-        _id: {
-          $oid: "6aac31156023c904c96f25ae",
-        },
-        name: "Leo",
-        species: "Lion",
-        healthStatus: "Critical",
-        openStatus: "false",
-        latCoord: 44.986367,
-        lonCoord: -89.6464006,
-        maintenanceRecord: [],
-      },
-      {
-        _id: {
-          $oid: "6aac31156023c904c96f25af",
-        },
-        name: "Mango",
-        species: "Giraffe",
-        healthStatus: "Healthy",
-        openStatus: true,
-        latCoord: 44.987012,
-        lonCoord: -89.645721,
-        maintenanceRecord: [],
-      },
-      {
-        _id: {
-          $oid: "6aac31156023c904c96f25b0",
-        },
-        name: "Bubbles",
-        species: "Hippopotamus",
-        healthStatus: "Healthy",
-        openStatus: false,
-        latCoord: 44.985842,
-        lonCoord: -89.647183,
-        maintenanceRecord: [
-          {
-            date: "2026-09-10",
-            note: "Pool maintenance",
-          },
-        ],
-      },
-      {
-        _id: {
-          $oid: "6aac31156023c904c96f25b1",
-        },
-        name: "Rocky",
-        species: "Grizzly Bear",
-        healthStatus: "Under Observation",
-        openStatus: true,
-        latCoord: 44.987543,
-        lonCoord: -89.647002,
-        maintenanceRecord: [
-          {
-            date: "2026-09-12",
-            note: "Routine health check",
-          },
-        ],
-      },
-      {
-        _id: {
-          $oid: "6aac31156023c904c96f25b2",
-        },
-        name: "Kiki",
-        species: "Parrot",
-        healthStatus: "Healthy",
-        openStatus: true,
-        latCoord: 44.985614,
-        lonCoord: -89.645512,
-        maintenanceRecord: [],
-      },
-      {
-        _id: {
-          $oid: "6aac31156023c904c96f25b3",
-        },
-        name: "Bruno",
-        species: "Elephant",
-        healthStatus: "Healthy",
-        openStatus: "true",
-        latCoord: 44.986951,
-        lonCoord: -89.648021,
-        maintenanceRecord: [
-          {
-            date: "2026-09-08",
-            note: "Enclosure cleaning",
-          },
-          {
-            date: "2026-09-15",
-            note: "Water system inspection",
-          },
-        ],
-      },
-      {
-        _id: {
-          $oid: "6aac73a99ddf2faf96648d35",
-        },
-        name: "Evan Vang",
-        species: "Chimpanzee",
-        healthStatus: "Under Observation",
-        openStatus: "false",
-        latCoord: 44.986367,
-        lonCoord: -89.6464006,
-        maintenanceRecord: [],
-      },
-    ];
+    // const results = [
+    //   {
+    //     _id: {
+    //       $oid: "6aac31156023c904c96f25ae",
+    //     },
+    //     name: "Leo",
+    //     species: "Lion",
+    //     healthStatus: "Critical",
+    //     openStatus: "false",
+    //     latCoord: 44.986367,
+    //     lonCoord: -89.6464006,
+    //     maintenanceRecord: [],
+    //   },
+    //   {
+    //     _id: {
+    //       $oid: "6aac31156023c904c96f25af",
+    //     },
+    //     name: "Mango",
+    //     species: "Giraffe",
+    //     healthStatus: "Healthy",
+    //     openStatus: true,
+    //     latCoord: 44.987012,
+    //     lonCoord: -89.645721,
+    //     maintenanceRecord: [],
+    //   },
+    //   {
+    //     _id: {
+    //       $oid: "6aac31156023c904c96f25b0",
+    //     },
+    //     name: "Bubbles",
+    //     species: "Hippopotamus",
+    //     healthStatus: "Healthy",
+    //     openStatus: false,
+    //     latCoord: 44.985842,
+    //     lonCoord: -89.647183,
+    //     maintenanceRecord: [
+    //       {
+    //         date: "2026-09-10",
+    //         note: "Pool maintenance",
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     _id: {
+    //       $oid: "6aac31156023c904c96f25b1",
+    //     },
+    //     name: "Rocky",
+    //     species: "Grizzly Bear",
+    //     healthStatus: "Under Observation",
+    //     openStatus: true,
+    //     latCoord: 44.987543,
+    //     lonCoord: -89.647002,
+    //     maintenanceRecord: [
+    //       {
+    //         date: "2026-09-12",
+    //         note: "Routine health check",
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     _id: {
+    //       $oid: "6aac31156023c904c96f25b2",
+    //     },
+    //     name: "Kiki",
+    //     species: "Parrot",
+    //     healthStatus: "Healthy",
+    //     openStatus: true,
+    //     latCoord: 44.985614,
+    //     lonCoord: -89.645512,
+    //     maintenanceRecord: [],
+    //   },
+    //   {
+    //     _id: {
+    //       $oid: "6aac31156023c904c96f25b3",
+    //     },
+    //     name: "Bruno",
+    //     species: "Elephant",
+    //     healthStatus: "Healthy",
+    //     openStatus: "true",
+    //     latCoord: 44.986951,
+    //     lonCoord: -89.648021,
+    //     maintenanceRecord: [
+    //       {
+    //         date: "2026-09-08",
+    //         note: "Enclosure cleaning",
+    //       },
+    //       {
+    //         date: "2026-09-15",
+    //         note: "Water system inspection",
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     _id: {
+    //       $oid: "6aac73a99ddf2faf96648d35",
+    //     },
+    //     name: "Evan Vang",
+    //     species: "Chimpanzee",
+    //     healthStatus: "Under Observation",
+    //     openStatus: "false",
+    //     latCoord: 44.986367,
+    //     lonCoord: -89.6464006,
+    //     maintenanceRecord: [],
+    //   },
+    // ];
 
     return results;
   }
