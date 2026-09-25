@@ -40,8 +40,6 @@ module.exports = (params) => {
       }
     } catch (err) {
       return next(err);
-    } finally {
-      console.log("User on add animal form at: ", Date.now());
     }
   });
 

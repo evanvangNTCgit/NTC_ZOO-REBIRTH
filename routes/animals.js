@@ -21,6 +21,19 @@ module.exports = (params) => {
 
   router.get("/admin", async (req, res, next) => {
     try {
+      // Check if user is an admin before allowing access.
+      if (req.session.role !== "admin") {
+        req.session.admin = {}
+        req.session.admin.errors = [{ msg: "Must log in to an admin account to add an animal." }];
+
+        const errors = req.session.admin.errors;
+        return res.render("layout/index", {
+          pageTitle: "admin",
+          template: "admin-check",
+          errors,
+        });
+      }
+
       const animalList = await _animalService.getAnimals();
 
       const message = req.session.animals ? req.session.animals.message : false;
