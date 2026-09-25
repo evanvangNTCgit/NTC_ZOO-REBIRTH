@@ -24,12 +24,13 @@
 >
   <div class="mb-3">
     <label for="name" class="form-label">Name</label>
-    <input type="text" class="form-control" name="name" />
+    <input id="nameInput" type="text" class="form-control" name="name" />
   </div>
 
   <div class="mb-3">
     <label for="email" class="form-label">Email address</label>
     <input
+    id="emailInput"
       type="email"
       class="form-control"
       name="email"
@@ -72,11 +73,12 @@
     <h2>Emergency Contact Information</h2>
     <div class="mb-3">
       <label for="emergencyname" class="form-label">Emergency Name</label>
-      <input type="text" class="form-control" name="emergencyname" />
+      <input id="emergencyNameInput" type="text" class="form-control" name="emergencyname" />
     </div>
     <div class="mb-3">
       <label for="emergencyemail" class="form-label">Email address</label>
       <input
+      id="emergencyEmailInput"
         type="email"
         class="form-control"
         name="emergencyemail"
@@ -89,6 +91,7 @@
         >Emergency Phone Number</label
       >
       <input
+      id="emergencyPhoneInput"
         type="tel"
         class="form-control"
         name="emergencyphone"
@@ -99,7 +102,8 @@
 
   <button type="submit" class="btn btn-primary">Submit</button>
 </form>
-
+<!-- RegEX helper for user. -->
+<script src="/pages/Scripts/RegistrationFormRegEx.js" type="module" defer></script>
 <script>
   // Script for the dropdown buttons to work.
   const dropdownItems = document.querySelectorAll(".vangDropdownItem");
