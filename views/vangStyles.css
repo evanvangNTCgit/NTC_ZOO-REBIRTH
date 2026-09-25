@@ -131,6 +131,10 @@ form {
   width: 80vw;
 }
 
+#addAnimalButton{
+  align-content: center;
+}
+
 /*
 Average Width of phone screen.
 */
