@@ -1,0 +1,29 @@
+<h2 id="vang">The list of animals:</h2>
+<div class="row row-cols-2" style="max-width: 95vw; justify-self: center;">
+<% animalList.forEach((animal, index) => {
+%>
+<div class="col">
+<div class="card animalCard">
+  <div class="card-body">
+          <img src="/documents/safarianimals.png" class="card-img-top"
+        alt="African safari silhouettes" />
+    <h5 class="card-title"> <%= animal.name %> the <%= animal.species %></h5>
+    <% if(animal.openStatus){ %>
+      <p class="card-text">Currently: Open</p>
+    <% } else { %>
+      <p class="card-text">Currently: Closed </p>
+    <% } %>
+
+        <p class="card-text">Health Status: <%= animal.healthStatus %></p>
+            <!-- <a href="#" class="btn btn-primary">View</a>  -->
+  </div>
+</div>
+</div>
+<%
+}) %>
+
+</div>
+
+<form method="get" action="/animals/admin" >
+<button type="submit" id="addAnimalButton" class="btn btn-primary">Add Animal</button>
+</form>
