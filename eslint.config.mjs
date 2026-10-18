@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import globals from "globals";
 import { defineConfig } from "eslint/config";
+import { globalIgnores } from "eslint/config";
 
 export default defineConfig([
   {
@@ -11,8 +12,9 @@ export default defineConfig([
       globals: {
         ...globals.browser,
         ...globals.node,
-        ... globals.serviceworker,
+        ...globals.serviceworker,
       },
     },
   },
+  globalIgnores(['test/*']),
 ]);
