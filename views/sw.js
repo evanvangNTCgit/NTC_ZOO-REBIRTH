@@ -1,8 +1,21 @@
-const CACHE_NAME = "ntc-zoo-cache-32";
+const CACHE_NAME = "ntc-zoo-cache-33";
 const APP_SHELL = [
   "/",
-  "/vangStyles.css",
-  "/scripts/navScript.js",
+  "/dist/vangStyles.css",
+  "/dist/bootstrap.min.css",
+  "/scripts/bootstrap.bundle.min.js",
+  "/dist/site.bundle.js",
+  "/dist/contact.bundle.js",
+  "/dist/location.bundle.js",
+  "/dist/registration.bundle.js",
+  "/favicon/site.webmanifest",
+  "/favicon/favicon.ico",
+  "/favicon/favicon-16x16.png",
+  "/favicon/favicon-32x32.png",
+  "/favicon/apple-touch-icon.png",
+  "/favicon/android-chrome-192x192.png",
+  "/favicon/android-chrome-512x512.png",
+  "/documents/safarianimals.png",
 ];
 
 self.addEventListener("install", (event) => {

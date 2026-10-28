@@ -5,9 +5,9 @@ const { watch } = require("gulp");
 
 gulp.task("minify-css", () => {
   return gulp
-    .src("views/*.css") // Look in views dir.
+    .src("views/styling/*.css") // Look in views dir.
     .pipe(cleanCSS({ compatibility: "ie8" }))
-    .pipe(gulp.dest("views/dist")); // Send to dist dir.
+    .pipe(gulp.dest("views/")); // Send to views dir.
 });
 
 // https://gulpjs.com/docs/en/api/watch/
