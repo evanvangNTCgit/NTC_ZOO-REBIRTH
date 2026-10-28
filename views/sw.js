@@ -1,8 +1,8 @@
-const CACHE_NAME = "ntc-zoo-cache-33";
+const CACHE_NAME = "ntc-zoo-cache-34";
 const APP_SHELL = [
   "/",
-  "/dist/vangStyles.css",
-  "/dist/bootstrap.min.css",
+  "/bootstrap.min.css",
+  "/vangStyles.css",
   "/scripts/bootstrap.bundle.min.js",
   "/dist/site.bundle.js",
   "/dist/contact.bundle.js",
@@ -39,6 +39,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
     return;
@@ -47,27 +48,31 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
+        // Cache only successful responses.
+        if (networkResponse.ok) {
+          const responseClone = networkResponse.clone();
 
-        // Make sure we received a valid response.
-        if (!networkResponse || networkResponse.status !== 200) {
-          throw new Error("Network response was not valid.");
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => {
+              return cache.put(event.request, responseClone);
+            })
+          );
         }
 
-        // Clone the response because one copy is returned
-        // and the other copy is saved to the cache.
-        const responseClone = networkResponse.clone();
-
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseClone);
-        });
-
-        // Return the newest version from the internet.
+        // Return the network response, including legitimate 404 responses.
         return networkResponse;
       })
-      .catch(() => {
+      .catch(async () => {
+        // If the network fails, try the cache.
+        const cachedResponse = await caches.match(event.request);
 
-        // If the internet failed, use the cached version.
-        return caches.match(event.request);
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+
+        // No network response or cached response is available.
+        return Response.error();
       })
   );
 });
+
