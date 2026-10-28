@@ -1,9 +1,6 @@
 const path = require("node:path");
 
-const isDevelopment = process.env.NODE_ENV === "development";
-
 module.exports = {
-	mode: isDevelopment ? "development" : "production",
 	entry: {
 		site: [
 			"./views/scripts/navScript.js",
@@ -23,5 +20,4 @@ module.exports = {
 		publicPath: "/dist/",
 		clean: true,
 	},
-	devtool: isDevelopment ? "source-map" : false,
 };

@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "build": "webpack",
+    "build": "webpack && npm run gulp",
     "gulp": "npx gulp minify-css",
     "gulpWatch": "npx gulp watch",
     "test": "jasmine --config=test/spec/support/jasmine.mjs"
