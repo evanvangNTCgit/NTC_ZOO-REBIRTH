@@ -1,94 +1,209 @@
-<!--
-    Locations for animal exhibits 
-    Visitor Information Kiosks
-    Emergency Services
-    Maintenance Stations
-    -->
-<section id="allLocationsSection">
-  <div class="locationDiv">
-    <user-location></user-location>
-  </div>
-  <section class="locationSection">
-    <!-- <section id="clientLocation">
-      <h1>Your Location:</h1>
-      <p id="clientLocationText">Lat: blah blah Lon: Blah Blah</p>
-    </section> -->
 
-    <h1>Animal Exhibits Location.</h1>
-    <p>Lat: 44.986367 Lon: -89.6464006</p>
-    <div class="locationDiv">
-      <iframe
-        frameborder="0"
-        class="locationMap"
-        scrolling="no"
-        marginheight="0"
-        marginwidth="0"
-        src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1000%20W%20Campus%20Dr,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-        ><a
-          href="https://www.mapsdirections.info/it/calcola-la-popolazione-su-una-mappa/"
-          >mappa della popolazione Italia</a
-        ></iframe
-      >
+<main id="locationsPage">
+
+  <!-- Locations Hero -->
+  <section id="locationsHero">
+    <div>
+      <span class="sectionEyebrow">EXPLORE THE NTC ZOO</span>
+      <h1>Zoo Locations & Visitor Guide</h1>
+      <p>
+        Find animal exhibits, visitor assistance, emergency services,
+        and important facilities throughout the zoo.
+      </p>
     </div>
   </section>
 
-  <section class="locationSection">
-    <h1>Emergency Services</h1>
-    <p>Lat: 44.9873533 Lon: -89.652404</p>
-    <div class="locationDiv">
-      <iframe
-        class="locationMap"
-        scrolling="no"
-        marginheight="0"
-        marginwidth="0"
-        src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1000%20W%20Campus%20Dr,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-        ><a
-          href="https://www.mapsdirections.info/it/calcola-la-popolazione-su-una-mappa/"
-          >mappa della popolazione Italia</a
-        ></iframe
-      >
+  <!-- User Location -->
+  <section class="container py-4">
+    <div class="userLocationCard">
+      <div class="userLocationIcon">📍</div>
+      <div>
+        <h3>Your Current Location</h3>
+        <p>Use your location to help navigate the zoo.</p>
+          <user-location></user-location>
+      </div>
     </div>
   </section>
 
-  <section class="locationSection">
-    <h1>Visitor Information Kiosk</h1>
-    <p>Lat: 44.983609 Lon: -89.6491955</p>
-    <div class="locationDiv">
-      <iframe
-        class="locationMap"
-        scrolling="no"
-        marginheight="0"
-        marginwidth="0"
-        src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1508%20Merrill%20Ave,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-        ><a
-          href="https://www.mapsdirections.info/it/calcola-la-popolazione-su-una-mappa/"
-          >popolazione per regione Italia mappa</a
-        ></iframe
-      >
+  <!-- Location Listings -->
+  <section class="container py-4">
+
+    <div class="locationsIntro text-center mb-5">
+      <span class="sectionEyebrow">PLAN YOUR VISIT</span>
+      <h2>Explore Our Locations</h2>
+      <p>
+        Browse the important destinations and facilities
+        available throughout the NTC Zoo.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Animal Exhibits -->
+      <div class="col-lg-6">
+        <section class="locationSection">
+
+          <div class="locationCardHeader">
+            <span class="locationIcon">🐘</span>
+            <div>
+              <span class="locationCategory">EXHIBIT AREA</span>
+              <h3>Animal Exhibits</h3>
+            </div>
+          </div>
+
+          <p class="locationDescription">
+            Discover the incredible animals that call the NTC Zoo home.
+            Explore our exhibits and learn more about wildlife.
+          </p>
+
+          <div class="locationCoordinates">
+            <strong>Coordinates</strong>
+            <p>44.986367, -89.6464006</p>
+          </div>
+
+          <div class="locationMapContainer">
+            <iframe
+              frameborder="0"
+              class="locationMap"
+              scrolling="no"
+              marginheight="0"
+              marginwidth="0"
+              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1000%20W%20Campus%20Dr,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+              title="Animal Exhibits Location Map"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- Emergency Services -->
+      <div class="col-lg-6">
+        <section class="locationSection emergencyLocation">
+
+          <div class="locationCardHeader">
+            <span class="locationIcon">🚑</span>
+            <div>
+              <span class="locationCategory">SAFETY & ASSISTANCE</span>
+              <h3>Emergency Services</h3>
+            </div>
+          </div>
+
+          <p class="locationDescription">
+            Find emergency assistance and important safety resources
+            throughout the zoo.
+          </p>
+
+          <div class="locationCoordinates">
+            <strong>Coordinates</strong>
+            <p>44.9873533, -89.652404</p>
+          </div>
+
+          <div class="locationMapContainer">
+            <iframe
+              class="locationMap"
+              scrolling="no"
+              marginheight="0"
+              marginwidth="0"
+              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1000%20W%20Campus%20Dr,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+              title="Emergency Services Location Map"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- Visitor Information -->
+      <div class="col-lg-6">
+        <section class="locationSection visitorLocation">
+
+          <div class="locationCardHeader">
+            <span class="locationIcon">ℹ️</span>
+            <div>
+              <span class="locationCategory">VISITOR ASSISTANCE</span>
+              <h3>Visitor Information Kiosk</h3>
+            </div>
+          </div>
+
+          <p class="locationDescription">
+            Need directions or have questions? Visit our information
+            kiosk for assistance during your zoo visit.
+          </p>
+
+          <div class="locationCoordinates">
+            <strong>Coordinates</strong>
+            <p>44.983609, -89.6491955</p>
+          </div>
+
+          <div class="locationMapContainer">
+            <iframe
+              class="locationMap"
+              scrolling="no"
+              marginheight="0"
+              marginwidth="0"
+              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1508%20Merrill%20Ave,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+              title="Visitor Information Kiosk Location Map"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- Maintenance Station -->
+      <div class="col-lg-6">
+        <section class="locationSection maintenanceLocation">
+
+          <div class="locationCardHeader">
+            <span class="locationIcon">🔧</span>
+            <div>
+              <span class="locationCategory">ZOO OPERATIONS</span>
+              <h3>Maintenance Station</h3>
+            </div>
+          </div>
+
+          <p class="locationDescription">
+            Our maintenance facilities help keep zoo operations
+            running smoothly and maintain a safe environment.
+          </p>
+
+          <div class="locationCoordinates">
+            <strong>Coordinates</strong>
+            <p>44.9888462, -89.6535896</p>
+          </div>
+
+          <div class="locationMapContainer">
+            <iframe
+              class="locationMap"
+              scrolling="no"
+              marginheight="0"
+              marginwidth="0"
+              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1811%20Badger%20Ave,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+              title="Maintenance Station Location Map"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+        </section>
+      </div>
+
     </div>
   </section>
 
-  <section class="locationSection">
-    <h1>Maintenance Station</h1>
-    <p>Lat: 44.9888462 Lon: -89.6535896</p>
-    <div class="locationDiv">
-      <iframe
-        class="locationMap"
-        scrolling="no"
-        marginheight="0"
-        marginwidth="0"
-        src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1811%20Badger%20Ave,%20Wausau,%20WI%2054401+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-        ><a
-          href="https://www.mapsdirections.info/it/calcola-la-popolazione-su-una-mappa/"
-          >popolazione per regione Italia mappa</a
-        ></iframe
-      >
-    </div>
-  </section>
-</section>
+</main>
+
+<!-- Existing JavaScript -->
 <script
   src="/pages/Components/UserLocationComponent.js"
   type="module"
   defer
-  <script src="/dist/location.bundle.js" defer></script>
-<script src="/pages/Scripts/locationPage.js" type="module" defer></script>
+></script>
+
+<script src="/dist/location.bundle.js" defer></script>
+
+<script
+  src="/pages/Scripts/locationPage.js"
+  type="module"
+  defer
+></script>

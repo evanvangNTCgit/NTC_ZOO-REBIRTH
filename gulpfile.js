@@ -14,7 +14,7 @@ gulp.task("minify-css", () => {
 // Watcher task so I do not have to keep retyping npx blah blah blah.
 // When running watch task looks for changes automatically minifies.
 gulp.task("watch", () => {
-  watch(["views/*.css"], gulp.series("minify-css"));
+  watch(["views/styling/*.css"], gulp.series("minify-css"));
 });
 
 // How to add onto what tasks to run in watcher example:
