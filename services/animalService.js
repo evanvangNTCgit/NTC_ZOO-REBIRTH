@@ -129,6 +129,37 @@ class AnimalService {
     return results;
   }
 
+  async getAnimal(animalId) {
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+      const filter = { _id: new ObjectId(animalId) };
+
+      const result = await collection.findOne(filter);
+
+      console.table(result);
+
+      if (!result) {
+        return {
+          success: false,
+          error: "Animal not found",
+        };
+      }
+      return {
+        success: true,
+        animal: result,
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err,
+      };
+    }
+  }
+
   async updateAnimalStatus({ id, openStatus, healthStatus }) {
     try {
       await this.MongoClient.connect();

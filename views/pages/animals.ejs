@@ -10,7 +10,7 @@
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="animalList">
       <% animalList.forEach((animal, index) => { %>
-        <div class="col">
+        <div class="col" data-id="<%= animal._id %>">
           <div class="card animalCard h-100">
             <img
               src="/documents/safarianimals.png"
@@ -38,6 +38,7 @@
                 <strong>Health Status</strong>
                 <p class="card-text"><%= animal.healthStatus %></p>
               </div>
+              <a href="/animals/view/<%= animal._id %>" class="btn btn-primary vangCardBtn">View</a>
             </div>
           </div>
         </div>
