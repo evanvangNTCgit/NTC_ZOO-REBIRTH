@@ -104,6 +104,24 @@ module.exports = (params) => {
         } catch (err) {
           return next(err);
         }
+      } else if (action == "MaintenanceRecord") {
+        // Get the animal admin wishes to update:
+        const animal = await _animalService.getAnimal(id);
+
+        if (animal.success) {
+          return res.render("layout/index", {
+            pageTitle: `Maintenance`,
+            template: "animal-maintenance",
+            // message: "", This page CAN take a message.
+            animal: animal.animal,
+          });
+        } else {
+          return res.render("layout/index", {
+            pageTitle: "Animal Not Found",
+            template: "animal-not-found",
+            message: animal.error,
+          });
+        }
       }
 
       const result = await _animalService.updateAnimalStatus({
@@ -160,6 +178,7 @@ module.exports = (params) => {
 
   router.post("/admin/maintenance-record", async (req, res, next) => {
     try {
+      console.error("Maintenance route hit!");
       req.session.animals = {};
 
       const { animalId, date, note } = req.body;
@@ -169,7 +188,14 @@ module.exports = (params) => {
         note,
       });
       if (result.success) {
-        res.redirect(`/animals/admin/${animalId}`);
+        const result = await _animalService.getAnimal(animalId);
+        const animal = result.animal;
+        return res.render("layout/index", {
+          pageTitle: "Maintenance",
+          template: "animal-maintenance",
+          animal: animal,
+          message: `Successfully added to ${animal.name} maintenance record!`,
+        });
       } else {
         res.render("layout/index", {
           pageTitle: "Error",
@@ -178,6 +204,7 @@ module.exports = (params) => {
         });
       }
     } catch (err) {
+      console.error(err);
       return next(err);
     }
   });

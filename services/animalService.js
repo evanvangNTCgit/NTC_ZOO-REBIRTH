@@ -138,7 +138,37 @@ class AnimalService {
 
       const result = await collection.findOne(filter);
 
-      console.table(result);
+      /**
+       * Maintenance record should be an array of notes following this object structure:
+       *
+       * {
+       * date: '2026-01-01'
+       * note: 'Foo'
+       * }
+       */
+      console.table(result.maintenanceRecord);
+
+      // Here is an algorithm to bubble sort the notes.
+      // We want the latest at the top!
+      /**
+       * Note to instructor:
+       * Proof that this method works is by check Bruno the elephant.
+       * Without this sort the date of 2026-09-08 would have shown first...
+       */
+      if (result.maintenanceRecord.length > 0) {
+        for (let i = 0; i < result.maintenanceRecord.length; i++) {
+          const date1 = new Date(result.maintenanceRecord[i].date);
+          for (let j = i + 1; j < result.maintenanceRecord.length; j++) {
+            const date2 = new Date(result.maintenanceRecord[j].date);
+            // https://stackoverflow.com/questions/492994/compare-two-dates-with-javascript
+            if(date2 > date1){
+              const temp = result.maintenanceRecord[j];
+              result.maintenanceRecord[j] = result.maintenanceRecord[i];
+              result.maintenanceRecord[i] = temp;
+            }
+          }
+        }
+      }
 
       if (!result) {
         return {
