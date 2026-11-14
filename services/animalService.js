@@ -146,7 +146,6 @@ class AnimalService {
        * note: 'Foo'
        * }
        */
-      console.table(result.maintenanceRecord);
 
       // Here is an algorithm to bubble sort the notes.
       // We want the latest at the top!

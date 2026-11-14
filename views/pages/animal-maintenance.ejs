@@ -1,15 +1,3 @@
-<div class="feedback-status">
-  <% if(locals.message) {%>
-  <div class="alert alert-success">
-    <%= JSON.stringify(message) %>
-  </div>
-  <%}%>
-    <% if(locals.errors) {%>
-  <div class="alert alert-danger">
-    <%= errors %>
-  </div>
-  <%}%>
-</div>
 <section id="animalMaintenancePage">
   <div id="animalMaintenanceHero">
     <span class="animalDetailsEyebrow">ANIMAL CARE AND WELLNESS</span>
@@ -24,6 +12,19 @@
         <h2><%= animal.name %> the <%= animal.species %></h2>
         <p>Enter the details of the maintenance activity below.</p>
       </div>
+
+        <div class="feedback-status">
+  <% if(locals.message) {%>
+  <div class="alert alert-success">
+    <%= JSON.stringify(message) %>
+  </div>
+  <%}%>
+    <% if(locals.errors) {%>
+  <div class="alert alert-danger">
+    <%= (errors.msg) %>
+  </div>
+  <%}%>
+</div>
 
 <form
   method="POST"
