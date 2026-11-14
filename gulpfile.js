@@ -1,21 +1,48 @@
-// Imports needed for minifying (uglify) CSS files.
+
 const gulp = require("gulp");
 const cleanCSS = require("gulp-clean-css");
 const { watch } = require("gulp");
+const webpack = require("webpack");
+const webpackConfig = require("./webpack.config.js");
 
+// Minify CSS files.
 gulp.task("minify-css", () => {
   return gulp
-    .src("views/styling/*.css") // Look in views dir.
+    .src("views/styling/*.css")
     .pipe(cleanCSS({ compatibility: "ie8" }))
-    .pipe(gulp.dest("views/")); // Send to views dir.
+    .pipe(gulp.dest("views/"));
 });
 
-// https://gulpjs.com/docs/en/api/watch/
-// Watcher task so I do not have to keep retyping npx blah blah blah.
-// When running watch task looks for changes automatically minifies.
+// Bundle JavaScript files using Webpack.
+gulp.task("bundle-js", (callback) => {
+  webpack(webpackConfig, (err, stats) => {
+    if (err) {
+      console.error(err.stack || err);
+      return callback(err);
+    }
+
+    if (stats.hasErrors()) {
+      console.error(stats.toString({ errors: true }));
+      return callback(new Error("Webpack compilation failed."));
+    }
+
+    console.log(stats.toString({ colors: true }));
+    callback();
+  });
+});
+
+// Watch CSS and JavaScript files.
 gulp.task("watch", () => {
-  watch(["views/styling/*.css"], gulp.series("minify-css"));
-});
+  watch(
+    ["views/styling/*.css"],
+    gulp.series("minify-css")
+  );
 
-// How to add onto what tasks to run in watcher example:
-// gulp.watch(['views/*.css', 'views/*.js'], gulp.series("minify-css", "minify-js"));
+  watch(
+    [
+      "views/scripts/**/*.js",
+      "views/pages/Scripts/**/*.js"
+    ],
+    gulp.series("bundle-js")
+  );
+});
