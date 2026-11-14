@@ -240,6 +240,83 @@ class AnimalService {
       };
     }
   }
+
+  async addMaintenanceRecord({ animalId, date, note }) {
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+
+      const animal = await collection.findOne({ _id: new ObjectId(animalId) });
+      if (!animal) {
+        return {
+          success: false,
+          error: "Animal not found",
+        };
+      }
+
+      const newMaintenanceRecord = {
+        date,
+        note,
+      };
+
+      const maintenanceRecord = animal.maintenanceRecord;
+      maintenanceRecord.push(newMaintenanceRecord);
+
+      await collection.updateOne(
+        { _id: new ObjectId(animalId) },
+        {
+          $set: {
+            maintenanceRecord,
+          },
+        },
+      );
+
+      return {
+        success: true,
+        message: "Maintenance record added successfully!",
+        maintenanceRecord: newMaintenanceRecord,
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err,
+      };
+    }
+  }
+
+  async deleteAnimal({ animalId }) {
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+
+      const result = await collection.deleteOne({
+        _id: new ObjectId(animalId),
+      });
+
+      if (result.deletedCount === 0) {
+        return {
+          success: false,
+          message: "Animal not found.",
+        };
+      }
+
+      return {
+        success: true,
+        message: "Animal deleted successfully!",
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err.message,
+      };
+    }
+  }
 }
 
 module.exports = AnimalService;

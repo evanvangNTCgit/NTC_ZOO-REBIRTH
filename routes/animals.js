@@ -81,7 +81,31 @@ module.exports = (params) => {
     try {
       req.session.animals = {};
 
-      const { id, openStatus, healthStatus } = req.body;
+      const { id, openStatus, healthStatus, action } = req.body;
+
+      // If user is trying to delete an animal:
+      if (action === "Delete") {
+        try {
+          console.log("User trying to delete");
+          const result = await _animalService.deleteAnimal({ animalId: id });
+
+          if (result.success) {
+            req.session.animals = {
+              message: `Successfully deleted!`,
+            };
+          } else {
+            // Admin side code, just print the err log.
+            req.session.animals = {
+              errors: `${result.message}`,
+            };
+          }
+
+          return res.redirect(`/animals/admin`);
+        } catch (err) {
+          return next(err);
+        }
+      }
+
       const result = await _animalService.updateAnimalStatus({
         id,
         openStatus,
@@ -129,6 +153,30 @@ module.exports = (params) => {
       }
 
       return res.redirect(`/animals/admin`);
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.post("/admin/maintenance-record", async (req, res, next) => {
+    try {
+      req.session.animals = {};
+
+      const { animalId, date, note } = req.body;
+      const result = await _animalService.addMaintenanceRecord({
+        animalId,
+        date,
+        note,
+      });
+      if (result.success) {
+        res.redirect(`/animals/admin/${animalId}`);
+      } else {
+        res.render("layout/index", {
+          pageTitle: "Error",
+          template: "error",
+          message: result.message,
+        });
+      }
     } catch (err) {
       return next(err);
     }
