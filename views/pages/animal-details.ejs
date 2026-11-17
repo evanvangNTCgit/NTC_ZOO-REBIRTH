@@ -1,0 +1,109 @@
+
+<section id="animalDetailsPage">
+
+  <div id="animalDetailsHero">
+    <span class="animalDetailsEyebrow">MEET OUR ANIMAL RESIDENT</span>
+    <h1><%= animal.name %></h1>
+    <p><%= animal.species %></p>
+  </div>
+
+  <div class="animalDetailsContent">
+
+    <div class="animalProfileCard">
+      <div class="animalProfileHeader">
+        <div>
+          <span class="animalDetailsLabel">ANIMAL PROFILE</span>
+          <h2><%= animal.name %> the <%= animal.species %></h2>
+        </div>
+
+        <% if (animal.openStatus) { %>
+          <span class="animalDetailStatus statusOpenBadge">Open</span>
+        <% } else { %>
+          <span class="animalDetailStatus statusClosedBadge">Closed</span>
+        <% } %>
+      </div>
+
+      <div class="animalDetailsGrid">
+
+        <div class="animalDetailItem">
+          <span class="animalDetailsLabel">Species</span>
+          <p><%= animal.species %></p>
+        </div>
+
+        <div class="animalDetailItem">
+          <span class="animalDetailsLabel">Health Status</span>
+          <p><%= animal.healthStatus %></p>
+        </div>
+
+        <div class="animalDetailItem">
+          <span class="animalDetailsLabel">Latitude</span>
+          <p><%= animal.latCoord %></p>
+        </div>
+
+        <div class="animalDetailItem">
+          <span class="animalDetailsLabel">Longitude</span>
+          <p><%= animal.lonCoord %></p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="animalMaintenanceCard">
+      <div class="animalMaintenanceHeader">
+        <div>
+          <span class="animalDetailsLabel">CARE AND WELLNESS</span>
+          <h2>Maintenance Records</h2>
+        </div>
+        <span class="maintenanceCount">
+          <%= Array.isArray(animal.maintenanceRecord) ? animal.maintenanceRecord.length : 0 %>
+          Records
+        </span>
+      </div>
+
+      <% if (Array.isArray(animal.maintenanceRecord) && animal.maintenanceRecord.length > 0) { %>
+
+
+        <!--
+        Maintenance Object:
+        {
+          date: '2026-09-08',
+          note: 'Foo',
+        }
+        -->
+
+        <div class="maintenanceRecordList">
+          <% animal.maintenanceRecord.forEach((record, index) => { %>
+            <div class="maintenanceRecord">
+              <span class="maintenanceRecordNumber"><%= index + 1 %></span>
+              <div>
+                <h4>Maintenance Record <%= index + 1 %></h4>
+                <p>
+                  <% if (typeof record === "object" && record !== null) { %>
+                    <%= record.date %> |
+                    <%= record.note %>
+                  <% } else { %>
+                    <%= record %>
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+      <% } else { %>
+
+        <div class="noMaintenanceRecords">
+          <span>🌿</span>
+          <h4>No Maintenance Records</h4>
+          <p>There are currently no maintenance records available for this animal.</p>
+        </div>
+
+      <% } %>
+    </div>
+
+    <a href="/animals" class="animalBackButton">
+      Back to All Animals
+    </a>
+
+  </div>
+</section>

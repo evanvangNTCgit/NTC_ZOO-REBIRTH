@@ -1,0 +1,75 @@
+<section id="animalMaintenancePage">
+  <div id="animalMaintenanceHero">
+    <span class="animalDetailsEyebrow">ANIMAL CARE AND WELLNESS</span>
+    <h1>Add Maintenance Record</h1>
+    <p>Keep track of <%= animal.name %>'s care and health history.</p>
+  </div>
+
+  <div class="animalMaintenanceFormContainer">
+    <div class="animalMaintenanceFormCard">
+      <div class="animalMaintenanceFormHeader">
+        <span class="animalDetailsLabel">NEW RECORD</span>
+        <h2><%= animal.name %> the <%= animal.species %></h2>
+        <p>Enter the details of the maintenance activity below.</p>
+      </div>
+
+        <div class="feedback-status">
+  <% if(locals.message) {%>
+  <div class="alert alert-success">
+    <%= JSON.stringify(message) %>
+  </div>
+  <%}%>
+    <% if(locals.errors) {%>
+  <div class="alert alert-danger">
+    <%= (errors.msg) %>
+  </div>
+  <%}%>
+</div>
+
+<form
+  method="POST"
+  action="/animals/admin/maintenance-record"
+  id="animalMaintenanceForm"
+>
+  <input
+    type="hidden"
+    name="animalId"
+    value="<%= animal._id %>"
+  />
+
+  <div class="animalMaintenanceInputGroup">
+    <label for="maintenanceDate">Maintenance Date</label>
+    <input
+      type="date"
+      id="maintenanceDate"
+      name="date"
+      class="form-control"
+      required
+    />
+  </div>
+
+  <div class="animalMaintenanceInputGroup">
+    <label for="maintenanceNote">Maintenance Note</label>
+    <textarea
+      id="maintenanceNote"
+      name="note"
+      class="form-control"
+      rows="5"
+      placeholder="Example: Routine health check"
+      required
+    ></textarea>
+  </div>
+
+  <div class="animalMaintenanceFormButtons">
+    <a href="/animals/admin" class="animalCancelButton">
+      Cancel
+    </a>
+
+    <button type="submit" class="animalSubmitButton">
+      Add Maintenance Record
+    </button>
+  </div>
+</form>
+    </div>
+  </div>
+</section>

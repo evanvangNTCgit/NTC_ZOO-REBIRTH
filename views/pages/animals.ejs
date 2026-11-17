@@ -1,29 +1,56 @@
-<h2 id="vang">The list of animals:</h2>
-<div class="row row-cols-2" style="max-width: 95vw; justify-self: center;">
-<% animalList.forEach((animal, index) => {
-%>
-<div class="col">
-<div class="card animalCard">
-  <div class="card-body">
-          <img src="/documents/safarianimals.png" class="card-img-top"
-        alt="African safari silhouettes" />
-    <h5 class="card-title"> <%= animal.name %> the <%= animal.species %></h5>
-    <% if(animal.openStatus){ %>
-      <p class="card-text">Currently: Open</p>
-    <% } else { %>
-      <p class="card-text">Currently: Closed </p>
-    <% } %>
 
-        <p class="card-text">Health Status: <%= animal.healthStatus %></p>
-            <!-- <a href="#" class="btn btn-primary">View</a>  -->
+<section id="animalsPage">
+  <div id="animalsHero">
+    <div>
+    <h1>Meet Our Animals</h1>
+    <p>Get to know the incredible wildlife that calls Vang Zoo home.</p>
+    </div>
   </div>
-</div>
-</div>
-<%
-}) %>
 
-</div>
+  <div id="animalsContent">
+    <h2 id="vang">Our Animal Residents</h2>
 
-<form method="get" action="/animals/admin" >
-<button type="submit" id="addAnimalButton" class="btn btn-primary">Add Animal</button>
-</form>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="animalList">
+      <% animalList.forEach((animal, index) => { %>
+        <div class="col" data-id="<%= animal._id %>">
+          <div class="card animalCard h-100">
+            <img
+              src="/documents/safarianimals.png"
+              class="card-img-top"
+              alt="African safari silhouettes"
+            />
+
+            <div class="card-body">
+              <h5 class="card-title">
+                <%= animal.name %>
+                <span class="animalSpecies">the <%= animal.species %></span>
+              </h5>
+
+              <div class="animalStatus">
+                <% if(animal.openStatus) { %>
+                  <span class="statusIndicator statusOpen"></span>
+                  <p class="card-text">Currently: Open</p>
+                <% } else { %>
+                  <span class="statusIndicator statusClosed"></span>
+                  <p class="card-text">Currently: Closed</p>
+                <% } %>
+              </div>
+
+              <div class="animalHealth">
+                <strong>Health Status</strong>
+                <p class="card-text"><%= animal.healthStatus %></p>
+              </div>
+              <a href="/animals/view/<%= animal._id %>" class="btn btn-primary vangCardBtn">View</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <form method="get" action="/animals/admin">
+      <button type="submit" id="addAnimalButton" class="btn btn-primary">
+        Add/Update Animal
+      </button>
+    </form>
+  </div>
+</section>

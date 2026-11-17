@@ -129,6 +129,66 @@ class AnimalService {
     return results;
   }
 
+  async getAnimal(animalId) {
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+      const filter = { _id: new ObjectId(animalId) };
+
+      const result = await collection.findOne(filter);
+
+      /**
+       * Maintenance record should be an array of notes following this object structure:
+       *
+       * {
+       * date: '2026-01-01'
+       * note: 'Foo'
+       * }
+       */
+
+      // Here is an algorithm to bubble sort the notes.
+      // We want the latest at the top!
+      /**
+       * Note to instructor:
+       * Proof that this method works is by check Bruno the elephant.
+       * Without this sort the date of 2026-09-08 would have shown first...
+       */
+      if (result.maintenanceRecord.length > 0) {
+        for (let i = 0; i < result.maintenanceRecord.length; i++) {
+          const date1 = new Date(result.maintenanceRecord[i].date);
+          for (let j = i + 1; j < result.maintenanceRecord.length; j++) {
+            const date2 = new Date(result.maintenanceRecord[j].date);
+            // https://stackoverflow.com/questions/492994/compare-two-dates-with-javascript
+            if(date2 > date1){
+              const temp = result.maintenanceRecord[j];
+              result.maintenanceRecord[j] = result.maintenanceRecord[i];
+              result.maintenanceRecord[i] = temp;
+            }
+          }
+        }
+      }
+
+      if (!result) {
+        return {
+          success: false,
+          error: "Animal not found",
+        };
+      }
+      return {
+        success: true,
+        animal: result,
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err,
+      };
+    }
+  }
+
   async updateAnimalStatus({ id, openStatus, healthStatus }) {
     try {
       await this.MongoClient.connect();
@@ -206,6 +266,83 @@ class AnimalService {
       return {
         success: false,
         message: error,
+      };
+    }
+  }
+
+  async addMaintenanceRecord({ animalId, date, note }) {
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+
+      const animal = await collection.findOne({ _id: new ObjectId(animalId) });
+      if (!animal) {
+        return {
+          success: false,
+          error: "Animal not found",
+        };
+      }
+
+      const newMaintenanceRecord = {
+        date,
+        note,
+      };
+
+      const maintenanceRecord = animal.maintenanceRecord;
+      maintenanceRecord.push(newMaintenanceRecord);
+
+      await collection.updateOne(
+        { _id: new ObjectId(animalId) },
+        {
+          $set: {
+            maintenanceRecord,
+          },
+        },
+      );
+
+      return {
+        success: true,
+        message: "Maintenance record added successfully!",
+        maintenanceRecord: newMaintenanceRecord,
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err,
+      };
+    }
+  }
+
+  async deleteAnimal({ animalId }) {
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-zoo");
+      const collection = db.collection("animals");
+
+      const result = await collection.deleteOne({
+        _id: new ObjectId(animalId),
+      });
+
+      if (result.deletedCount === 0) {
+        return {
+          success: false,
+          message: "Animal not found.",
+        };
+      }
+
+      return {
+        success: true,
+        message: "Animal deleted successfully!",
+      };
+    } catch (err) {
+      console.log(err);
+
+      return {
+        success: false,
+        message: err.message,
       };
     }
   }

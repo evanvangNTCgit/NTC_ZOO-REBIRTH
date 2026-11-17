@@ -85,7 +85,13 @@
                 </select>
             </td>
             <td>
-                <button class="btn btn-primary btn-sm" type="submit">Save</button>
+              <!--
+              TODO:
+              Implement the update into animal maintenance record.
+              -->
+                <button class="btn btn-primary btn-sm" name="action" value="Save" type="submit">Save</button> | 
+                <button class="btn btn-primary btn-sm vangDeleteAnimalButton" id="<%= animal._id %>" name="action" value="Delete" type="submit">Delete</button> | 
+                <button class="btn btn-primary btn-sm" name="action" value="MaintenanceRecord" type="submit">Maintenance</button>
               </form>
             </td>
           </tr>

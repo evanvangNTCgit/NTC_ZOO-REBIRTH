@@ -1,56 +1,148 @@
-<h2>Contact Evan Vang</h2>
 
-<div class="feedback-status">
-          <% if(locals.errors) {%>
-          <div class="alert alert-danger">
-            <ul>
-              <% errors.forEach(function (error) {%>
-              <li><%= error.msg %></li>
-              <%})%>
-            </ul>
-          </div>
-          <%} else if(locals.message) {%>
-          <div class="alert alert-success">
-            <%= message %>
-          </div>
-          <%}%>
-</div>
+<main id="contactPage">
 
-<form class="vangForm" method="POST" action="/contact">
-  <div class="mb-3">
-    <label for="name" class="form-label">Name</label>
-    <input id="nameInput" type="text" class="form-control" name="name" />
-  </div>
-  <div class="mb-3">
-    <label for="email" class="form-label">Email address</label>
-    <input
-    id="emailInput"
-      type="email"
-      class="form-control"
-      name="email"
-      aria-describedby="emailHelp"
-    />
-    <div id="emailHelp" class="form-text">
-      We'll never share your phone number with anyone else.
+  <!-- Contact Hero -->
+  <section id="contactHero">
+    <div>
+      <span class="sectionEyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+      <h1>Get in Touch</h1>
+      <p>Questions, feedback, or just want to say hello?</p>
     </div>
-  </div>
-  <div class="mb-3">
-    <label for="phone" class="form-label">Phone Number</label>
-    <input
-    id="phoneInput"
-      type="tel"
-      class="form-control"
-      name="phone"
-      aria-describedby="emailHelp"
-    />
-    <div id="emailHelp" class="form-text">
-      We'll never share your email with anyone else.
+  </section>
+
+  <!-- Contact Content -->
+  <section class="container py-5">
+    <div class="row g-5 align-items-start">
+
+      <!-- Contact Information -->
+      <div class="col-lg-5">
+        <div class="contactInformation">
+          <span class="sectionEyebrow">CONTACT THE ZOO</span>
+          <h2>Let's Start a Conversation</h2>
+
+          <p>
+            Whether you have questions about our animals, need
+            assistance, or want to learn more about the NTC Zoo,
+            we're always happy to hear from you.
+          </p>
+
+          <div class="contactDetail">
+            <div class="contactIcon">✉️</div>
+            <div>
+              <h5>General Inquiries</h5>
+              <p>Send us a message using the contact form.</p>
+            </div>
+          </div>
+
+          <div class="contactDetail">
+            <div class="contactIcon">🌿</div>
+            <div>
+              <h5>Animal Care & Conservation</h5>
+              <p>
+                Interested in our animals or conservation efforts?
+                We'd love to hear from you.
+              </p>
+            </div>
+          </div>
+
+          <div class="contactDetail">
+            <div class="contactIcon">🤝</div>
+            <div>
+              <h5>Feedback & Suggestions</h5>
+              <p>
+                Your feedback helps us make the NTC Zoo a better place.
+              </p>
+            </div>
+          </div>
+
+          <div class="contactQuote">
+            "Every great connection starts with a conversation."
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+
+        <div class="contactFormCard">
+
+          <div class="mb-4">
+            <span class="sectionEyebrow">SEND US A MESSAGE</span>
+            <h2>Contact Evan Vang</h2>
+            <p class="text-muted">
+              Fill out the form below and we'll be happy to assist you.
+            </p>
+          </div>
+
+          <div class="feedback-status">
+            <% if(locals.errors) {%>
+              <div class="alert alert-danger">
+                <ul>
+                  <% errors.forEach(function (error) {%>
+                    <li><%= error.msg %></li>
+                  <%})%>
+                </ul>
+              </div>
+            <%} else if(locals.message) {%>
+              <div class="alert alert-success">
+                <%= message %>
+              </div>
+            <%}%>
+          </div>
+
+          <form class="vangForm" method="POST" action="/contact">
+
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input id="nameInput" type="text" class="form-control" name="name" />
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input
+                id="emailInput"
+                type="email"
+                class="form-control"
+                name="email"
+                aria-describedby="emailHelp"
+              />
+              <div id="emailHelp" class="form-text">
+                We'll never share your phone number with anyone else.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input
+                id="phoneInput"
+                type="tel"
+                class="form-control"
+                name="phone"
+                aria-describedby="emailHelp"
+              />
+              <div id="emailHelp" class="form-text">
+                We'll never share your email with anyone else.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <input id="messageInput" type="text" class="form-control" name="message" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Send Message →
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
     </div>
-  </div>
-  <div class="mb-3">
-    <label for="message" class="form-label">Message</label>
-    <input id="messageInput" type="text" class="form-control" name="message" />
-  </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
-</form>
- <script src="/dist/contact.bundle.js" defer></script>
+  </section>
+
+</main>
+
+<script src="/dist/contact.bundle.js" defer></script>
