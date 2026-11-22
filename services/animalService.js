@@ -156,11 +156,14 @@ class AnimalService {
        */
       if (result.maintenanceRecord.length > 0) {
         for (let i = 0; i < result.maintenanceRecord.length; i++) {
-          const date1 = new Date(result.maintenanceRecord[i].date);
+          let date1 = new Date(result.maintenanceRecord[i].date);
           for (let j = i + 1; j < result.maintenanceRecord.length; j++) {
             const date2 = new Date(result.maintenanceRecord[j].date);
             // https://stackoverflow.com/questions/492994/compare-two-dates-with-javascript
-            if(date2 > date1){
+            if (date2 > date1) {
+              // Updating date1 after a swap for proper comparisons.
+              date1 = new Date(result.maintenanceRecord[i].date);
+              
               const temp = result.maintenanceRecord[j];
               result.maintenanceRecord[j] = result.maintenanceRecord[i];
               result.maintenanceRecord[i] = temp;
