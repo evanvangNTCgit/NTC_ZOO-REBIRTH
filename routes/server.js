@@ -5,7 +5,8 @@ const animalRoute = require("./animals");
 const contactRoute = require("./contact");
 const registrationRoute = require("./registration");
 const locationRoute = require("./location");
-const adminRoute = require('./admin');
+const adminRoute = require("./admin");
+const reviewRoute = require("./review");
 
 const router = express.Router();
 
@@ -27,7 +28,8 @@ module.exports = (params) => {
   router.use("/contact", contactRoute(params));
   router.use("/registration", registrationRoute(params));
   router.use("/location", locationRoute(params));
-  router.use('/admin', adminRoute(params));
+  router.use("/admin", adminRoute(params));
+  router.use("/review", reviewRoute(params));
 
   return router;
 };

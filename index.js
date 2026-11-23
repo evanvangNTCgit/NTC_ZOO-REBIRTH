@@ -37,7 +37,9 @@ app.locals.siteName = "Vang NTC Zoo";
 const AnimalService = require("./services/animalService");
 const RegistrationService = require('./services/registrationService');
 const ContactService = require('./services/contactService');
+const ReviewService = require('./services/reviewService');
 
+const _reviewService = new ReviewService();
 const _animalService = new AnimalService();
 const _registrationService = new RegistrationService();
 const _contactService = new ContactService();
@@ -266,6 +268,7 @@ app.use(
     _animalService,
     _registrationService,
     _contactService,
+    _reviewService,
   }),
 );
 

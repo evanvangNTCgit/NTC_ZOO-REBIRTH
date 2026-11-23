@@ -1472,3 +1472,206 @@ CSS minifier will comment out a none display, leave it as important.
     font-size: 1.3rem;
   }
 }
+
+
+/* ==================================
+   REVIEW PAGE
+================================== */
+
+#reviewPage {
+  min-height: 100vh;
+  padding-bottom: 50px;
+  background-color: #f7f8f3;
+}
+
+/* Hero */
+
+#reviewHero {
+  padding: 60px 20px;
+  color: white;
+  text-align: center;
+  background:
+    linear-gradient(rgba(14, 46, 35, .82), rgba(14, 46, 35, .82)),
+    url("/images/animals-hero-placeholder.jpg") center / cover no-repeat;
+}
+
+.reviewEyebrow {
+  color: #c5df9b;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+#reviewHero h1 {
+  margin: 12px 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+}
+
+#reviewHero p {
+  margin: 0;
+  color: #e9eee4;
+  font-size: 1.1rem;
+}
+
+/* Form Container */
+
+.reviewFormContainer {
+  width: min(700px, 92%);
+  margin: 40px auto;
+}
+
+.reviewFormCard {
+  padding: 35px;
+  background-color: white;
+  border: 1px solid #e2ebdc;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+}
+
+.reviewFormHeader {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8ece5;
+}
+
+.reviewFormHeader h2 {
+  margin-bottom: 8px;
+  color: #31563a;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.reviewFormHeader p {
+  margin: 0;
+  color: #687268;
+}
+
+.reviewInputGroup {
+  margin-bottom: 28px;
+}
+
+.reviewInputLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: #31563a;
+  font-weight: 700;
+}
+
+.reviewInputDescription {
+  margin-bottom: 15px;
+  color: #687268;
+  font-size: .9rem;
+}
+
+/* Star Rating */
+
+.starRatingSelection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.starRatingSelection input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.starRatingSelection label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 45px;
+  padding: 8px 12px;
+  color: #9a9f96;
+  background-color: #f7f8f3;
+  border: 1px solid #dce4d7;
+  border-radius: 9px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.starRatingSelection label:hover {
+  color: #b58a27;
+  background-color: #fff8e5;
+  border-color: #d6b65f;
+}
+
+/* Selected Rating */
+
+.starRatingSelection input[type="radio"]:checked + label {
+  color: #b58a27;
+  background-color: #fff3cc;
+  border-color: #d6b65f;
+}
+
+/* Keyboard Accessibility */
+
+.starRatingSelection input[type="radio"]:focus-visible + label {
+  outline: 3px solid rgba(99, 131, 79, .45);
+  outline-offset: 3px;
+}
+
+/* Review Textarea */
+
+.reviewInputGroup textarea {
+  padding: 14px;
+  border: 1px solid #d5dfd0;
+  border-radius: 9px;
+  resize: vertical;
+}
+
+.reviewInputGroup textarea:focus {
+  border-color: #63834f;
+  box-shadow: 0 0 0 .2rem rgba(99, 131, 79, .15);
+}
+
+/* Submit Button */
+
+.reviewFormButtons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+.reviewSubmitButton {
+  padding: 13px 25px;
+  color: white;
+  background-color: #31563a;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.reviewSubmitButton:hover {
+  background-color: #24432f;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+  .reviewFormCard {
+    padding: 22px;
+  }
+
+  .starRatingSelection {
+    gap: 7px;
+  }
+
+  .starRatingSelection label {
+    min-width: 42px;
+    padding: 8px;
+    font-size: 1rem;
+  }
+
+  .reviewSubmitButton {
+    width: 100%;
+  }
+}

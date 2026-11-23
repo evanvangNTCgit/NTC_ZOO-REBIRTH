@@ -1,0 +1,95 @@
+
+<section id="reviewPage">
+
+  <div id="reviewHero">
+    <span class="reviewEyebrow">VANG ZOO COMMUNITY</span>
+    <h1>Leave a Review</h1>
+    <p>We'd love to hear about your experience at Vang Zoo!</p>
+  </div>
+
+  <div class="reviewFormContainer">
+
+    <div class="reviewFormCard">
+
+      <div class="reviewFormHeader">
+        <h2>Share Your Experience</h2>
+        <p>Your feedback helps us make the zoo even better.</p>
+      </div>
+
+                <div class="feedback-status">
+            <% if(locals.errors) {%>
+              <div class="alert alert-danger">
+                <ul>
+                  <% errors.forEach(function (error) {%>
+                    <li><%= error.msg %></li>
+                  <%})%>
+                </ul>
+              </div>
+            <%} else if(locals.message) {%>
+              <div class="alert alert-success">
+                <%= message %>
+              </div>
+            <%}%>
+          </div>
+
+      <form method="POST" action="/review" id="reviewForm">
+
+        <!-- STAR RATING -->
+        <div class="reviewInputGroup">
+          <label class="reviewInputLabel">Your Rating</label>
+          <p class="reviewInputDescription">
+            Select a rating from 0 to 5 stars.
+          </p>
+
+          <div class="starRatingSelection">
+
+            <% for (let i = 0; i <= 5; i++) { %>
+              <input
+                type="radio"
+                id="rating<%= i %>"
+                name="rating"
+                value="<%= i %>"
+                
+              />
+
+              <label for="rating<%= i %>">
+                <% if (i === 0) { %>
+                  0 Stars
+                <% } else { %>
+                  <%= "★".repeat(i) %>
+                <% } %>
+              </label>
+            <% } %>
+
+          </div>
+        </div>
+
+        <!-- WRITTEN REVIEW -->
+        <div class="reviewInputGroup">
+          <label for="reviewText" class="reviewInputLabel">
+            Your Review
+          </label>
+
+          <textarea
+            id="reviewText"
+            name="review"
+            class="form-control"
+            rows="6"
+            placeholder="Tell us about your experience..."
+            
+          ></textarea>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="reviewFormButtons">
+          <button type="submit" class="reviewSubmitButton">
+            Submit Review
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
