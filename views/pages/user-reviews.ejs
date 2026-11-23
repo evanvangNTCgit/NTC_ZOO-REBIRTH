@@ -1,0 +1,85 @@
+
+<section id="reviewsPage">
+
+  <!-- HERO -->
+  <div id="reviewsHero">
+    <span class="reviewsEyebrow">VANG ZOO COMMUNITY</span>
+    <h1>Visitor Reviews</h1>
+    <p>See what our visitors have to say about their experiences!</p>
+  </div>
+
+  <div class="reviewsContent">
+
+    <!-- PAGE HEADER -->
+    <div class="reviewsSectionHeader">
+      <div>
+        <span class="reviewsLabel">COMMUNITY FEEDBACK</span>
+        <h2>What Visitors Are Saying</h2>
+        <p>We appreciate everyone who takes the time to share their experience.</p>
+      </div>
+
+      <a href="/review" class="reviewWriteButton">
+        Write a Review
+      </a>
+    </div>
+
+    <!-- REVIEW LIST -->
+    <% if (reviews && reviews.length > 0) { %>
+
+      <div id="reviewsList">
+
+        <% reviews.forEach((review, index) => { %>
+
+          <div class="visitorReviewCard">
+
+            <div class="visitorReviewHeader">
+
+              <div class="visitorReviewIcon">
+                <span>🐾</span>
+              </div>
+
+              <div class="visitorReviewRating">
+                <div class="visitorReviewStars">
+                  <% for (let i = 1; i <= 5; i++) { %>
+                    <% if (i <= Number(review.rating)) { %>
+                      <span class="reviewStar filledStar">★</span>
+                    <% } else { %>
+                      <span class="reviewStar emptyStar">★</span>
+                    <% } %>
+                  <% } %>
+                </div>
+
+                <span class="visitorReviewRatingText">
+                  <%= Number(review.rating) %> / 5 Stars
+                </span>
+              </div>
+
+            </div>
+
+            <div class="visitorReviewMessage">
+              <p><%= review.message %></p>
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      </div>
+
+    <% } else { %>
+
+      <!-- EMPTY STATE -->
+      <div class="reviewsEmptyState">
+        <span class="reviewsEmptyIcon">🌿</span>
+        <h3>No Reviews Yet</h3>
+        <p>Be the first to share your experience at Vang Zoo!</p>
+
+        <a href="/reviews/add" class="reviewWriteButton">
+          Write the First Review
+        </a>
+      </div>
+
+    <% } %>
+
+  </div>
+</section>

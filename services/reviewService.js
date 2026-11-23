@@ -38,6 +38,16 @@ class ReviewService {
       };
     }
   }
+
+  async getReviews() {
+    await this.MongoClient.connect();
+    const db = this.MongoClient.db("my-zoo");
+    const collection = db.collection("reviews");
+    const cursor = collection.find({});
+    const results = await cursor.toArray();
+
+    return results;
+  }
 }
 
 module.exports = ReviewService;

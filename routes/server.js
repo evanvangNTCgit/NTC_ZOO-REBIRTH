@@ -7,6 +7,7 @@ const registrationRoute = require("./registration");
 const locationRoute = require("./location");
 const adminRoute = require("./admin");
 const reviewRoute = require("./review");
+const userReviewsRoute = require('./userreviews');
 
 const router = express.Router();
 
@@ -30,6 +31,7 @@ module.exports = (params) => {
   router.use("/location", locationRoute(params));
   router.use("/admin", adminRoute(params));
   router.use("/review", reviewRoute(params));
+  router.use('/userReviews', userReviewsRoute(params));
 
   return router;
 };
