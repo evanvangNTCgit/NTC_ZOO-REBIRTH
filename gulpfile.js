@@ -41,7 +41,8 @@ gulp.task("watch", () => {
   watch(
     [
       "views/scripts/**/*.js",
-      "views/pages/Scripts/**/*.js"
+      "views/pages/Scripts/**/*.js",
+      "views/pages/Components/**/*.js"
     ],
     gulp.series("bundle-js")
   );

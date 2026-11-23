@@ -10,6 +10,7 @@ module.exports = {
 		contact: "./views/pages/Scripts/ContactFormRegEx.js",
 		location: "./views/pages/Scripts/locationPage.js",
 		registration: "./views/pages/Scripts/RegistrationFormRegEx.js",
+		animal: "./views/pages/Scripts/animalPage.js"
 	},
 	module: {
 		rules: [{ test: /\.js$/, type: "javascript/auto" }],

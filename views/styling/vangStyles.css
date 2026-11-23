@@ -24,6 +24,14 @@ form {
   margin: 0 10px;
 }
 
+/*
+Global hidden style to hide elements.
+CSS minifier will comment out a none display, leave it as important.
+*/
+.hiddenVang {
+  display: none !important;
+}
+
 #vangNav {
   margin-bottom: 15px;
 }
@@ -1056,7 +1064,6 @@ form {
   }
 }
 
-
 /* ==================================
    ADD ANIMAL MAINTENANCE PAGE
 ================================== */
@@ -1072,7 +1079,7 @@ form {
   color: white;
   text-align: center;
   background:
-    linear-gradient(rgba(14, 46, 35, .82), rgba(14, 46, 35, .82)),
+    linear-gradient(rgba(14, 46, 35, 0.82), rgba(14, 46, 35, 0.82)),
     url("/documents/paperwork-on-desk.avif") center / cover no-repeat;
 }
 
@@ -1098,7 +1105,7 @@ form {
   background-color: white;
   border: 1px solid #e2ebdc;
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
 .animalMaintenanceFormHeader {
@@ -1139,7 +1146,7 @@ form {
 .animalMaintenanceInputGroup input:focus,
 .animalMaintenanceInputGroup textarea:focus {
   border-color: #63834f;
-  box-shadow: 0 0 0 .2rem rgba(99, 131, 79, .15);
+  box-shadow: 0 0 0 0.2rem rgba(99, 131, 79, 0.15);
 }
 
 .animalMaintenanceInputGroup textarea {
@@ -1199,7 +1206,6 @@ form {
   }
 }
 
-
 /* ==================================
    ANIMAL DETAILS PAGE
 ================================== */
@@ -1216,7 +1222,7 @@ form {
   color: white;
   text-align: center;
   background:
-    linear-gradient(rgba(14, 46, 35, .78), rgba(14, 46, 35, .78)),
+    linear-gradient(rgba(14, 46, 35, 0.78), rgba(14, 46, 35, 0.78)),
     url("/documents/happy-mountain-goat.avif") center / cover no-repeat;
 }
 
@@ -1224,9 +1230,9 @@ form {
 .animalDetailsLabel {
   display: block;
   color: #63834f;
-  font-size: .8rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 
 .animalDetailsEyebrow {
@@ -1258,7 +1264,7 @@ form {
   background-color: white;
   border: 1px solid #e2ebdc;
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
 .animalProfileHeader,
@@ -1309,7 +1315,7 @@ form {
   border-radius: 10px;
 }
 
-.vangDeleteAnimalButton{
+.vangDeleteAnimalButton {
   background-color: red !important;
   border-color: red !important;
 }
@@ -1327,7 +1333,7 @@ form {
   color: #31563a;
   background-color: #e2ebdc;
   border-radius: 20px;
-  font-size: .9rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
@@ -1427,7 +1433,7 @@ form {
   background-color: white;
   border: 1px solid #e2ebdc;
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
 .animalNotFoundIcon {

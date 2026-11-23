@@ -1,4 +1,3 @@
-
 <section id="animalsPage">
   <div id="animalsHero">
     <div>
@@ -8,12 +7,13 @@
   </div>
 
   <div id="animalsContent">
-    <h2 id="vang">Our Animal Residents</h2>
+      <!-- Search query section -->
+       <animal-search></animal-search>
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="animalList">
       <% animalList.forEach((animal, index) => { %>
-        <div class="col" data-id="<%= animal._id %>">
-          <div class="card animalCard h-100">
+        <div class="col">
+          <div class="card animalCard h-100" data-name="<%= animal.name %>" data-id="<%= animal._id %>">
             <img
               src="/documents/safarianimals.png"
               class="card-img-top"
@@ -54,3 +54,8 @@
     </form>
   </div>
 </section>
+<script
+src="/dist/animal.bundle.js"
+type="module"
+defer>  
+</script>
