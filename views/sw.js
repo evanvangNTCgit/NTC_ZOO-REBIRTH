@@ -1,13 +1,22 @@
-const CACHE_NAME = "ntc-zoo-cache-35";
+const CACHE_NAME = "ntc-zoo-cache-37";
+
 const APP_SHELL = [
+  // Main pages
   "/",
+
+  // CSS
   "/bootstrap.min.css",
   "/vangStyles.css",
+
+  // JavaScript
   "/scripts/bootstrap.bundle.min.js",
   "/dist/site.bundle.js",
+  "/dist/animal.bundle.js",
   "/dist/contact.bundle.js",
   "/dist/location.bundle.js",
   "/dist/registration.bundle.js",
+
+  // Favicon / PWA
   "/favicon/site.webmanifest",
   "/favicon/favicon.ico",
   "/favicon/favicon-16x16.png",
@@ -15,7 +24,17 @@ const APP_SHELL = [
   "/favicon/apple-touch-icon.png",
   "/favicon/android-chrome-192x192.png",
   "/favicon/android-chrome-512x512.png",
+
+  // Website images
   "/documents/safarianimals.png",
+  "/documents/woman-petting-giraffe.avif",
+  "/documents/hand-holding-compass.avif",
+  "/documents/handshakeHd.avif",
+  "/documents/happy-gorrilla.avif",
+  "/documents/happy-mountain-goat.avif",
+  "/documents/pandaHdPortrait.avif",
+  "/documents/paperwork-on-desk.avif",
+  "/documents/zookeeper-with-falcon.avif",
 ];
 
 self.addEventListener("install", (event) => {
