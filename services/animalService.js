@@ -1,8 +1,6 @@
 const { MongoClient, ObjectId } = require("mongodb");
 const sqlite3 = require("sqlite3");
 const dbName = process.env.DatabaseName;
-
-const Anim = require("./animalClass");
 const Animal = require("./animalClass");
 
 require("dotenv").config();

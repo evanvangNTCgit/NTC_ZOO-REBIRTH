@@ -1,5 +1,7 @@
 const { MongoClient, ObjectId } = require("mongodb");
 require("dotenv").config();
+const sqlite3 = require("sqlite3");
+const dbName = process.env.DatabaseName;
 const uri = process.env.MongoConnectionString;
 
 const Contact = require("./contactClass");
@@ -11,15 +13,22 @@ class ContactService {
 
   async sendContactForm({ name, email, phone, message }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("messages");
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      const newContact = new Contact(name, email, phone, message);
+      const result = await new Promise((resolve, reject) => {
+        db.run(
+          `INSERT INTO messages (_id, name, email, phone, message) VALUES (?, ?, ?, ?, ?)`,
+          [new ObjectId().toString() ,name, email, phone, message],
+          (err) => {
+            if (err) {
+              console.error(err);
+              reject();
+            }
+            resolve();
+          },
+        );
+      });
 
-      console.table(newContact);
-
-      await collection.insertOne(newContact);
       return {
         success: true,
         message: "Contact form submitted successfully",
