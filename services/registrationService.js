@@ -1,5 +1,7 @@
 const { MongoClient, ObjectId } = require("mongodb");
 require("dotenv").config();
+const sqlite3 = require("sqlite3");
+const dbName = process.env.DatabaseName;
 const uri = process.env.MongoConnectionString;
 
 const Member = require("./memberClass");
@@ -19,21 +21,30 @@ class RegistrationService {
     emergencyphone,
   }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("members");
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      const newMember = new Member(
-        name,
-        email,
-        membershipType,
-        startdate,
-        emergencyname,
-        emergencyemail,
-        emergencyphone,
-      );
-
-      await collection.insertOne(newMember);
+      const result = await new Promise((resolve, reject) => {
+        db.run(
+          `INSERT INTO members (_id, name, email, membershipType, startdate, emergencyFirstName, emergencyemail, emergencyPhoneNumber) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            new ObjectId().toString(),
+            name,
+            email,
+            membershipType,
+            startdate,
+            emergencyname,
+            emergencyemail,
+            emergencyphone,
+          ],
+          (err) => {
+            if (err) {
+              console.error(err);
+              reject();
+            }
+            resolve();
+          },
+        );
+      });
 
       return {
         success: true,
