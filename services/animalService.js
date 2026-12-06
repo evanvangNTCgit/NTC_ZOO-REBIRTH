@@ -218,7 +218,7 @@ class AnimalService {
       const result = await new Promise((resolve, reject) => {
         db.run(
           sql,
-          [id, name, species, healthStatus, openStatus, latCoord, lonCoord],
+          [id.toString(), name, species, healthStatus, openStatus, latCoord, lonCoord],
           (err) => {
             if (err) {
               console.error(err);
