@@ -1,0 +1,51 @@
+<section id="eventsPage">
+  <div id="eventsHero">
+    <span class="eventsEyebrow">MAKE A DAY OF IT</span>
+    <h1>Events at Vang Zoo</h1>
+    <p>Discover special experiences and upcoming activities for the whole family.</p>
+  </div>
+
+  <div class="eventsContent">
+    <div class="eventsSectionHeader">
+      <div>
+        <span class="eventsLabel">WHAT'S HAPPENING</span>
+        <h2>Upcoming Events</h2>
+        <p>Join us for memorable moments with wildlife and your community.</p>
+      </div>
+    </div>
+
+    <% if (events && events.length > 0) { %>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="eventList">
+        <% events.forEach((event) => { %>
+          <div class="col">
+            <article class="card eventCard h-100">
+              <% if (event.imageUrl) { %>
+                <img src="<%= event.imageUrl %>" class="card-img-top" alt="<%= event.title %>" />
+              <% } else { %>
+                <div class="eventCardArtwork" aria-hidden="true"><span>🌿</span></div>
+              <% } %>
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title"><%= event.title %></h3>
+                <p class="eventDate">
+                  <span aria-hidden="true">📅</span>
+                  <time datetime="<%= event.date %>"><%= new Date(`${event.date}T00:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) %></time>
+                  <% if (event.time) { %><span> · <%= event.time %></span><% } %>
+                </p>
+                <% if (event.location) { %>
+                  <p class="eventLocation"><span aria-hidden="true">📍</span> <%= event.location %></p>
+                <% } %>
+                <p class="card-text eventDescription"><%= event.description %></p>
+              </div>
+            </article>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="eventsEmptyState">
+        <span class="eventsEmptyIcon" aria-hidden="true">🌱</span>
+        <h3>New events are on the way</h3>
+        <p>There aren't any events posted right now. Please check back soon!</p>
+      </div>
+    <% } %>
+  </div>
+</section>

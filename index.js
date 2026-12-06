@@ -38,8 +38,10 @@ const AnimalService = require("./services/animalService");
 const RegistrationService = require('./services/registrationService');
 const ContactService = require('./services/contactService');
 const ReviewService = require('./services/reviewService');
+const EventService = require("./services/eventService");
 
 const _reviewService = new ReviewService();
+const _eventService = new EventService();
 const _animalService = new AnimalService();
 const _registrationService = new RegistrationService();
 const _contactService = new ContactService();
@@ -269,6 +271,7 @@ app.use(
     _registrationService,
     _contactService,
     _reviewService,
+    _eventService,
   }),
 );
 

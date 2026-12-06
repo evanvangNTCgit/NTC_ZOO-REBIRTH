@@ -1681,6 +1681,144 @@ CSS minifier will comment out a none display, leave it as important.
    REVIEWS PAGE
 ================================== */
 
+/* ==================================
+   EVENTS PAGE
+================================== */
+
+#eventsPage {
+  min-height: 100vh;
+  padding-bottom: 60px;
+  background-color: #f7f8f3;
+}
+
+#eventsHero {
+  padding: 60px 20px;
+  color: white;
+  text-align: center;
+  background: linear-gradient(rgba(14, 46, 35, .84), rgba(14, 46, 35, .84));
+}
+
+.eventsEyebrow,
+.eventsLabel {
+  color: #63834f;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.eventsEyebrow {
+  color: #c5df9b;
+}
+
+#eventsHero h1 {
+  margin: 12px 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+}
+
+#eventsHero p {
+  margin: 0;
+  color: #e9eee4;
+  font-size: 1.1rem;
+}
+
+.eventsContent {
+  width: min(1200px, 92%);
+  margin: 45px auto;
+}
+
+.eventsSectionHeader {
+  margin-bottom: 28px;
+}
+
+.eventsSectionHeader h2 {
+  margin: 8px 0;
+  color: #31563a;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.eventsSectionHeader p {
+  margin: 0;
+  color: #687268;
+}
+
+.eventCard {
+  overflow: hidden;
+  border: 1px solid #e2ebdc;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.eventCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .13);
+}
+
+.eventCard .card-img-top,
+.eventCardArtwork {
+  display: grid;
+  width: 100%;
+  height: 180px;
+  place-items: center;
+  object-fit: cover;
+  background: linear-gradient(135deg, #dce9cc, #a9c49b);
+}
+
+.eventCardArtwork span {
+  font-size: 4rem;
+}
+
+.eventCard .card-body {
+  padding: 22px;
+}
+
+.eventCard .card-title {
+  color: #31563a;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.eventDate,
+.eventLocation {
+  margin-bottom: 8px;
+  color: #526250;
+  font-weight: 600;
+}
+
+.eventDescription {
+  margin-top: 8px;
+  color: #687268;
+  line-height: 1.7;
+}
+
+.eventsEmptyState {
+  padding: 45px 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2ebdc;
+  border-radius: 16px;
+}
+
+.eventsEmptyIcon {
+  font-size: 2.5rem;
+}
+
+.eventsEmptyState h3 {
+  margin-top: 12px;
+  color: #31563a;
+}
+
+.eventsEmptyState p {
+  margin-bottom: 0;
+  color: #687268;
+}
+
+/* ==================================
+   REVIEWS PAGE
+================================== */
+
 #reviewsPage {
   min-height: 100vh;
   padding-bottom: 60px;
