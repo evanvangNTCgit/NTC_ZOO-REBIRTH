@@ -2,6 +2,7 @@
 // Animal class to use...
 class Animal {
   constructor(
+    id,
     name,
     species,
     healthStatus = "Healthy",
@@ -10,6 +11,7 @@ class Animal {
     lonCoord = -89.6464006,
     maintenanceRecord = new Array(0),
   ) {
+    this._id = id;
     this.name = name;
     this.species = species;
     this.healthStatus = healthStatus;

@@ -149,6 +149,8 @@ module.exports = (params) => {
 
   router.post("/admin/add", async (req, res, next) => {
     try {
+      console.log('add animal endpoint hit!');
+
       req.session.animals = {};
 
       const { name, species, healthStatus, openStatus } = req.body;

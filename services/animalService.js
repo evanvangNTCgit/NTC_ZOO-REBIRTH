@@ -1,6 +1,9 @@
 const { MongoClient, ObjectId } = require("mongodb");
+const sqlite3 = require("sqlite3");
+const dbName = process.env.DatabaseName;
 
 const Anim = require("./animalClass");
+const Animal = require("./animalClass");
 
 require("dotenv").config();
 const uri = process.env.MongoConnectionString;
@@ -13,130 +16,110 @@ class AnimalService {
     this.MongoClient = new MongoClient(uri);
   }
 
+  // https://www.sqlitetutorial.net/sqlite-nodejs/query/
   async getAnimals() {
-    await this.MongoClient.connect();
-    const db = this.MongoClient.db("my-zoo");
-    const collection = db.collection("animals");
-    const cursor = collection.find({});
-    const results = await cursor.toArray();
+    const db = new sqlite3.Database(`./${dbName}`);
 
-    // const results = [
-    //   {
-    //     _id: {
-    //       $oid: "6aac31156023c904c96f25ae",
-    //     },
-    //     name: "Leo",
-    //     species: "Lion",
-    //     healthStatus: "Critical",
-    //     openStatus: "false",
-    //     latCoord: 44.986367,
-    //     lonCoord: -89.6464006,
-    //     maintenanceRecord: [],
-    //   },
-    //   {
-    //     _id: {
-    //       $oid: "6aac31156023c904c96f25af",
-    //     },
-    //     name: "Mango",
-    //     species: "Giraffe",
-    //     healthStatus: "Healthy",
-    //     openStatus: true,
-    //     latCoord: 44.987012,
-    //     lonCoord: -89.645721,
-    //     maintenanceRecord: [],
-    //   },
-    //   {
-    //     _id: {
-    //       $oid: "6aac31156023c904c96f25b0",
-    //     },
-    //     name: "Bubbles",
-    //     species: "Hippopotamus",
-    //     healthStatus: "Healthy",
-    //     openStatus: false,
-    //     latCoord: 44.985842,
-    //     lonCoord: -89.647183,
-    //     maintenanceRecord: [
-    //       {
-    //         date: "2026-09-10",
-    //         note: "Pool maintenance",
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     _id: {
-    //       $oid: "6aac31156023c904c96f25b1",
-    //     },
-    //     name: "Rocky",
-    //     species: "Grizzly Bear",
-    //     healthStatus: "Under Observation",
-    //     openStatus: true,
-    //     latCoord: 44.987543,
-    //     lonCoord: -89.647002,
-    //     maintenanceRecord: [
-    //       {
-    //         date: "2026-09-12",
-    //         note: "Routine health check",
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     _id: {
-    //       $oid: "6aac31156023c904c96f25b2",
-    //     },
-    //     name: "Kiki",
-    //     species: "Parrot",
-    //     healthStatus: "Healthy",
-    //     openStatus: true,
-    //     latCoord: 44.985614,
-    //     lonCoord: -89.645512,
-    //     maintenanceRecord: [],
-    //   },
-    //   {
-    //     _id: {
-    //       $oid: "6aac31156023c904c96f25b3",
-    //     },
-    //     name: "Bruno",
-    //     species: "Elephant",
-    //     healthStatus: "Healthy",
-    //     openStatus: "true",
-    //     latCoord: 44.986951,
-    //     lonCoord: -89.648021,
-    //     maintenanceRecord: [
-    //       {
-    //         date: "2026-09-08",
-    //         note: "Enclosure cleaning",
-    //       },
-    //       {
-    //         date: "2026-09-15",
-    //         note: "Water system inspection",
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     _id: {
-    //       $oid: "6aac73a99ddf2faf96648d35",
-    //     },
-    //     name: "Evan Vang",
-    //     species: "Chimpanzee",
-    //     healthStatus: "Under Observation",
-    //     openStatus: "false",
-    //     latCoord: 44.986367,
-    //     lonCoord: -89.6464006,
-    //     maintenanceRecord: [],
-    //   },
-    // ];
+    try {
+      const sql = "SELECT * FROM animals";
 
-    return results;
+      // Get all animal records.
+      const rows = await new Promise((resolve, reject) => {
+        db.all(sql, (err, rows) => {
+          if (err) return reject(err);
+          resolve(rows);
+        });
+      });
+
+      // Create an Animal instance for each database row.
+      const animals = await Promise.all(
+        rows.map(async (row) => {
+          // Retrieve notes associated with this animal.
+          const notes = await this.getAnimalNotesArray(row._id);
+
+          return new Animal(
+            row._id,
+            row.name,
+            row.species,
+            row.healthStatus,
+            row.openStatus == "true",
+            Number(row.latCoord),
+            Number(row.lonCoord),
+            notes,
+          );
+        }),
+      );
+
+      return animals;
+    } catch (err) {
+      console.error("Failed to retrieve animals:", err);
+      throw err;
+    }
+  }
+
+  /**
+   * Constructs an array of notes for the animal based on ID.
+   * @param {string} animalId id of animal to find notes for
+   * @returns
+   */
+  async getAnimalNotesArray(animalId) {
+    const db = new sqlite3.Database(`./${dbName}`);
+
+    try {
+      const sql = "SELECT * FROM notes WHERE animalId = ?";
+
+      const rows = await new Promise((resolve, reject) => {
+        db.all(sql, [animalId], (err, rows) => {
+          if (err) return reject(err);
+          resolve(rows);
+        });
+      });
+
+      return rows.map((row) => ({
+        date: row.date,
+        note: row.note,
+      }));
+    } catch (err) {
+      console.error("Failed to retrieve animals:", err);
+      throw err;
+    }
   }
 
   async getAnimal(animalId) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("animals");
-      const filter = { _id: new ObjectId(animalId) };
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      const result = await collection.findOne(filter);
+      // Must use in parameter place holder, confuses MongoDB ID for SQL query.
+      const sql = `SELECT * FROM animals WHERE _id = ?`;
+      const result = await new Promise((resolve, reject) => {
+        db.all(sql, [animalId], async (err, rows) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+
+          if (rows.length > 0) {
+            const row = rows[0];
+            const notesArray = await this.getAnimalNotesArray(row._id);
+
+            const animal = new Animal(
+              row._id,
+              row.name,
+              row.species,
+              row.healthStatus,
+              row.openStatus,
+              row.latCoord,
+              row.lonCoord,
+              notesArray,
+            );
+
+            resolve(animal);
+            return;
+          }
+
+          resolve(null);
+        });
+      });
 
       /**
        * Maintenance record should be an array of notes following this object structure:
@@ -146,15 +129,9 @@ class AnimalService {
        * note: 'Foo'
        * }
        */
-
       // Here is an algorithm to bubble sort the notes.
       // We want the latest at the top!
-      /**
-       * Note to instructor:
-       * Proof that this method works is by check Bruno the elephant.
-       * Without this sort the date of 2026-09-08 would have shown first...
-       */
-      if (result.maintenanceRecord.length > 0) {
+      if (result.maintenanceRecord.length > 1) {
         for (let i = 0; i < result.maintenanceRecord.length; i++) {
           let date1 = new Date(result.maintenanceRecord[i].date);
           for (let j = i + 1; j < result.maintenanceRecord.length; j++) {
@@ -163,7 +140,7 @@ class AnimalService {
             if (date2 > date1) {
               // Updating date1 after a swap for proper comparisons.
               date1 = new Date(result.maintenanceRecord[i].date);
-              
+
               const temp = result.maintenanceRecord[j];
               result.maintenanceRecord[j] = result.maintenanceRecord[i];
               result.maintenanceRecord[i] = temp;
@@ -194,32 +171,18 @@ class AnimalService {
 
   async updateAnimalStatus({ id, openStatus, healthStatus }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("animals");
+      const sql = `UPDATE animals SET openStatus = ?, healthStatus = ? WHERE _id = ?`;
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      console.log(openStatus);
-
-      // const animal = await collection.findOne({
-      //   _id: new ObjectId(id),
-      // });
-
-      // if (animal === null) {
-      //   return {
-      //     success: false,
-      //     message: "Failed to find animal to update, Please refresh list.",
-      //   };
-      // }
-
-      await collection.updateOne(
-        { _id: new ObjectId(id) },
-        {
-          $set: {
-            openStatus: openStatus,
-            healthStatus: healthStatus,
-          },
-        },
-      );
+      const result = await new Promise((resolve, reject) => {
+        db.run(sql, [openStatus, healthStatus, id], (err) => {
+          if (err) {
+            console.error(err);
+            reject(err);
+          }
+          resolve();
+        });
+      });
 
       return {
         success: true,
@@ -243,15 +206,28 @@ class AnimalService {
     species,
     healthStatus = "Healthy",
     openStatus = true,
+    latCoord = 44.985842,
+    lonCoord = -89.647183,
   }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("animals");
+      const id = new ObjectId();
+      const sql = `INSERT INTO animals (_id, name, species, healthStatus, openStatus, latCoord, lonCoord)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)`;
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      const newAnimal = new Anim(name, species, healthStatus, openStatus);
-
-      await collection.insertOne(newAnimal);
+      const result = await new Promise((resolve, reject) => {
+        db.run(
+          sql,
+          [id, name, species, healthStatus, openStatus, latCoord, lonCoord],
+          (err) => {
+            if (err) {
+              console.error(err);
+              reject();
+            }
+            resolve();
+          },
+        );
+      });
 
       return {
         success: true,
@@ -261,6 +237,8 @@ class AnimalService {
           species,
           healthStatus,
           openStatus,
+          latCoord,
+          lonCoord,
         },
       };
     } catch (error) {
@@ -275,39 +253,25 @@ class AnimalService {
 
   async addMaintenanceRecord({ animalId, date, note }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("animals");
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      const animal = await collection.findOne({ _id: new ObjectId(animalId) });
-      if (!animal) {
-        return {
-          success: false,
-          error: "Animal not found",
-        };
-      }
-
-      const newMaintenanceRecord = {
-        date,
-        note,
-      };
-
-      const maintenanceRecord = animal.maintenanceRecord;
-      maintenanceRecord.push(newMaintenanceRecord);
-
-      await collection.updateOne(
-        { _id: new ObjectId(animalId) },
-        {
-          $set: {
-            maintenanceRecord,
+      const result = await new Promise((resolve, reject) => {
+        db.run(
+          `INSERT INTO notes (date, note, animalId) VALUES (?, ?, ?)`,
+          [date, note, animalId],
+          (err) => {
+            if (err) {
+              console.error(err);
+              reject();
+            }
+            resolve();
           },
-        },
-      );
+        );
+      });
 
       return {
         success: true,
         message: "Maintenance record added successfully!",
-        maintenanceRecord: newMaintenanceRecord,
       };
     } catch (err) {
       console.log(err);
@@ -321,20 +285,17 @@ class AnimalService {
 
   async deleteAnimal({ animalId }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-zoo");
-      const collection = db.collection("animals");
+      const db = new sqlite3.Database(`./${dbName}`);
 
-      const result = await collection.deleteOne({
-        _id: new ObjectId(animalId),
+      const result = await new Promise((resolve, reject) => {
+        db.run(`DELETE FROM animals WHERE _id = ?`, [animalId], (err) => {
+          if (err) {
+            console.error(err);
+            reject();
+          }
+          resolve();
+        });
       });
-
-      if (result.deletedCount === 0) {
-        return {
-          success: false,
-          message: "Animal not found.",
-        };
-      }
 
       return {
         success: true,
@@ -345,7 +306,7 @@ class AnimalService {
 
       return {
         success: false,
-        message: err.message,
+        message: err,
       };
     }
   }
