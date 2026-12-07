@@ -7,7 +7,16 @@ module.exports = (params) => {
 
   router.get("/", async (req, res, next) => {
     try {
+      // Events is an array of events...
       const events = await _eventService.getEvents();
+
+      // Only show events from today and beyond.
+      for (let i = events.length - 1; i >= 0; i--) {
+        if (new Date(events[i].date) < new Date()) {
+          console.log(`Not showing the following event: ${events[i].title}\nIts date: ${events[i].date}`);
+          events.splice(i, 1);
+        }
+      }
 
       return res.render("layout/index", {
         pageTitle: "Events",
@@ -22,6 +31,7 @@ module.exports = (params) => {
   router.get("/admin", requireAdmin, async (req, res, next) => {
     try {
       const events = await _eventService.getEvents();
+
       const feedback = req.session.eventAdmin || {};
       req.session.eventAdmin = {};
 
@@ -65,7 +75,11 @@ module.exports = (params) => {
 
       if (new Date(date) < d) {
         req.session.eventAdmin = {
-          errors: [{ msg: "Events can only be made the monday in advance. If you are submitting on a weekend please go the the monday after." }],
+          errors: [
+            {
+              msg: "Events can only be made the monday in advance. If you are submitting on a weekend please go the the monday after.",
+            },
+          ],
         };
         return res.redirect("/events/admin");
       }
