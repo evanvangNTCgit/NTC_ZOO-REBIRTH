@@ -2,16 +2,13 @@ const { MongoClient, ObjectId } = require("mongodb");
 const sqlite3 = require("sqlite3");
 const dbName = process.env.DatabaseName;
 const Animal = require("./animalClass");
-
 require("dotenv").config();
-const uri = process.env.MongoConnectionString;
 
 /**
  * A service class that can work as a way to access animal data from MongoDB.
  */
 class AnimalService {
   constructor() {
-    this.MongoClient = new MongoClient(uri);
   }
 
   // https://www.sqlitetutorial.net/sqlite-nodejs/query/

@@ -2,11 +2,9 @@ const { MongoClient, ObjectId } = require("mongodb");
 require("dotenv").config();
 const sqlite3 = require("sqlite3");
 const dbName = process.env.DatabaseName;
-const uri = process.env.MongoConnectionString;
 
 class ReviewService {
   constructor() {
-    this.MongoClient = new MongoClient(uri);
   }
 
   async sendReview({ rating, message }) {

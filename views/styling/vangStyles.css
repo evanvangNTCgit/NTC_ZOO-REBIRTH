@@ -1492,7 +1492,7 @@ CSS minifier will comment out a none display, leave it as important.
   text-align: center;
   background:
     linear-gradient(rgba(14, 46, 35, .82), rgba(14, 46, 35, .82)),
-    url("/images/animals-hero-placeholder.jpg") center / cover no-repeat;
+    url("/documents/Happy-Person-Petting-Giraffe.avif") center / cover no-repeat;
 }
 
 .reviewEyebrow {
@@ -1883,7 +1883,6 @@ CSS minifier will comment out a none display, leave it as important.
   padding-bottom: 60px;
   background-color: #f7f8f3;
 }
-
 /* Hero */
 
 #reviewsHero {
@@ -1892,7 +1891,7 @@ CSS minifier will comment out a none display, leave it as important.
   text-align: center;
   background:
     linear-gradient(rgba(14, 46, 35, .82), rgba(14, 46, 35, .82)),
-    url("/images/animals-hero-placeholder.jpg") center / cover no-repeat;
+    url("/documents/Happy-Person-Petting-Giraffe.avif") center / cover no-repeat;
 }
 
 .reviewsEyebrow {
