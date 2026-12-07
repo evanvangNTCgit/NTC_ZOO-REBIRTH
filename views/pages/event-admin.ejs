@@ -1,0 +1,81 @@
+<main class="container my-4 eventAdminPage">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+      <span class="adminEyebrow">ADMINISTRATION</span>
+      <h1 class="h2 mb-0">Add/Delete Events</h1>
+    </div>
+    <a class="btn btn-outline-secondary" href="/admin">Back to Admin</a>
+  </div>
+
+  <% if (locals.errors) { %>
+    <div class="alert alert-danger" role="alert">
+      <ul class="mb-0">
+        <% errors.forEach((error) => { %><li><%= error.msg %></li><% }) %>
+      </ul>
+    </div>
+  <% } else if (locals.message) { %>
+    <div class="alert alert-success" role="status"><%= message %></div>
+  <% } %>
+
+  <section class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+      <h2 class="h4 card-title">Add an event</h2>
+      <p class="text-center">Events can be planned at earliest the following monday in advance.</p>
+      <form method="POST" action="/events/admin/add">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="eventTitle" class="form-label">Event title</label>
+            <input id="eventTitle" name="title" class="form-control" maxlength="120" required />
+          </div>
+          <div class="col-md-3">
+            <label for="eventDate" class="form-label">Date</label>
+            <input id="eventDate" name="date" type="date" class="form-control" required />
+          </div>
+          <div class="col-md-3">
+            <label for="eventTime" class="form-label">Time</label>
+            <input id="eventTime" name="time" type="time" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="eventLocation" class="form-label">Location</label>
+            <input id="eventLocation" name="location" class="form-control" maxlength="120" required/>
+          </div>
+          <div class="col-12">
+            <label for="eventDescription" class="form-label">Description</label>
+            <textarea id="eventDescription" name="description" class="form-control" rows="4" maxlength="2000" required></textarea>
+          </div>
+        </div>
+        <button class="btn btn-success mt-3" type="submit">Add Event</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h4 mb-3">Current Events</h2>
+    <% if (events.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle bg-white">
+          <thead class="table-dark">
+            <tr><th>Event</th><th>Date</th><th>Location</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <% events.forEach((event) => { %>
+              <tr>
+                <td><strong><%= event.title %></strong><br /><%= event.description %></td>
+                <td><%= event.date %><% if (event.time) { %> · <%= event.time %><% } %></td>
+                <td><%= event.location || "—" %></td>
+                <td>
+                  <form method="POST" action="/events/admin/delete" onsubmit="return confirm('Delete this event?')">
+                    <input type="hidden" name="eventId" value="<%= event._id %>" />
+                    <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <p class="text-secondary">No events have been added yet.</p>
+    <% } %>
+  </section>
+</main>

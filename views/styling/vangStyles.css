@@ -1685,6 +1685,65 @@ CSS minifier will comment out a none display, leave it as important.
    EVENTS PAGE
 ================================== */
 
+.adminDashboard {
+  max-width: 900px;
+}
+
+.adminDashboard h1 {
+  margin: 8px 0;
+  color: #31563a;
+  font-weight: 800;
+}
+
+.adminDashboard > div:first-child p {
+  color: #687268;
+}
+
+.adminEyebrow {
+  color: #63834f;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.adminDashboardCard {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  color: #31563a;
+  text-align: center;
+  text-decoration: none;
+  background: white;
+  border: 1px solid #e2ebdc;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.adminDashboardCard:hover,
+.adminDashboardCard:focus-visible {
+  color: #24452d;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .13);
+}
+
+.adminDashboardIcon {
+  font-size: 2.5rem;
+}
+
+.adminDashboardTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.eventAdminPage {
+  max-width: 1100px;
+}
+
 #eventsPage {
   min-height: 100vh;
   padding-bottom: 60px;

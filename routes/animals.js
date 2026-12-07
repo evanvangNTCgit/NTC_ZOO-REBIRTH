@@ -1,6 +1,6 @@
 const express = require("express");
 const { cleanNote } = require("./exports/cleannote");
-
+const requireAdmin = require('./exports/requireAdmin');
 const router = express.Router();
 
 module.exports = (params) => {
@@ -42,23 +42,8 @@ module.exports = (params) => {
     }
   });
 
-  router.get("/admin", async (req, res, next) => {
+  router.get("/admin", requireAdmin, async (req, res, next) => {
     try {
-      // Check if user is an admin before allowing access.
-      if (req.session.role !== "admin") {
-        req.session.admin = {};
-        req.session.admin.errors = [
-          { msg: "Must log in to an admin account to add an animal." },
-        ];
-
-        const errors = req.session.admin.errors;
-        return res.render("layout/index", {
-          pageTitle: "admin",
-          template: "admin-check",
-          errors,
-        });
-      }
-
       const animalList = await _animalService.getAnimals();
 
       const message = req.session.animals ? req.session.animals.message : false;
@@ -78,7 +63,7 @@ module.exports = (params) => {
     }
   });
 
-  router.post("/admin/update", async (req, res, next) => {
+  router.post("/admin/update", requireAdmin, async (req, res, next) => {
     try {
       req.session.animals = {};
 
@@ -147,7 +132,7 @@ module.exports = (params) => {
     }
   });
 
-  router.post("/admin/add", async (req, res, next) => {
+  router.post("/admin/add", requireAdmin, async (req, res, next) => {
     try {
       console.log('add animal endpoint hit!');
 
@@ -179,7 +164,7 @@ module.exports = (params) => {
     }
   });
 
-  router.post("/admin/maintenance-record", async (req, res, next) => {
+  router.post("/admin/maintenance-record", requireAdmin, async (req, res, next) => {
     try {
       console.error("Maintenance route hit!");
       req.session.animals = {};

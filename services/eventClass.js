@@ -6,7 +6,6 @@ class Event {
     date,
     time = "",
     location = "",
-    imageUrl = "",
   }) {
     this._id = _id;
     this.title = title;
@@ -14,7 +13,6 @@ class Event {
     this.date = date;
     this.time = time;
     this.location = location;
-    this.imageUrl = imageUrl;
   }
 }
 
